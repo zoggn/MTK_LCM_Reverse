@@ -1,0 +1,33 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local firmware and test inputs
+*.img
+*.img.*
+*.elf
+*.bin
+!Santin_N1/*/params.bin
+Image
+Image.*
+zImage
+vmlinux
+*.o
+*.ko
+*.zip
+*.gz
+*.xz
+*.lz4
+
+# Generated runs
+/output_*/
+/extracted*/
+/from_elf/
+/from_image/
+/lcm_out/
