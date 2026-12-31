@@ -1,0 +1,261 @@
+{
+  "pointer": 4,
+  "driver": [
+    "name",
+    "set_util_funcs",
+    "get_params",
+    "init",
+    "suspend",
+    "resume",
+    "init_power",
+    "suspend_power",
+    "resume_power",
+    "update",
+    "compare_id",
+    "unknown_11",
+    "set_backlight",
+    "set_backlight_cmdq",
+    "unknown_14",
+    "unknown_15",
+    "unknown_16",
+    "unknown_17",
+    "unknown_18",
+    "unknown_19",
+    "unknown_20",
+    "unknown_21",
+    "unknown_22",
+    "unknown_23",
+    "unknown_24",
+    "unknown_25",
+    "unknown_26",
+    "unknown_27",
+    "unknown_28",
+    "unknown_29",
+    "unknown_30"
+  ],
+  "util": [
+    "set_reset_pin",
+    "unknown_01",
+    "unknown_02",
+    "udelay",
+    "mdelay",
+    "unknown_05",
+    "unknown_06",
+    "unknown_07",
+    "unknown_08",
+    "unknown_09",
+    "dsi_set_cmdq_V2",
+    "dsi_set_cmdq",
+    "unknown_12",
+    "unknown_13",
+    "unknown_14",
+    "unknown_15",
+    "unknown_16",
+    "dsi_dcs_read_lcm_reg_v2",
+    "unknown_18",
+    "unknown_19",
+    "unknown_20",
+    "unknown_21",
+    "unknown_22",
+    "unknown_23",
+    "unknown_24",
+    "unknown_25",
+    "unknown_26",
+    "unknown_27",
+    "unknown_28"
+  ],
+  "params_size": 896,
+  "fields": {
+    "type": [
+      0,
+      4
+    ],
+    "lcm_if": [
+      8,
+      4
+    ],
+    "lcm_cmd_if": [
+      12,
+      4
+    ],
+    "width": [
+      24,
+      4
+    ],
+    "height": [
+      28,
+      4
+    ],
+    "dsi.mode": [
+      364,
+      4
+    ],
+    "dsi.switch_mode": [
+      368,
+      4
+    ],
+    "dsi.LANE_NUM": [
+      384,
+      4
+    ],
+    "dsi.data_format.color_order": [
+      388,
+      4
+    ],
+    "dsi.data_format.trans_seq": [
+      392,
+      4
+    ],
+    "dsi.data_format.padding": [
+      396,
+      4
+    ],
+    "dsi.data_format.format": [
+      400,
+      4
+    ],
+    "dsi.intermediat_buffer_num": [
+      404,
+      4
+    ],
+    "dsi.PS": [
+      408,
+      4
+    ],
+    "dsi.word_count": [
+      412,
+      4
+    ],
+    "dsi.packet_size": [
+      416,
+      4
+    ],
+    "dsi.packet_size_mult": [
+      420,
+      4
+    ],
+    "dsi.vertical_sync_active": [
+      424,
+      4
+    ],
+    "dsi.vertical_backporch": [
+      428,
+      4
+    ],
+    "dsi.vertical_frontporch": [
+      432,
+      4
+    ],
+    "dsi.vertical_frontporch_for_low_power": [
+      436,
+      4
+    ],
+    "dsi.vertical_active_line": [
+      440,
+      4
+    ],
+    "dsi.horizontal_sync_active": [
+      444,
+      4
+    ],
+    "dsi.horizontal_backporch": [
+      448,
+      4
+    ],
+    "dsi.horizontal_frontporch": [
+      452,
+      4
+    ],
+    "dsi.horizontal_blanking_pixel": [
+      456,
+      4
+    ],
+    "dsi.horizontal_active_pixel": [
+      460,
+      4
+    ],
+    "dsi.horizontal_bllp": [
+      464,
+      4
+    ],
+    "dsi.PLL_CLOCK": [
+      548,
+      4
+    ],
+    "dsi.customization_esd_check_enable": [
+      696,
+      4
+    ],
+    "dsi.esd_check_enable": [
+      700,
+      4
+    ],
+    "dsi.switch_mode_enable": [
+      744,
+      4
+    ],
+    "dsi.lcm_esd_check_table[0].cmd": [
+      732,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].count": [
+      733,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[0]": [
+      734,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[1]": [
+      735,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[2]": [
+      736,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[3]": [
+      737,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[4]": [
+      738,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[5]": [
+      739,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[6]": [
+      740,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[7]": [
+      741,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[8]": [
+      742,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[9]": [
+      743,
+      1
+    ],
+    "dsi.clk_lp_per_line_enable": [
+      728,
+      4
+    ],
+    "dsi.CLK_HS_POST": [
+      513,
+      1
+    ]
+  },
+  "platform": {
+    "0x2d8d4": "rt5081_update",
+    "0x2e8a4": "log",
+    "0x44e3c": "timer_ms",
+    "0x44f28": "ms_to_ticks"
+  },
+  "payload_sha256": "81dc1cb7f35f0333a111dcdbbde123b06d83e0971e4cffb02c59a14f9217c72e"
+}

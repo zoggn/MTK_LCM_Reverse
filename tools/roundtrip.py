@@ -1,4 +1,4 @@
-"""Recompile extracted N1 C with the actual Oreo header and compare events to LK."""
+"""Recompile extracted panel C with the actual Oreo header and compare events to LK."""
 
 from pathlib import Path
 import tempfile, sys, json, re, subprocess
@@ -20,6 +20,7 @@ LINK = """SECTIONS {
 SUPPORT = """/* Model only. These functions are intercepted in emulation. */
 void panel_pmic_write(unsigned a,unsigned b,unsigned c,unsigned d) {}
 void panel_rt5081_update(unsigned a,unsigned b,unsigned c) {}
+unsigned panel_time_ms(void) { return 0; }
 void *memcpy(void *d,const void*s,__SIZE_TYPE__ n){
  volatile unsigned char*a=d;const unsigned char*b=s;while(n--)*a++=*b++;return d;}
 void *memset(void*d,int k,__SIZE_TYPE__ n){
@@ -67,9 +68,11 @@ def build(temp, src, arch, base, entry):
     p = profile(img, "auto")[1]
     with path.open("rb") as stream:
         tab = ELFFile(stream).get_section_by_name(".symtab")
-        for op in ["pmic_write", "rt5081_update"]:
+        for op in ["pmic_write", "rt5081_update", "time_ms"]:
             sym = tab.get_symbol_by_name("panel_" + op)[0]
-            p["platform"][hex((sym["st_value"] & ~1) - base)] = op
+            p["platform"][hex((sym["st_value"] & ~1) - base)] = (
+                "timer_ms" if op == "time_ms" else op
+            )
     return Panel(img, desc, p)
 
 
@@ -91,7 +94,7 @@ def check(folder, header):
             "#define memset __builtin_memset\n#define NULL ((void*)0)\n"
         )
         rows = json.loads((folder / "index.json").read_text())["panels"]
-        assert len(rows) == 4
+        assert rows, "no panels to verify"
         for row in rows:
             directory = folder / row["folder"]
             src = directory / (row["name"] + ".c")
@@ -105,12 +108,36 @@ def check(folder, header):
                     args = {
                         "update": (259, 342, 310, 517),
                         "set_backlight_cmdq": (0, 95),
+                        "set_backlight": (95,),
                     }.get(key, ())
+                    if key == "update" and "first_update" in r:
+                        first = r["first_update"]
+                        # Simulated timer advances one millisecond per read.
+                        for elapsed in (1, 49, 120, 200):
+                            m.run("resume")
+                            m.clock_ms += elapsed - 1
+                            first_events = clean(m.run(key, *first["args"])[0])
+                            delay = first["after_sleep_ms"] - elapsed
+                            prefix = (
+                                [dict(op="mdelay", value=delay)] if delay > 0 else []
+                            )
+                            assert first_events == prefix + clean(first["events"]), (
+                                elapsed,
+                                first_events,
+                            )
+                            assert clean(m.run(key, *args)[0]) == clean(ev)
                     cmp = m.run(key, *args)[0]
                     assert clean(ev) == clean(cmp), (key, clean(ev)[:3], clean(cmp)[:3])
                 val = bytes.fromhex(r["id"]["value"])
                 assert m.run("compare_id", response=val)[1] == 1
                 assert m.run("compare_id", response=bytes(len(val)))[1] == 0
+                if "reads" in r["id"]:
+                    for i, mask in enumerate(bytes.fromhex(r["id"]["mask"])):
+                        variant = bytearray(val)
+                        variant[i] ^= 255
+                        assert m.run("compare_id", response=bytes(variant))[1] == int(
+                            mask == 0
+                        )
                 print(
                     "OK",
                     arch,

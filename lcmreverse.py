@@ -47,6 +47,7 @@ def extract(img, desc, p, pname, out):
             "resume",
             "compare_id",
             "update",
+            "set_backlight",
             "set_backlight_cmdq",
         }
     ]
@@ -58,7 +59,11 @@ def extract(img, desc, p, pname, out):
             "Unassigned or unhandled callback slots: "
             + ", ".join(report["unhandled_callbacks"])
         )
-    if pname != "n1_lk":
+    if pname == "nt35695b_lk":
+        warn.append(
+            "NT35695B LK: simulated timer, RT5081 writes modeled as successful. Verify ESD and CLK_HS_POST against the board ABI."
+        )
+    elif pname != "n1_lk":
         warn.append(
             "ABI assumed from profile. Only utility calls are observed; check direct power calls manually."
         )
@@ -97,6 +102,7 @@ def extract(img, desc, p, pname, out):
             "suspend",
             "resume",
             "compare_id",
+            "set_backlight",
             "set_backlight_cmdq",
             "update",
         ):
@@ -116,11 +122,13 @@ def extract(img, desc, p, pname, out):
                         )
                         if not report["constant_id"]:
                             warn.append("compare_id not resolved")
-                elif key == "set_backlight_cmdq":
+                elif key in ("set_backlight", "set_backlight_cmdq"):
                     levels = [0, 1, 20, 95, 128, 254, 255]
-                    traces = [m.run(key, 0, l)[0] for l in levels]
+                    prefix = (0,) if key == "set_backlight_cmdq" else ()
+                    traces = [m.run(key, *prefix, l)[0] for l in levels]
                     events = traces[3]
-                    report["linear_backlight"] = all(
+                    flag = "linear_backlight" if prefix else "linear_backlight_direct"
+                    report[flag] = len(events) == 1 and all(
                         len(t) == 1
                         and t[0].get("cmd") == 0x51
                         and t[0].get("data") == "%02x" % l
@@ -128,19 +136,43 @@ def extract(img, desc, p, pname, out):
                         and t[0].get("force") == events[0].get("force")
                         for t, l in zip(traces, levels)
                     )
-                    if not report["linear_backlight"]:
+                    if not report[flag]:
                         warn.append("backlight mapping not inferred")
                 elif key == "update":
-                    report["window_update"] = True
+                    # Commit the inference only after all calls finish. The
+                    # first update can also turn on the display after sleep-out.
+                    standard = True
+                    first = None
                     for args in [(0, 0, 1, 1), (3, 47, 500, 200), (259, 342, 310, 517)]:
                         events = m.run(key, *args)[0]
                         expected = [
                             dict(op="dsi_set_cmdq", words=q, force=int(j < 2))
                             for j, q in enumerate(window(*args))
                         ]
-                        if clean(events) != expected:
-                            report["window_update"] = False
-                    if not report["window_update"]:
+                        actual = clean(events)
+                        if (
+                            args == (0, 0, 1, 1)
+                            and len(m.timer_requests) == 1
+                            and 0 < m.timer_requests[0] <= 1000
+                            and actual
+                            == [dict(op="dsi_set_cmdq_V2", cmd=0x29, data="", force=1)]
+                            + expected
+                            and report["events"].get("init")
+                            and report["events"]["init"][-1].get("cmd") == 0x11
+                            and clean(report["events"]["init"])
+                            == clean(report["events"].get("resume", []))
+                        ):
+                            first = dict(
+                                after_sleep_ms=m.timer_requests[0],
+                                args=list(args),
+                                events=events,
+                            )
+                        elif actual != expected or m.timer_requests:
+                            standard = False
+                    report["window_update"] = standard
+                    if standard and first:
+                        report["first_update"] = first
+                    if not standard:
                         warn.append("non-standard update: inspect events")
                 else:
                     events = m.run(key)[0]
@@ -156,6 +188,8 @@ def extract(img, desc, p, pname, out):
         emit(out, report)
     except (TraceError, UcError) as e:
         report["error"] = str(e)
+    if "first_update" in report:
+        save(out / "first_update_trace.json", report["first_update"])
     save(out / "report.json", report)
     for k, ev in report["events"].items():
         save(out / (k + "_trace.json"), ev)
@@ -172,7 +206,7 @@ def main():
     parser.add_argument(
         "--profile",
         default="auto",
-        help="auto, n1_lk, lk32, oreo32, oreo64 or trusted profile.json",
+        help="auto, n1_lk, nt35695b_lk, lk32, oreo32, oreo64 or trusted profile.json",
     )
     parser.add_argument("-o", "--output", type=Path, default=Path("output"))
     ops = parser.add_mutually_exclusive_group()

@@ -1,6 +1,7 @@
 """Bounded execution of display callbacks, with isolated memory and synthetic peripherals."""
 
 import struct
+from itertools import product
 from capstone import Cs, CS_ARCH_ARM, CS_ARCH_ARM64, CS_MODE_ARM, CS_MODE_THUMB
 from unicorn import Uc, UcError, UC_MODE_ARM, UC_ARCH_ARM, UC_ARCH_ARM64, UC_HOOK_CODE
 import unicorn.arm_const as a32
@@ -87,6 +88,8 @@ class Panel:
             u.hook_add(UC_HOOK_CODE, self.trap, begin=addr, end=addr)
         self.events = []
         self.response = b""
+        self.clock_ms = 0
+        self.timer_requests = []
         self.call("set_util_funcs", self.util)
         self.initial = u.context_save()
 
@@ -108,6 +111,15 @@ class Panel:
         e = {"op": kind, "lr": hex(u.reg_read(self.lr))}
         ret = 0
         if kind == "log":
+            return
+        # Use milliseconds as the tick unit on both sides of LK's elapsed
+        # time check. Run the original polling loop with a synthetic counter.
+        if kind == "timer_ms":
+            u.reg_write(self.r, self.clock_ms)
+            self.clock_ms = (self.clock_ms + 1) & 0xFFFFFFFF
+            return
+        if kind == "ms_to_ticks":
+            self.timer_requests.append(arg(0))
             return
         if kind in ("pmic_write", "rt5081_update"):
             e["args"] = [arg(i) for i in range(4 if kind == "pmic_write" else 3)]
@@ -145,6 +157,7 @@ class Panel:
         elif kind == "dsi_dcs_read_lcm_reg_v2":
             n = arg(2) & 255
             raw = self.response[:n].ljust(n, b"\0")
+            self.response = self.response[n:]
             u.mem_write(arg(1), raw)
             e.update(cmd=arg(0) & 255, count=n, synthetic=raw.hex())
             ret = n
@@ -171,6 +184,7 @@ class Panel:
 
     def run(self, name, *args, response=b""):
         self.events = []
+        self.timer_requests = []
         self.response = response
         result = self.call(name, *args)
         return self.events, result
@@ -191,11 +205,11 @@ class Panel:
         """Check common byte/word comparisons against the actual code with simulated DSI reads."""
         events, result = self.run("compare_id")
         reads = [x for x in events if "synthetic" in x]
-        if len(reads) != 1 or reads[0]["count"] not in (1, 2):
+        if not 1 <= len(reads) <= 2 or any(r["count"] not in (1, 2) for r in reads):
             return events, {"zero_return": result}
-        n = reads[0]["count"]
+        n = sum(r["count"] for r in reads)
         view = disasm(self.img, self.fn["compare_id"], 512)
-        pos = int(reads[0]["lr"], 16) & ~1
+        pos = int(reads[-1]["lr"], 16) & ~1
         candidates = []
         for ins in view:
             if (
@@ -209,32 +223,50 @@ class Panel:
                     continue
                 if 0 < v <= 65535:
                     candidates.append(v)
-        if not result:
-            for v in dict.fromkeys(candidates):
-                for seq in dict.fromkeys(
-                    [v.to_bytes(2, "big"), v.to_bytes(2, "little")]
-                ):
-                    raw = seq[:n]
-                    if not self.run("compare_id", response=raw)[1]:
-                        continue
-                    mask = bytearray(n)
-                    for i in range(8 * n):
-                        variant = bytearray(raw)
-                        variant[i // 8] ^= 1 << (i % 8)
-                        if not self.run("compare_id", response=bytes(variant))[1]:
-                            mask[i // 8] |= 1 << (i % 8)
-                    if not any(mask):
-                        continue
-                    # Confirm that changing only ignored bits still succeeds.
-                    if not self.run(
-                        "compare_id",
-                        response=bytes(x ^ (255 ^ y) for x, y in zip(raw, mask)),
-                    )[1]:
-                        continue
-                    return events, dict(
-                        cmd=reads[0]["cmd"],
-                        value=raw.hex(),
-                        mask=mask.hex(),
-                        zero_return=result,
-                    )
+        if result:
+            return events, {"zero_return": result}
+
+        # Try the immediate constants in either byte order. Bound the cross
+        # product for paired reads. Never infer a mask across diverging reads.
+        def options(count):
+            return list(
+                dict.fromkeys(
+                    v.to_bytes(2, order)[:count]
+                    for v in candidates
+                    for order in ("big", "little")
+                )
+            )[:12]
+
+        shape = [(r["cmd"], r["count"]) for r in reads]
+
+        def probe(raw):
+            trace, ok = self.run("compare_id", response=raw)
+            if [(r["cmd"], r["count"]) for r in trace if "synthetic" in r] != shape:
+                return None
+            return ok
+
+        for parts in product(*(options(r["count"]) for r in reads)):
+            raw = b"".join(parts)
+            if probe(raw) != 1:
+                continue
+            mask = bytearray(n)
+            for i in range(8 * n):
+                variant = bytearray(raw)
+                variant[i // 8] ^= 1 << (i % 8)
+                answer = probe(bytes(variant))
+                if answer not in (0, 1):
+                    return events, {"zero_return": result}
+                if not answer:
+                    mask[i // 8] |= 1 << (i % 8)
+            if (
+                not any(mask)
+                or probe(bytes(x ^ (255 ^ y) for x, y in zip(raw, mask))) != 1
+            ):
+                continue
+            info = dict(value=raw.hex(), mask=mask.hex(), zero_return=result)
+            if len(reads) == 1:
+                info = {"cmd": reads[0]["cmd"], **info}
+            else:
+                info["reads"] = [dict(cmd=c, count=k) for c, k in shape]
+            return events, info
         return events, {"zero_return": result}

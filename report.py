@@ -66,12 +66,24 @@ def render(s, out):
         idnum = r.get("id", {})
         text = "н/д"
         if "mask" in idnum:
-            text = f"{idnum['cmd']:02X} → " + " ".join(
-                f"{b:02X}" if m == 255 else "xx" if not m else f"{b:02X}/{m:02X}"
-                for b, m in zip(
-                    bytes.fromhex(idnum["value"]), bytes.fromhex(idnum["mask"])
-                )
+            parts = []
+            pairs = iter(
+                zip(bytes.fromhex(idnum["value"]), bytes.fromhex(idnum["mask"]))
             )
+            reads = idnum.get("reads") or [
+                {"cmd": idnum["cmd"], "count": len(idnum["value"]) // 2}
+            ]
+            for read in reads:
+                values = []
+                for _ in range(read["count"]):
+                    b, m = next(pairs)
+                    values.append(
+                        f"{b:02X}"
+                        if m == 255
+                        else "xx" if not m else f"{b:02X}/{m:02X}"
+                    )
+                parts.append(f"{read['cmd']:02X} → " + " ".join(values))
+            text = "<br>".join(parts)
         rows.append(
             [
                 f'<a href="#p{j}">{n.split("_")[0].upper()}</a>',
@@ -128,7 +140,15 @@ def render(s, out):
             + escape(json.dumps(dict(methods=r["address"], fields=v), indent=2))
             + "</pre></details>"
         )
-        for k, events in r["events"].items():
+        traces = dict(r["events"])
+        if "first_update" in r:
+            first = r["first_update"]
+            b.append(
+                f'<p>После Sleep Out (0x11) первый update ждёт до истечения {first["after_sleep_ms"]} мс, отправляет Display On (0x29) и задаёт окно. Последующие обновления меняют только окно и запускают запись.</p>'
+            )
+            traces["first_update"] = first["events"]
+            traces["update"] = traces.pop("update")
+        for k, events in traces.items():
             if not events:
                 continue
             op = " open" if k == "init" and len(events) <= 30 else ""

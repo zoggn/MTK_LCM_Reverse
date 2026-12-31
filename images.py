@@ -159,12 +159,12 @@ def discover(image, base=None, width=None):
 
 def profile(img, choice):
     if choice == "auto":
-        lk = json.loads((ROOT / "profiles/n1_lk.json").read_text())
-        if (
-            img.digest == lk["sha256"]
-            or hashlib.sha256(img.data).hexdigest() == lk["payload_sha256"]
-        ):
-            return "n1_lk", lk
+        if img.pointer == 4:
+            payload = hashlib.sha256(img.data).hexdigest()
+            for name in ("n1_lk", "nt35695b_lk"):
+                lk = json.loads((ROOT / "profiles" / (name + ".json")).read_text())
+                if payload == lk["payload_sha256"]:
+                    return name, lk
         choice = "lk32" if img.kind.endswith("/ LK") else "oreo" + str(8 * img.pointer)
     if choice == "lk32":
         if img.pointer != 4:
@@ -182,10 +182,10 @@ def profile(img, choice):
     p = json.loads(path.read_text(encoding="utf-8"))
     if img.pointer != p["pointer"]:
         raise ValueError("profile pointer width mismatch")
-    if (
-        p.get("sha256")
-        and img.digest != p["sha256"]
-        and hashlib.sha256(img.data).hexdigest() != p.get("payload_sha256")
-    ):
+    if p.get("payload_sha256"):
+        matches = hashlib.sha256(img.data).hexdigest() == p["payload_sha256"]
+    else:
+        matches = not p.get("sha256") or p["sha256"] == img.digest
+    if not matches:
         raise ValueError("platform hooks only apply to matching LK payload")
     return path.stem, p
