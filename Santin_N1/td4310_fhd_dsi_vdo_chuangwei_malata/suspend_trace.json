@@ -1,0 +1,64 @@
+[
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x46030aef",
+    "cmd": 40,
+    "data": "",
+    "force": 1
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x46030b1f",
+    "value": 20
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x46030aef",
+    "cmd": 16,
+    "data": "",
+    "force": 1
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x46030b1f",
+    "value": 120
+  },
+  {
+    "op": "set_reset_pin",
+    "lr": "0x46030c87",
+    "value": 0
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x46030c8d",
+    "value": 5
+  },
+  {
+    "op": "rt5081_update",
+    "lr": "0x46030c97",
+    "args": [
+      177,
+      0,
+      8
+    ]
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x46030caf",
+    "value": 10
+  },
+  {
+    "op": "rt5081_update",
+    "lr": "0x46030cb9",
+    "args": [
+      177,
+      0,
+      64
+    ]
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x18002000",
+    "value": 5
+  }
+]

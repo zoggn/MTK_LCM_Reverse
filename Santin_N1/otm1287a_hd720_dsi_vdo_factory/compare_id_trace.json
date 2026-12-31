@@ -1,0 +1,52 @@
+[
+  {
+    "op": "set_reset_pin",
+    "lr": "0x46030d4b",
+    "value": 1
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x46030d51",
+    "value": 10
+  },
+  {
+    "op": "set_reset_pin",
+    "lr": "0x46030d57",
+    "value": 0
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x46030d5d",
+    "value": 20
+  },
+  {
+    "op": "set_reset_pin",
+    "lr": "0x46030d63",
+    "value": 1
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x46030d69",
+    "value": 100
+  },
+  {
+    "op": "dsi_set_cmdq",
+    "lr": "0x46030d7f",
+    "words": [
+      145152
+    ],
+    "force": 1
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x46030d85",
+    "value": 20
+  },
+  {
+    "op": "dsi_dcs_read_lcm_reg_v2",
+    "lr": "0x46030d8f",
+    "cmd": 161,
+    "count": 2,
+    "synthetic": "0000"
+  }
+]

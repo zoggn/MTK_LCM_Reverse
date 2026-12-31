@@ -1,0 +1,402 @@
+{
+  "pointer": 4,
+  "driver": [
+    "name",
+    "set_util_funcs",
+    "get_params",
+    "init",
+    "suspend",
+    "resume",
+    "init_power",
+    "suspend_power",
+    "resume_power",
+    "update",
+    "compare_id",
+    "parse_dts",
+    "set_backlight",
+    "set_backlight_cmdq",
+    "set_pwm",
+    "get_pwm",
+    "set_backlight_mode",
+    "adjust_fps",
+    "validate_roi",
+    "scale",
+    "setroi",
+    "esd_check",
+    "esd_recover",
+    "check_status",
+    "ata_check",
+    "read_fb",
+    "ioctl",
+    "enter_idle",
+    "exit_idle",
+    "change_fps",
+    "switch_mode",
+    "set_cmd",
+    "set_lcm_cmd",
+    "set_pwm_for_mix",
+    "aod"
+  ],
+  "util": [
+    "set_reset_pin",
+    "set_chip_select",
+    "set_gpio_out",
+    "set_te_pin",
+    "udelay",
+    "mdelay",
+    "rar",
+    "send_cmd",
+    "send_data",
+    "read_data",
+    "dsi_set_cmdq_V3",
+    "dsi_set_cmdq_V2",
+    "dsi_set_cmdq",
+    "dsi_set_null",
+    "dsi_write_cmd",
+    "dsi_write_regs",
+    "dsi_read_reg",
+    "dsi_dcs_read_lcm_reg",
+    "dsi_dcs_read_lcm_reg_v2",
+    "wait_transfer_done",
+    "set_gpio_mode",
+    "set_gpio_dir",
+    "set_gpio_pull_enable",
+    "set_gpio_lcd_enp_bias",
+    "dsi_set_cmdq_V11",
+    "dsi_set_cmdq_V22",
+    "dsi_swap_port",
+    "dsi_set_cmdq_V23"
+  ],
+  "params_size": 1068,
+  "fields": {
+    "type": [
+      0,
+      4
+    ],
+    "lcm_if": [
+      8,
+      4
+    ],
+    "lcm_cmd_if": [
+      12,
+      4
+    ],
+    "width": [
+      24,
+      4
+    ],
+    "height": [
+      28,
+      4
+    ],
+    "density": [
+      40,
+      4
+    ],
+    "physical_width": [
+      1036,
+      4
+    ],
+    "physical_height": [
+      1040,
+      4
+    ],
+    "physical_width_um": [
+      1044,
+      4
+    ],
+    "physical_height_um": [
+      1048,
+      4
+    ],
+    "dsi.mode": [
+      476,
+      4
+    ],
+    "dsi.switch_mode": [
+      480,
+      4
+    ],
+    "dsi.LANE_NUM": [
+      496,
+      4
+    ],
+    "dsi.data_format.color_order": [
+      500,
+      4
+    ],
+    "dsi.data_format.trans_seq": [
+      504,
+      4
+    ],
+    "dsi.data_format.padding": [
+      508,
+      4
+    ],
+    "dsi.data_format.format": [
+      512,
+      4
+    ],
+    "dsi.intermediat_buffer_num": [
+      516,
+      4
+    ],
+    "dsi.PS": [
+      520,
+      4
+    ],
+    "dsi.word_count": [
+      524,
+      4
+    ],
+    "dsi.packet_size": [
+      528,
+      4
+    ],
+    "dsi.packet_size_mult": [
+      532,
+      4
+    ],
+    "dsi.vertical_sync_active": [
+      536,
+      4
+    ],
+    "dsi.vertical_backporch": [
+      540,
+      4
+    ],
+    "dsi.vertical_frontporch": [
+      544,
+      4
+    ],
+    "dsi.vertical_frontporch_for_low_power": [
+      548,
+      4
+    ],
+    "dsi.vertical_active_line": [
+      552,
+      4
+    ],
+    "dsi.horizontal_sync_active": [
+      556,
+      4
+    ],
+    "dsi.horizontal_backporch": [
+      560,
+      4
+    ],
+    "dsi.horizontal_frontporch": [
+      564,
+      4
+    ],
+    "dsi.horizontal_blanking_pixel": [
+      568,
+      4
+    ],
+    "dsi.horizontal_active_pixel": [
+      572,
+      4
+    ],
+    "dsi.horizontal_bllp": [
+      576,
+      4
+    ],
+    "dsi.PLL_CLOCK": [
+      672,
+      4
+    ],
+    "dsi.data_rate": [
+      676,
+      4
+    ],
+    "dsi.PLL_CK_VDO": [
+      680,
+      4
+    ],
+    "dsi.PLL_CK_CMD": [
+      684,
+      4
+    ],
+    "dsi.ssc_disable": [
+      692,
+      4
+    ],
+    "dsi.ssc_range": [
+      696,
+      4
+    ],
+    "dsi.cont_clock": [
+      704,
+      4
+    ],
+    "dsi.ufoe_enable": [
+      708,
+      4
+    ],
+    "dsi.dsc_enable": [
+      712,
+      4
+    ],
+    "dsi.customization_esd_check_enable": [
+      828,
+      4
+    ],
+    "dsi.esd_check_enable": [
+      832,
+      4
+    ],
+    "dsi.clk_lp_per_line_enable": [
+      860,
+      4
+    ],
+    "dsi.switch_mode_enable": [
+      900,
+      4
+    ],
+    "dsi.lcm_esd_check_table[0].cmd": [
+      864,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].count": [
+      865,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[0]": [
+      866,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[1]": [
+      867,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[2]": [
+      868,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[3]": [
+      869,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[4]": [
+      870,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[5]": [
+      871,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[6]": [
+      872,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[7]": [
+      873,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[8]": [
+      874,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[9]": [
+      875,
+      1
+    ],
+    "dsi.lcm_esd_check_table[1].cmd": [
+      876,
+      1
+    ],
+    "dsi.lcm_esd_check_table[1].count": [
+      877,
+      1
+    ],
+    "dsi.lcm_esd_check_table[1].para_list[0]": [
+      878,
+      1
+    ],
+    "dsi.lcm_esd_check_table[1].para_list[1]": [
+      879,
+      1
+    ],
+    "dsi.lcm_esd_check_table[1].para_list[2]": [
+      880,
+      1
+    ],
+    "dsi.lcm_esd_check_table[1].para_list[3]": [
+      881,
+      1
+    ],
+    "dsi.lcm_esd_check_table[1].para_list[4]": [
+      882,
+      1
+    ],
+    "dsi.lcm_esd_check_table[1].para_list[5]": [
+      883,
+      1
+    ],
+    "dsi.lcm_esd_check_table[1].para_list[6]": [
+      884,
+      1
+    ],
+    "dsi.lcm_esd_check_table[1].para_list[7]": [
+      885,
+      1
+    ],
+    "dsi.lcm_esd_check_table[1].para_list[8]": [
+      886,
+      1
+    ],
+    "dsi.lcm_esd_check_table[1].para_list[9]": [
+      887,
+      1
+    ],
+    "dsi.lcm_esd_check_table[2].cmd": [
+      888,
+      1
+    ],
+    "dsi.lcm_esd_check_table[2].count": [
+      889,
+      1
+    ],
+    "dsi.lcm_esd_check_table[2].para_list[0]": [
+      890,
+      1
+    ],
+    "dsi.lcm_esd_check_table[2].para_list[1]": [
+      891,
+      1
+    ],
+    "dsi.lcm_esd_check_table[2].para_list[2]": [
+      892,
+      1
+    ],
+    "dsi.lcm_esd_check_table[2].para_list[3]": [
+      893,
+      1
+    ],
+    "dsi.lcm_esd_check_table[2].para_list[4]": [
+      894,
+      1
+    ],
+    "dsi.lcm_esd_check_table[2].para_list[5]": [
+      895,
+      1
+    ],
+    "dsi.lcm_esd_check_table[2].para_list[6]": [
+      896,
+      1
+    ],
+    "dsi.lcm_esd_check_table[2].para_list[7]": [
+      897,
+      1
+    ],
+    "dsi.lcm_esd_check_table[2].para_list[8]": [
+      898,
+      1
+    ],
+    "dsi.lcm_esd_check_table[2].para_list[9]": [
+      899,
+      1
+    ]
+  },
+  "platform": {}
+}

@@ -1,0 +1,188 @@
+[
+  {
+    "op": "set_reset_pin",
+    "lr": "0x460305ed",
+    "value": 0
+  },
+  {
+    "op": "pmic_write",
+    "lr": "0x460305fb",
+    "args": [
+      6708,
+      9,
+      15,
+      8
+    ]
+  },
+  {
+    "op": "pmic_write",
+    "lr": "0x46030609",
+    "args": [
+      6080,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "op": "pmic_write",
+    "lr": "0x46030617",
+    "args": [
+      6092,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "op": "rt5081_update",
+    "lr": "0x46030621",
+    "args": [
+      178,
+      192,
+      192
+    ]
+  },
+  {
+    "op": "rt5081_update",
+    "lr": "0x4603062b",
+    "args": [
+      179,
+      28,
+      63
+    ]
+  },
+  {
+    "op": "rt5081_update",
+    "lr": "0x46030643",
+    "args": [
+      180,
+      28,
+      63
+    ]
+  },
+  {
+    "op": "rt5081_update",
+    "lr": "0x4603065b",
+    "args": [
+      177,
+      72,
+      72
+    ]
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x46030673",
+    "value": 12
+  },
+  {
+    "op": "set_reset_pin",
+    "lr": "0x46030679",
+    "value": 1
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x4603067f",
+    "value": 12
+  },
+  {
+    "op": "set_reset_pin",
+    "lr": "0x46030685",
+    "value": 0
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x4603068b",
+    "value": 7
+  },
+  {
+    "op": "set_reset_pin",
+    "lr": "0x46030691",
+    "value": 1
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x46030697",
+    "value": 12
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x46030587",
+    "cmd": 17,
+    "data": "00",
+    "force": 1
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x460305b7",
+    "value": 120
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x46030587",
+    "cmd": 41,
+    "data": "00",
+    "force": 1
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x460305b7",
+    "value": 20
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x46030587",
+    "cmd": 240,
+    "data": "5a5a",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x46030587",
+    "cmd": 241,
+    "data": "5a5a",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x46030587",
+    "cmd": 252,
+    "data": "5a5a",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x46030587",
+    "cmd": 179,
+    "data": "10",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x46030587",
+    "cmd": 188,
+    "data": "20003c193002",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x46030587",
+    "cmd": 240,
+    "data": "a5a5",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x46030587",
+    "cmd": 241,
+    "data": "a5a5",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x46030587",
+    "cmd": 252,
+    "data": "a5a5",
+    "force": 1
+  }
+]

@@ -1,0 +1,1371 @@
+[
+  {
+    "op": "set_reset_pin",
+    "lr": "0x46031385",
+    "value": 0
+  },
+  {
+    "op": "pmic_write",
+    "lr": "0x46031393",
+    "args": [
+      6708,
+      9,
+      15,
+      8
+    ]
+  },
+  {
+    "op": "pmic_write",
+    "lr": "0x460313a1",
+    "args": [
+      6080,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "op": "pmic_write",
+    "lr": "0x460313af",
+    "args": [
+      6092,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "op": "rt5081_update",
+    "lr": "0x460313b9",
+    "args": [
+      178,
+      192,
+      192
+    ]
+  },
+  {
+    "op": "rt5081_update",
+    "lr": "0x460313c3",
+    "args": [
+      179,
+      28,
+      63
+    ]
+  },
+  {
+    "op": "rt5081_update",
+    "lr": "0x460313db",
+    "args": [
+      180,
+      28,
+      63
+    ]
+  },
+  {
+    "op": "rt5081_update",
+    "lr": "0x460313f3",
+    "args": [
+      177,
+      72,
+      72
+    ]
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x4603140b",
+    "value": 12
+  },
+  {
+    "op": "set_reset_pin",
+    "lr": "0x46031411",
+    "value": 1
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x46031417",
+    "value": 12
+  },
+  {
+    "op": "set_reset_pin",
+    "lr": "0x4603141d",
+    "value": 0
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x46031423",
+    "value": 7
+  },
+  {
+    "op": "set_reset_pin",
+    "lr": "0x46031429",
+    "value": 1
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x4603142f",
+    "value": 12
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 255,
+    "data": "20",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 251,
+    "data": "01",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 1,
+    "data": "33",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 6,
+    "data": "99",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 7,
+    "data": "9e",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 14,
+    "data": "30",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 15,
+    "data": "2e",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 29,
+    "data": "33",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 109,
+    "data": "44",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 104,
+    "data": "03",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 105,
+    "data": "99",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 137,
+    "data": "0f",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 149,
+    "data": "cd",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 150,
+    "data": "cd",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 255,
+    "data": "24",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 251,
+    "data": "01",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 0,
+    "data": "01",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 1,
+    "data": "1c",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 2,
+    "data": "0b",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 3,
+    "data": "0c",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 4,
+    "data": "29",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 5,
+    "data": "0f",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 6,
+    "data": "0f",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 7,
+    "data": "03",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 8,
+    "data": "05",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 9,
+    "data": "22",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 10,
+    "data": "00",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 11,
+    "data": "24",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 12,
+    "data": "13",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 13,
+    "data": "13",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 14,
+    "data": "15",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 15,
+    "data": "15",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 16,
+    "data": "17",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 17,
+    "data": "17",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 18,
+    "data": "01",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 19,
+    "data": "1c",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 20,
+    "data": "0b",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 21,
+    "data": "0c",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 22,
+    "data": "29",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 23,
+    "data": "0f",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 24,
+    "data": "0f",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 25,
+    "data": "04",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 26,
+    "data": "06",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 27,
+    "data": "23",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 28,
+    "data": "0f",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 29,
+    "data": "24",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 30,
+    "data": "13",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 31,
+    "data": "13",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 32,
+    "data": "15",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 33,
+    "data": "15",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 34,
+    "data": "17",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 35,
+    "data": "17",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 47,
+    "data": "04",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 48,
+    "data": "08",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 49,
+    "data": "04",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 50,
+    "data": "08",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 51,
+    "data": "04",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 52,
+    "data": "04",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 53,
+    "data": "00",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 55,
+    "data": "09",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 56,
+    "data": "80",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 57,
+    "data": "80",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 59,
+    "data": "c0",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 63,
+    "data": "80",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 104,
+    "data": "82",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 120,
+    "data": "00",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 121,
+    "data": "23",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 122,
+    "data": "12",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 123,
+    "data": "9b",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 124,
+    "data": "80",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 125,
+    "data": "09",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 126,
+    "data": "02",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 142,
+    "data": "f0",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 146,
+    "data": "81",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 147,
+    "data": "0a",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 148,
+    "data": "0a",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 153,
+    "data": "33",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 155,
+    "data": "ff",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 159,
+    "data": "00",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 163,
+    "data": "91",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 179,
+    "data": "00",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 180,
+    "data": "00",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 181,
+    "data": "04",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 220,
+    "data": "40",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 221,
+    "data": "03",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 222,
+    "data": "01",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 223,
+    "data": "3d",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 224,
+    "data": "3d",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 225,
+    "data": "22",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 226,
+    "data": "24",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 227,
+    "data": "0a",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 228,
+    "data": "0a",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 232,
+    "data": "01",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 233,
+    "data": "12",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 237,
+    "data": "40",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 255,
+    "data": "25",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 251,
+    "data": "01",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 23,
+    "data": "82",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 33,
+    "data": "1b",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 34,
+    "data": "1b",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 36,
+    "data": "81",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 37,
+    "data": "81",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 48,
+    "data": "2a",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 49,
+    "data": "2a",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 50,
+    "data": "32",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 51,
+    "data": "64",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 52,
+    "data": "64",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 53,
+    "data": "32",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 54,
+    "data": "cd",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 55,
+    "data": "cd",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 56,
+    "data": "2a",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 63,
+    "data": "11",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 64,
+    "data": "99",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 65,
+    "data": "99",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 66,
+    "data": "33",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 67,
+    "data": "fa",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 68,
+    "data": "fa",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 69,
+    "data": "22",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 70,
+    "data": "12",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 71,
+    "data": "12",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 72,
+    "data": "22",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 73,
+    "data": "12",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 74,
+    "data": "12",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 76,
+    "data": "b6",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 77,
+    "data": "fa",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 81,
+    "data": "10",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 82,
+    "data": "50",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 83,
+    "data": "50",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 84,
+    "data": "cb",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 85,
+    "data": "33",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 88,
+    "data": "22",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 89,
+    "data": "05",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 90,
+    "data": "0a",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 91,
+    "data": "0a",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 92,
+    "data": "25",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 93,
+    "data": "80",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 94,
+    "data": "80",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 95,
+    "data": "28",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 98,
+    "data": "3f",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 99,
+    "data": "82",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 101,
+    "data": "00",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 102,
+    "data": "dd",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 108,
+    "data": "6d",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 113,
+    "data": "6d",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 120,
+    "data": "25",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 195,
+    "data": "00",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 255,
+    "data": "26",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 251,
+    "data": "01",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 6,
+    "data": "c8",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 25,
+    "data": "0d",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 26,
+    "data": "08",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 28,
+    "data": "af",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 29,
+    "data": "0b",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 30,
+    "data": "b8",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 54,
+    "data": "af",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 55,
+    "data": "1d",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 56,
+    "data": "fe",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 79,
+    "data": "af",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 104,
+    "data": "af",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 153,
+    "data": "20",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 255,
+    "data": "27",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 251,
+    "data": "01",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 19,
+    "data": "08",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 20,
+    "data": "43",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 22,
+    "data": "b8",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 23,
+    "data": "b8",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 122,
+    "data": "02",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 255,
+    "data": "25",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 251,
+    "data": "01",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 12,
+    "data": "01",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 11,
+    "data": "10",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 10,
+    "data": "82",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 255,
+    "data": "10",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 251,
+    "data": "01",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 81,
+    "data": "ff",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 83,
+    "data": "24",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 85,
+    "data": "00",
+    "force": 1
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 17,
+    "data": "00",
+    "force": 1
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x4603134f",
+    "value": 120
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x4603131f",
+    "cmd": 41,
+    "data": "00",
+    "force": 1
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x4603134f",
+    "value": 20
+  }
+]

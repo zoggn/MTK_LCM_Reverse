@@ -1,0 +1,699 @@
+{
+  "name": "s6d6fa1_fhd_dsi_vdo_byd_malata_lcm_drv",
+  "sha256": "3ef1d70022ff1afc3aff0b2ccf8df2ac4a7bbdfa53a7b838f3e3951c9e1e695a",
+  "profile": "n1_lk",
+  "descriptor": "0x46079808",
+  "address": {
+    "set_util_funcs": "0x4603034d",
+    "get_params": "0x460302a5",
+    "init": "0x460305e1",
+    "suspend": "0x460306f1",
+    "resume": "0x460306ed",
+    "init_power": "0x460301fd",
+    "suspend_power": "0x46030201",
+    "resume_power": "0x46030205",
+    "update": "0x46030209",
+    "compare_id": "0x460303f1",
+    "set_backlight_cmdq": "0x46030751",
+    "unknown_18": "0x46030299",
+    "unknown_21": "0x4603029d",
+    "unknown_27": "0x460302a1"
+  },
+  "events": {
+    "init_power": [],
+    "suspend_power": [],
+    "resume_power": [],
+    "init": [
+      {
+        "op": "set_reset_pin",
+        "lr": "0x460305ed",
+        "value": 0
+      },
+      {
+        "op": "pmic_write",
+        "lr": "0x460305fb",
+        "args": [
+          6708,
+          9,
+          15,
+          8
+        ]
+      },
+      {
+        "op": "pmic_write",
+        "lr": "0x46030609",
+        "args": [
+          6080,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "op": "pmic_write",
+        "lr": "0x46030617",
+        "args": [
+          6092,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "op": "rt5081_update",
+        "lr": "0x46030621",
+        "args": [
+          178,
+          192,
+          192
+        ]
+      },
+      {
+        "op": "rt5081_update",
+        "lr": "0x4603062b",
+        "args": [
+          179,
+          28,
+          63
+        ]
+      },
+      {
+        "op": "rt5081_update",
+        "lr": "0x46030643",
+        "args": [
+          180,
+          28,
+          63
+        ]
+      },
+      {
+        "op": "rt5081_update",
+        "lr": "0x4603065b",
+        "args": [
+          177,
+          72,
+          72
+        ]
+      },
+      {
+        "op": "mdelay",
+        "lr": "0x46030673",
+        "value": 12
+      },
+      {
+        "op": "set_reset_pin",
+        "lr": "0x46030679",
+        "value": 1
+      },
+      {
+        "op": "mdelay",
+        "lr": "0x4603067f",
+        "value": 12
+      },
+      {
+        "op": "set_reset_pin",
+        "lr": "0x46030685",
+        "value": 0
+      },
+      {
+        "op": "mdelay",
+        "lr": "0x4603068b",
+        "value": 7
+      },
+      {
+        "op": "set_reset_pin",
+        "lr": "0x46030691",
+        "value": 1
+      },
+      {
+        "op": "mdelay",
+        "lr": "0x46030697",
+        "value": 12
+      },
+      {
+        "op": "dsi_set_cmdq_V2",
+        "lr": "0x46030587",
+        "cmd": 17,
+        "data": "00",
+        "force": 1
+      },
+      {
+        "op": "mdelay",
+        "lr": "0x460305b7",
+        "value": 120
+      },
+      {
+        "op": "dsi_set_cmdq_V2",
+        "lr": "0x46030587",
+        "cmd": 41,
+        "data": "00",
+        "force": 1
+      },
+      {
+        "op": "mdelay",
+        "lr": "0x460305b7",
+        "value": 20
+      },
+      {
+        "op": "dsi_set_cmdq_V2",
+        "lr": "0x46030587",
+        "cmd": 240,
+        "data": "5a5a",
+        "force": 1
+      },
+      {
+        "op": "dsi_set_cmdq_V2",
+        "lr": "0x46030587",
+        "cmd": 241,
+        "data": "5a5a",
+        "force": 1
+      },
+      {
+        "op": "dsi_set_cmdq_V2",
+        "lr": "0x46030587",
+        "cmd": 252,
+        "data": "5a5a",
+        "force": 1
+      },
+      {
+        "op": "dsi_set_cmdq_V2",
+        "lr": "0x46030587",
+        "cmd": 179,
+        "data": "10",
+        "force": 1
+      },
+      {
+        "op": "dsi_set_cmdq_V2",
+        "lr": "0x46030587",
+        "cmd": 188,
+        "data": "20003c193002",
+        "force": 1
+      },
+      {
+        "op": "dsi_set_cmdq_V2",
+        "lr": "0x46030587",
+        "cmd": 240,
+        "data": "a5a5",
+        "force": 1
+      },
+      {
+        "op": "dsi_set_cmdq_V2",
+        "lr": "0x46030587",
+        "cmd": 241,
+        "data": "a5a5",
+        "force": 1
+      },
+      {
+        "op": "dsi_set_cmdq_V2",
+        "lr": "0x46030587",
+        "cmd": 252,
+        "data": "a5a5",
+        "force": 1
+      }
+    ],
+    "suspend": [
+      {
+        "op": "dsi_set_cmdq_V2",
+        "lr": "0x46030587",
+        "cmd": 40,
+        "data": "",
+        "force": 1
+      },
+      {
+        "op": "mdelay",
+        "lr": "0x460305b7",
+        "value": 20
+      },
+      {
+        "op": "dsi_set_cmdq_V2",
+        "lr": "0x46030587",
+        "cmd": 16,
+        "data": "",
+        "force": 1
+      },
+      {
+        "op": "mdelay",
+        "lr": "0x460305b7",
+        "value": 80
+      },
+      {
+        "op": "rt5081_update",
+        "lr": "0x46030707",
+        "args": [
+          177,
+          0,
+          72
+        ]
+      },
+      {
+        "op": "mdelay",
+        "lr": "0x4603071f",
+        "value": 5
+      },
+      {
+        "op": "set_reset_pin",
+        "lr": "0x46030725",
+        "value": 0
+      },
+      {
+        "op": "mdelay",
+        "lr": "0x4603072b",
+        "value": 10
+      },
+      {
+        "op": "set_reset_pin",
+        "lr": "0x18002000",
+        "value": 1
+      }
+    ],
+    "resume": [
+      {
+        "op": "set_reset_pin",
+        "lr": "0x460305ed",
+        "value": 0
+      },
+      {
+        "op": "pmic_write",
+        "lr": "0x460305fb",
+        "args": [
+          6708,
+          9,
+          15,
+          8
+        ]
+      },
+      {
+        "op": "pmic_write",
+        "lr": "0x46030609",
+        "args": [
+          6080,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "op": "pmic_write",
+        "lr": "0x46030617",
+        "args": [
+          6092,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "op": "rt5081_update",
+        "lr": "0x46030621",
+        "args": [
+          178,
+          192,
+          192
+        ]
+      },
+      {
+        "op": "rt5081_update",
+        "lr": "0x4603062b",
+        "args": [
+          179,
+          28,
+          63
+        ]
+      },
+      {
+        "op": "rt5081_update",
+        "lr": "0x46030643",
+        "args": [
+          180,
+          28,
+          63
+        ]
+      },
+      {
+        "op": "rt5081_update",
+        "lr": "0x4603065b",
+        "args": [
+          177,
+          72,
+          72
+        ]
+      },
+      {
+        "op": "mdelay",
+        "lr": "0x46030673",
+        "value": 12
+      },
+      {
+        "op": "set_reset_pin",
+        "lr": "0x46030679",
+        "value": 1
+      },
+      {
+        "op": "mdelay",
+        "lr": "0x4603067f",
+        "value": 12
+      },
+      {
+        "op": "set_reset_pin",
+        "lr": "0x46030685",
+        "value": 0
+      },
+      {
+        "op": "mdelay",
+        "lr": "0x4603068b",
+        "value": 7
+      },
+      {
+        "op": "set_reset_pin",
+        "lr": "0x46030691",
+        "value": 1
+      },
+      {
+        "op": "mdelay",
+        "lr": "0x46030697",
+        "value": 12
+      },
+      {
+        "op": "dsi_set_cmdq_V2",
+        "lr": "0x46030587",
+        "cmd": 17,
+        "data": "00",
+        "force": 1
+      },
+      {
+        "op": "mdelay",
+        "lr": "0x460305b7",
+        "value": 120
+      },
+      {
+        "op": "dsi_set_cmdq_V2",
+        "lr": "0x46030587",
+        "cmd": 41,
+        "data": "00",
+        "force": 1
+      },
+      {
+        "op": "mdelay",
+        "lr": "0x460305b7",
+        "value": 20
+      },
+      {
+        "op": "dsi_set_cmdq_V2",
+        "lr": "0x46030587",
+        "cmd": 240,
+        "data": "5a5a",
+        "force": 1
+      },
+      {
+        "op": "dsi_set_cmdq_V2",
+        "lr": "0x46030587",
+        "cmd": 241,
+        "data": "5a5a",
+        "force": 1
+      },
+      {
+        "op": "dsi_set_cmdq_V2",
+        "lr": "0x46030587",
+        "cmd": 252,
+        "data": "5a5a",
+        "force": 1
+      },
+      {
+        "op": "dsi_set_cmdq_V2",
+        "lr": "0x46030587",
+        "cmd": 179,
+        "data": "10",
+        "force": 1
+      },
+      {
+        "op": "dsi_set_cmdq_V2",
+        "lr": "0x46030587",
+        "cmd": 188,
+        "data": "20003c193002",
+        "force": 1
+      },
+      {
+        "op": "dsi_set_cmdq_V2",
+        "lr": "0x46030587",
+        "cmd": 240,
+        "data": "a5a5",
+        "force": 1
+      },
+      {
+        "op": "dsi_set_cmdq_V2",
+        "lr": "0x46030587",
+        "cmd": 241,
+        "data": "a5a5",
+        "force": 1
+      },
+      {
+        "op": "dsi_set_cmdq_V2",
+        "lr": "0x46030587",
+        "cmd": 252,
+        "data": "a5a5",
+        "force": 1
+      }
+    ],
+    "compare_id": [
+      {
+        "op": "set_reset_pin",
+        "lr": "0x460303ff",
+        "value": 0
+      },
+      {
+        "op": "pmic_write",
+        "lr": "0x4603040d",
+        "args": [
+          6708,
+          9,
+          15,
+          8
+        ]
+      },
+      {
+        "op": "pmic_write",
+        "lr": "0x4603041b",
+        "args": [
+          6080,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "op": "pmic_write",
+        "lr": "0x46030429",
+        "args": [
+          6092,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "op": "rt5081_update",
+        "lr": "0x46030433",
+        "args": [
+          178,
+          192,
+          192
+        ]
+      },
+      {
+        "op": "rt5081_update",
+        "lr": "0x4603043d",
+        "args": [
+          179,
+          28,
+          63
+        ]
+      },
+      {
+        "op": "rt5081_update",
+        "lr": "0x46030455",
+        "args": [
+          180,
+          28,
+          63
+        ]
+      },
+      {
+        "op": "rt5081_update",
+        "lr": "0x4603046d",
+        "args": [
+          177,
+          72,
+          72
+        ]
+      },
+      {
+        "op": "mdelay",
+        "lr": "0x46030485",
+        "value": 12
+      },
+      {
+        "op": "set_reset_pin",
+        "lr": "0x4603048b",
+        "value": 1
+      },
+      {
+        "op": "mdelay",
+        "lr": "0x46030491",
+        "value": 12
+      },
+      {
+        "op": "set_reset_pin",
+        "lr": "0x46030497",
+        "value": 0
+      },
+      {
+        "op": "mdelay",
+        "lr": "0x4603049d",
+        "value": 7
+      },
+      {
+        "op": "set_reset_pin",
+        "lr": "0x460304a3",
+        "value": 1
+      },
+      {
+        "op": "mdelay",
+        "lr": "0x460304a9",
+        "value": 12
+      },
+      {
+        "op": "dsi_set_cmdq",
+        "lr": "0x460304bf",
+        "words": [
+          145152
+        ],
+        "force": 1
+      },
+      {
+        "op": "dsi_dcs_read_lcm_reg_v2",
+        "lr": "0x460304cb",
+        "cmd": 4,
+        "count": 2,
+        "synthetic": "0000"
+      }
+    ],
+    "set_backlight_cmdq": [
+      {
+        "op": "dsi_set_cmdq_V2",
+        "lr": "0x46030587",
+        "cmd": 81,
+        "data": "5f",
+        "force": 1
+      }
+    ],
+    "update": [
+      {
+        "op": "dsi_set_cmdq",
+        "lr": "0x46030251",
+        "words": [
+          342274,
+          33751338,
+          56
+        ],
+        "force": 1
+      },
+      {
+        "op": "dsi_set_cmdq",
+        "lr": "0x46030279",
+        "words": [
+          342274,
+          55968043,
+          90
+        ],
+        "force": 1
+      },
+      {
+        "op": "dsi_set_cmdq",
+        "lr": "0x4603028d",
+        "words": [
+          2898185
+        ],
+        "force": 0
+      }
+    ]
+  },
+  "warnings": [
+    "Unassigned or unhandled callback slots: unknown_18, unknown_21, unknown_27",
+    "N1 LK profile: masked PMIC/RT5081 helpers are modeled as successful. ESD field names inferred from layout."
+  ],
+  "unhandled_callbacks": [
+    "unknown_18",
+    "unknown_21",
+    "unknown_27"
+  ],
+  "descriptor_file_offset": "0x79a08",
+  "params": {
+    "type": 2,
+    "lcm_if": 1,
+    "lcm_cmd_if": 0,
+    "width": 1080,
+    "height": 1920,
+    "dsi.mode": 2,
+    "dsi.switch_mode": 0,
+    "dsi.LANE_NUM": 4,
+    "dsi.data_format.color_order": 0,
+    "dsi.data_format.trans_seq": 0,
+    "dsi.data_format.padding": 0,
+    "dsi.data_format.format": 2,
+    "dsi.intermediat_buffer_num": 0,
+    "dsi.PS": 2,
+    "dsi.word_count": 0,
+    "dsi.packet_size": 256,
+    "dsi.packet_size_mult": 0,
+    "dsi.vertical_sync_active": 1,
+    "dsi.vertical_backporch": 3,
+    "dsi.vertical_frontporch": 4,
+    "dsi.vertical_frontporch_for_low_power": 0,
+    "dsi.vertical_active_line": 1920,
+    "dsi.horizontal_sync_active": 2,
+    "dsi.horizontal_backporch": 65,
+    "dsi.horizontal_frontporch": 219,
+    "dsi.horizontal_blanking_pixel": 0,
+    "dsi.horizontal_active_pixel": 1080,
+    "dsi.horizontal_bllp": 0,
+    "dsi.PLL_CLOCK": 416,
+    "dsi.customization_esd_check_enable": 1,
+    "dsi.esd_check_enable": 1,
+    "dsi.switch_mode_enable": 0,
+    "dsi.lcm_esd_check_table[0].cmd": 10,
+    "dsi.lcm_esd_check_table[0].count": 1,
+    "dsi.lcm_esd_check_table[0].para_list[0]": 156,
+    "dsi.lcm_esd_check_table[0].para_list[1]": 0,
+    "dsi.lcm_esd_check_table[0].para_list[2]": 0,
+    "dsi.lcm_esd_check_table[0].para_list[3]": 0,
+    "dsi.lcm_esd_check_table[0].para_list[4]": 0,
+    "dsi.lcm_esd_check_table[0].para_list[5]": 0,
+    "dsi.lcm_esd_check_table[0].para_list[6]": 0,
+    "dsi.lcm_esd_check_table[0].para_list[7]": 0,
+    "dsi.lcm_esd_check_table[0].para_list[8]": 0,
+    "dsi.lcm_esd_check_table[0].para_list[9]": 0
+  },
+  "unmapped": {},
+  "id": {
+    "cmd": 4,
+    "value": "a100",
+    "mask": "ff00",
+    "zero_return": 0
+  },
+  "linear_backlight": true,
+  "window_update": true,
+  "symbol": "s6d6fa1_fhd_dsi_vdo_byd_malata_lcm_drv",
+  "generated_callbacks": [
+    "set_util_funcs",
+    "get_params",
+    "init_power",
+    "suspend_power",
+    "resume_power",
+    "init",
+    "suspend",
+    "resume",
+    "compare_id",
+    "set_backlight_cmdq",
+    "update"
+  ]
+}

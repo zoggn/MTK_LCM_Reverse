@@ -1,0 +1,116 @@
+[
+  {
+    "op": "set_reset_pin",
+    "lr": "0x46030b55",
+    "value": 1
+  },
+  {
+    "op": "pmic_write",
+    "lr": "0x46030b63",
+    "args": [
+      6708,
+      9,
+      15,
+      8
+    ]
+  },
+  {
+    "op": "pmic_write",
+    "lr": "0x46030b71",
+    "args": [
+      6080,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "op": "pmic_write",
+    "lr": "0x46030b7f",
+    "args": [
+      6092,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "op": "rt5081_update",
+    "lr": "0x46030b89",
+    "args": [
+      178,
+      192,
+      192
+    ]
+  },
+  {
+    "op": "rt5081_update",
+    "lr": "0x46030b93",
+    "args": [
+      179,
+      28,
+      63
+    ]
+  },
+  {
+    "op": "rt5081_update",
+    "lr": "0x46030bab",
+    "args": [
+      180,
+      28,
+      63
+    ]
+  },
+  {
+    "op": "rt5081_update",
+    "lr": "0x46030bc3",
+    "args": [
+      177,
+      64,
+      64
+    ]
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x46030bdb",
+    "value": 10
+  },
+  {
+    "op": "rt5081_update",
+    "lr": "0x46030be5",
+    "args": [
+      177,
+      8,
+      8
+    ]
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x46030bfd",
+    "value": 20
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x46030aef",
+    "cmd": 17,
+    "data": "00",
+    "force": 1
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x46030b1f",
+    "value": 150
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x46030aef",
+    "cmd": 41,
+    "data": "00",
+    "force": 1
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x46030b1f",
+    "value": 20
+  }
+]

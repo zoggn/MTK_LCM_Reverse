@@ -1,0 +1,254 @@
+{
+  "pointer": 4,
+  "driver": [
+    "name",
+    "set_util_funcs",
+    "get_params",
+    "init",
+    "suspend",
+    "resume",
+    "init_power",
+    "suspend_power",
+    "resume_power",
+    "update",
+    "compare_id",
+    "unknown_11",
+    "unknown_12",
+    "set_backlight_cmdq",
+    "unknown_14",
+    "unknown_15",
+    "unknown_16",
+    "unknown_17",
+    "unknown_18",
+    "unknown_19",
+    "unknown_20",
+    "unknown_21",
+    "unknown_22",
+    "unknown_23",
+    "unknown_24",
+    "unknown_25",
+    "unknown_26",
+    "unknown_27",
+    "unknown_28",
+    "unknown_29",
+    "unknown_30"
+  ],
+  "util": [
+    "set_reset_pin",
+    "unknown_01",
+    "unknown_02",
+    "udelay",
+    "mdelay",
+    "unknown_05",
+    "unknown_06",
+    "unknown_07",
+    "unknown_08",
+    "unknown_09",
+    "dsi_set_cmdq_V2",
+    "dsi_set_cmdq",
+    "unknown_12",
+    "unknown_13",
+    "unknown_14",
+    "unknown_15",
+    "unknown_16",
+    "dsi_dcs_read_lcm_reg_v2",
+    "unknown_18",
+    "unknown_19",
+    "unknown_20",
+    "unknown_21",
+    "unknown_22",
+    "unknown_23",
+    "unknown_24",
+    "unknown_25",
+    "unknown_26"
+  ],
+  "params_size": 872,
+  "fields": {
+    "type": [
+      0,
+      4
+    ],
+    "lcm_if": [
+      8,
+      4
+    ],
+    "lcm_cmd_if": [
+      12,
+      4
+    ],
+    "width": [
+      24,
+      4
+    ],
+    "height": [
+      28,
+      4
+    ],
+    "dsi.mode": [
+      364,
+      4
+    ],
+    "dsi.switch_mode": [
+      368,
+      4
+    ],
+    "dsi.LANE_NUM": [
+      384,
+      4
+    ],
+    "dsi.data_format.color_order": [
+      388,
+      4
+    ],
+    "dsi.data_format.trans_seq": [
+      392,
+      4
+    ],
+    "dsi.data_format.padding": [
+      396,
+      4
+    ],
+    "dsi.data_format.format": [
+      400,
+      4
+    ],
+    "dsi.intermediat_buffer_num": [
+      404,
+      4
+    ],
+    "dsi.PS": [
+      408,
+      4
+    ],
+    "dsi.word_count": [
+      412,
+      4
+    ],
+    "dsi.packet_size": [
+      416,
+      4
+    ],
+    "dsi.packet_size_mult": [
+      420,
+      4
+    ],
+    "dsi.vertical_sync_active": [
+      424,
+      4
+    ],
+    "dsi.vertical_backporch": [
+      428,
+      4
+    ],
+    "dsi.vertical_frontporch": [
+      432,
+      4
+    ],
+    "dsi.vertical_frontporch_for_low_power": [
+      436,
+      4
+    ],
+    "dsi.vertical_active_line": [
+      440,
+      4
+    ],
+    "dsi.horizontal_sync_active": [
+      444,
+      4
+    ],
+    "dsi.horizontal_backporch": [
+      448,
+      4
+    ],
+    "dsi.horizontal_frontporch": [
+      452,
+      4
+    ],
+    "dsi.horizontal_blanking_pixel": [
+      456,
+      4
+    ],
+    "dsi.horizontal_active_pixel": [
+      460,
+      4
+    ],
+    "dsi.horizontal_bllp": [
+      464,
+      4
+    ],
+    "dsi.PLL_CLOCK": [
+      548,
+      4
+    ],
+    "dsi.customization_esd_check_enable": [
+      692,
+      4
+    ],
+    "dsi.esd_check_enable": [
+      696,
+      4
+    ],
+    "dsi.switch_mode_enable": [
+      740,
+      4
+    ],
+    "dsi.lcm_esd_check_table[0].cmd": [
+      728,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].count": [
+      729,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[0]": [
+      730,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[1]": [
+      731,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[2]": [
+      732,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[3]": [
+      733,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[4]": [
+      734,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[5]": [
+      735,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[6]": [
+      736,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[7]": [
+      737,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[8]": [
+      738,
+      1
+    ],
+    "dsi.lcm_esd_check_table[0].para_list[9]": [
+      739,
+      1
+    ]
+  },
+  "platform": {
+    "0x1fe30": "pmic_write",
+    "0x31eec": "log",
+    "0x32488": "log",
+    "0x308dc": "rt5081_update",
+    "0x3035c": "rt5081_update",
+    "0x310f8": "rt5081_update"
+  },
+  "sha256": "3ef1d70022ff1afc3aff0b2ccf8df2ac4a7bbdfa53a7b838f3e3951c9e1e695a",
+  "payload_sha256": "2f94874d3b30878debb3bb4870e7231bfcc96a40d8cc276f9828c415f31f0787"
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x46030eab",
+    "cmd": 40,
+    "data": "00",
+    "force": 1
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x46030edb",
+    "value": 10
+  },
+  {
+    "op": "dsi_set_cmdq_V2",
+    "lr": "0x46030eab",
+    "cmd": 16,
+    "data": "00",
+    "force": 1
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x46030edb",
+    "value": 120
+  },
+  {
+    "op": "set_reset_pin",
+    "lr": "0x46030f1b",
+    "value": 1
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x46030f21",
+    "value": 20
+  },
+  {
+    "op": "set_reset_pin",
+    "lr": "0x46030f27",
+    "value": 0
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x46030f2d",
+    "value": 20
+  },
+  {
+    "op": "set_reset_pin",
+    "lr": "0x46030f33",
+    "value": 1
+  },
+  {
+    "op": "mdelay",
+    "lr": "0x18002000",
+    "value": 100
+  }
+]

@@ -1,0 +1,90 @@
+{
+  "input": "lk.img",
+  "sha256": "3ef1d70022ff1afc3aff0b2ccf8df2ac4a7bbdfa53a7b838f3e3951c9e1e695a",
+  "container": "raw / MTK lk / LK",
+  "base": "0x46000000",
+  "pointer_bytes": 4,
+  "profile": "n1_lk",
+  "panels": [
+    {
+      "folder": "s6d6fa1_fhd_dsi_vdo_byd_malata_lcm_drv",
+      "name": "s6d6fa1_fhd_dsi_vdo_byd_malata_lcm_drv",
+      "descriptor": "0x46079808",
+      "width": 1080,
+      "height": 1920,
+      "pll": 416,
+      "init_events": 27,
+      "id": {
+        "cmd": 4,
+        "value": "a100",
+        "mask": "ff00",
+        "zero_return": 0
+      },
+      "error": null,
+      "warnings": [
+        "Unassigned or unhandled callback slots: unknown_18, unknown_21, unknown_27",
+        "N1 LK profile: masked PMIC/RT5081 helpers are modeled as successful. ESD field names inferred from layout."
+      ]
+    },
+    {
+      "folder": "td4310_fhd_dsi_vdo_chuangwei_malata",
+      "name": "td4310_fhd_dsi_vdo_chuangwei_malata",
+      "descriptor": "0x4607a29c",
+      "width": 1080,
+      "height": 1920,
+      "pll": 468,
+      "init_events": 15,
+      "id": {
+        "cmd": 191,
+        "value": "023c",
+        "mask": "ffff",
+        "zero_return": 0
+      },
+      "error": null,
+      "warnings": [
+        "Unassigned or unhandled callback slots: unknown_18, unknown_21, unknown_27",
+        "N1 LK profile: masked PMIC/RT5081 helpers are modeled as successful. ESD field names inferred from layout."
+      ]
+    },
+    {
+      "folder": "otm1287a_hd720_dsi_vdo_factory",
+      "name": "otm1287a_hd720_dsi_vdo_factory",
+      "descriptor": "0x4607ecf0",
+      "width": 720,
+      "height": 1280,
+      "pll": 218,
+      "init_events": 132,
+      "id": {
+        "cmd": 161,
+        "value": "008b",
+        "mask": "00ff",
+        "zero_return": 0
+      },
+      "error": null,
+      "warnings": [
+        "N1 LK profile: masked PMIC/RT5081 helpers are modeled as successful. ESD field names inferred from layout.",
+        "Some nonzero parameter bytes have no mapped fields. See unmapped."
+      ]
+    },
+    {
+      "folder": "nt36672_fhd_dsi_vdo_t556_zzw",
+      "name": "nt36672_fhd_dsi_vdo_t556_zzw",
+      "descriptor": "0x4607f014",
+      "width": 1080,
+      "height": 1920,
+      "pll": 416,
+      "init_events": 196,
+      "id": {
+        "cmd": 244,
+        "value": "7000",
+        "mask": "ff00",
+        "zero_return": 0
+      },
+      "error": null,
+      "warnings": [
+        "Unassigned or unhandled callback slots: unknown_18, unknown_21, unknown_27",
+        "N1 LK profile: masked PMIC/RT5081 helpers are modeled as successful. ESD field names inferred from layout."
+      ]
+    }
+  ]
+}

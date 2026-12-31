@@ -1,0 +1,8 @@
+OK thumb s6d6fa1_fhd_dsi_vdo_byd_malata_lcm_drv 9 traces, mapped fields and ID match/mismatch
+OK aarch64 s6d6fa1_fhd_dsi_vdo_byd_malata_lcm_drv 9 traces, mapped fields and ID match/mismatch
+OK thumb td4310_fhd_dsi_vdo_chuangwei_malata 9 traces, mapped fields and ID match/mismatch
+OK aarch64 td4310_fhd_dsi_vdo_chuangwei_malata 9 traces, mapped fields and ID match/mismatch
+OK thumb otm1287a_hd720_dsi_vdo_factory 4 traces, mapped fields and ID match/mismatch
+OK aarch64 otm1287a_hd720_dsi_vdo_factory 4 traces, mapped fields and ID match/mismatch
+OK thumb nt36672_fhd_dsi_vdo_t556_zzw 9 traces, mapped fields and ID match/mismatch
+OK aarch64 nt36672_fhd_dsi_vdo_t556_zzw 9 traces, mapped fields and ID match/mismatch

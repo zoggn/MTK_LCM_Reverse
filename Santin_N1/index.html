@@ -1,0 +1,2126 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LCM Reverse / lk.img</title><style>
+:root{color-scheme:light;--ink:#162a39;--green:#006958;--line:#d6e1e5}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif;background:#f3f6f7}
+main{max-width:1080px;margin:36px auto;padding:0 22px 42px}h1,h2,h3,p{margin:0 0 .7em}h1{font-size:clamp(26px,4vw,40px);letter-spacing:-1.6px}
+h2{font-size:20px;overflow-wrap:anywhere;letter-spacing:-.4px}h3{font-size:15px;margin:20px 0 8px}
+header{padding:24px 0 18px;border-top:5px solid var(--green)}
+code,pre,.mono{font:13px/1.6 Consolas,monospace;overflow-wrap:anywhere}pre{white-space:pre-wrap;max-height:460px;overflow:auto;padding:16px;background:#152c3b;color:#e1f7f2}
+a{color:var(--green);text-underline-offset:3px}section{padding:24px;margin:24px 0;background:white;border:1px solid var(--line)}
+section:target{border-left:4px solid var(--green)}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}
+td,th{padding:9px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;background:#e8eff1;font-size:12px}
+details{border-top:1px solid var(--line);padding:11px 0}summary{cursor:pointer;font-weight:600;color:var(--green)}
+.scroll{overflow:auto}.warn{background:#fff3e3;color:#773f0d;padding:12px 16px;font-size:14px}.muted{color:#506977}
+.kicker{color:var(--green);font-size:12px;font-weight:bold;letter-spacing:1.6px}
+@media(max-width:600px){main{margin:12px auto;padding:0 12px}section{padding:14px}td,th{padding:7px}h2{font-size:17px}}
+</style><main id="top">
+<header><p class="kicker">LCM REVERSE   /   ОТЧЁТ ПО ОБРАЗУ</p>
+<h1>lk.img · ARM32</h1>
+<p>База <code>0x46000000</code>   ·   Указатель 4 Б   ·   Профиль <code>n1_lk</code></p>
+<div class="mono muted">SHA-256  3ef1d70022ff1afc3aff0b2ccf8df2ac4a7bbdfa53a7b838f3e3951c9e1e695a</div></header><div class="scroll"><table><thead><tr><th>Панель</th><th>LCM_DRIVER</th><th>Разрешение</th><th>PLL</th><th>Запрос ID → ответ</th><th>События init</th></tr></thead><tbody><tr><td><a href="#p0">S6D6FA1</a></td><td>0x46079808</td><td>1080 × 1920</td><td>416</td><td><code>04 → A1 xx</code></td><td>27</td></tr><tr><td><a href="#p1">TD4310</a></td><td>0x4607a29c</td><td>1080 × 1920</td><td>468</td><td><code>BF → 02 3C</code></td><td>15</td></tr><tr><td><a href="#p2">OTM1287A</a></td><td>0x4607ecf0</td><td>720 × 1280</td><td>218</td><td><code>A1 → xx 8B</code></td><td>132</td></tr><tr><td><a href="#p3">NT36672</a></td><td>0x4607f014</td><td>1080 × 1920</td><td>416</td><td><code>F4 → 70 xx</code></td><td>196</td></tr></tbody></table></div><p class="muted">xx — байт не влияет на результат в проверенных примерах. ID получены подстановкой ответов в эмуляторе. Наличие записи в образе не определяет установленную панель.</p><p class="warn">Исполнение на модели. Вызовы питания, если распознаны, записаны без обращения к железу. Перед переносом проверьте распиновку, питание и ABI. update и подсветка показаны на тестовых значениях.</p><section id="p0"><h2>s6d6fa1_fhd_dsi_vdo_byd_malata_lcm_drv</h2><p><a href="s6d6fa1_fhd_dsi_vdo_byd_malata_lcm_drv/report.json">JSON</a>   <a href="s6d6fa1_fhd_dsi_vdo_byd_malata_lcm_drv/entries.asm">ASM</a>   <a href="s6d6fa1_fhd_dsi_vdo_byd_malata_lcm_drv/s6d6fa1_fhd_dsi_vdo_byd_malata_lcm_drv.c">Исходник C</a>   <a href="#top">К списку</a></p><div class="scroll"><table><thead><tr><th>Ось</th><th>Sync</th><th>Back porch</th><th>Front porch</th><th>Active</th></tr></thead><tbody><tr><td>H</td><td>2</td><td>65</td><td>219</td><td>1080</td></tr><tr><td>V</td><td>1</td><td>3</td><td>4</td><td>1920</td></tr></tbody></table></div><p class="muted">DSI mode 2   ·   Lanes 4   ·   PLL_CLOCK 416   ·   ESD enable 1</p><details><summary>Параметры и адреса</summary><pre>{
+  &quot;methods&quot;: {
+    &quot;set_util_funcs&quot;: &quot;0x4603034d&quot;,
+    &quot;get_params&quot;: &quot;0x460302a5&quot;,
+    &quot;init&quot;: &quot;0x460305e1&quot;,
+    &quot;suspend&quot;: &quot;0x460306f1&quot;,
+    &quot;resume&quot;: &quot;0x460306ed&quot;,
+    &quot;init_power&quot;: &quot;0x460301fd&quot;,
+    &quot;suspend_power&quot;: &quot;0x46030201&quot;,
+    &quot;resume_power&quot;: &quot;0x46030205&quot;,
+    &quot;update&quot;: &quot;0x46030209&quot;,
+    &quot;compare_id&quot;: &quot;0x460303f1&quot;,
+    &quot;set_backlight_cmdq&quot;: &quot;0x46030751&quot;,
+    &quot;unknown_18&quot;: &quot;0x46030299&quot;,
+    &quot;unknown_21&quot;: &quot;0x4603029d&quot;,
+    &quot;unknown_27&quot;: &quot;0x460302a1&quot;
+  },
+  &quot;fields&quot;: {
+    &quot;type&quot;: 2,
+    &quot;lcm_if&quot;: 1,
+    &quot;lcm_cmd_if&quot;: 0,
+    &quot;width&quot;: 1080,
+    &quot;height&quot;: 1920,
+    &quot;dsi.mode&quot;: 2,
+    &quot;dsi.switch_mode&quot;: 0,
+    &quot;dsi.LANE_NUM&quot;: 4,
+    &quot;dsi.data_format.color_order&quot;: 0,
+    &quot;dsi.data_format.trans_seq&quot;: 0,
+    &quot;dsi.data_format.padding&quot;: 0,
+    &quot;dsi.data_format.format&quot;: 2,
+    &quot;dsi.intermediat_buffer_num&quot;: 0,
+    &quot;dsi.PS&quot;: 2,
+    &quot;dsi.word_count&quot;: 0,
+    &quot;dsi.packet_size&quot;: 256,
+    &quot;dsi.packet_size_mult&quot;: 0,
+    &quot;dsi.vertical_sync_active&quot;: 1,
+    &quot;dsi.vertical_backporch&quot;: 3,
+    &quot;dsi.vertical_frontporch&quot;: 4,
+    &quot;dsi.vertical_frontporch_for_low_power&quot;: 0,
+    &quot;dsi.vertical_active_line&quot;: 1920,
+    &quot;dsi.horizontal_sync_active&quot;: 2,
+    &quot;dsi.horizontal_backporch&quot;: 65,
+    &quot;dsi.horizontal_frontporch&quot;: 219,
+    &quot;dsi.horizontal_blanking_pixel&quot;: 0,
+    &quot;dsi.horizontal_active_pixel&quot;: 1080,
+    &quot;dsi.horizontal_bllp&quot;: 0,
+    &quot;dsi.PLL_CLOCK&quot;: 416,
+    &quot;dsi.customization_esd_check_enable&quot;: 1,
+    &quot;dsi.esd_check_enable&quot;: 1,
+    &quot;dsi.switch_mode_enable&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].cmd&quot;: 10,
+    &quot;dsi.lcm_esd_check_table[0].count&quot;: 1,
+    &quot;dsi.lcm_esd_check_table[0].para_list[0]&quot;: 156,
+    &quot;dsi.lcm_esd_check_table[0].para_list[1]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[2]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[3]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[4]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[5]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[6]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[7]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[8]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[9]&quot;: 0
+  }
+}</pre></details><details open><summary>init · 27</summary><div class="scroll"><table><thead><tr><th>№</th><th>Вызов</th><th>Значение</th><th>LR</th></tr></thead><tbody><tr><td>1</td><td><code>set_reset_pin</code></td><td><code>0</code></td><td>0x460305ed</td></tr><tr><td>2</td><td><code>pmic_write</code></td><td><code>0x1a34, 0x9, 0xf, 0x8</code></td><td>0x460305fb</td></tr><tr><td>3</td><td><code>pmic_write</code></td><td><code>0x17c0, 0x1, 0x1, 0x0</code></td><td>0x46030609</td></tr><tr><td>4</td><td><code>pmic_write</code></td><td><code>0x17cc, 0x1, 0x1, 0x0</code></td><td>0x46030617</td></tr><tr><td>5</td><td><code>rt5081_update</code></td><td><code>0xb2, 0xc0, 0xc0</code></td><td>0x46030621</td></tr><tr><td>6</td><td><code>rt5081_update</code></td><td><code>0xb3, 0x1c, 0x3f</code></td><td>0x4603062b</td></tr><tr><td>7</td><td><code>rt5081_update</code></td><td><code>0xb4, 0x1c, 0x3f</code></td><td>0x46030643</td></tr><tr><td>8</td><td><code>rt5081_update</code></td><td><code>0xb1, 0x48, 0x48</code></td><td>0x4603065b</td></tr><tr><td>9</td><td><code>mdelay</code></td><td><code>12</code></td><td>0x46030673</td></tr><tr><td>10</td><td><code>set_reset_pin</code></td><td><code>1</code></td><td>0x46030679</td></tr><tr><td>11</td><td><code>mdelay</code></td><td><code>12</code></td><td>0x4603067f</td></tr><tr><td>12</td><td><code>set_reset_pin</code></td><td><code>0</code></td><td>0x46030685</td></tr><tr><td>13</td><td><code>mdelay</code></td><td><code>7</code></td><td>0x4603068b</td></tr><tr><td>14</td><td><code>set_reset_pin</code></td><td><code>1</code></td><td>0x46030691</td></tr><tr><td>15</td><td><code>mdelay</code></td><td><code>12</code></td><td>0x46030697</td></tr><tr><td>16</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x11   00  force=1</code></td><td>0x46030587</td></tr><tr><td>17</td><td><code>mdelay</code></td><td><code>120</code></td><td>0x460305b7</td></tr><tr><td>18</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x29   00  force=1</code></td><td>0x46030587</td></tr><tr><td>19</td><td><code>mdelay</code></td><td><code>20</code></td><td>0x460305b7</td></tr><tr><td>20</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xF0   5A 5A  force=1</code></td><td>0x46030587</td></tr><tr><td>21</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xF1   5A 5A  force=1</code></td><td>0x46030587</td></tr><tr><td>22</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFC   5A 5A  force=1</code></td><td>0x46030587</td></tr><tr><td>23</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xB3   10  force=1</code></td><td>0x46030587</td></tr><tr><td>24</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xBC   20 00 3C 19 30 02  force=1</code></td><td>0x46030587</td></tr><tr><td>25</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xF0   A5 A5  force=1</code></td><td>0x46030587</td></tr><tr><td>26</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xF1   A5 A5  force=1</code></td><td>0x46030587</td></tr><tr><td>27</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFC   A5 A5  force=1</code></td><td>0x46030587</td></tr></tbody></table></div></details><details><summary>suspend · 9</summary><div class="scroll"><table><thead><tr><th>№</th><th>Вызов</th><th>Значение</th><th>LR</th></tr></thead><tbody><tr><td>1</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x28     force=1</code></td><td>0x46030587</td></tr><tr><td>2</td><td><code>mdelay</code></td><td><code>20</code></td><td>0x460305b7</td></tr><tr><td>3</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x10     force=1</code></td><td>0x46030587</td></tr><tr><td>4</td><td><code>mdelay</code></td><td><code>80</code></td><td>0x460305b7</td></tr><tr><td>5</td><td><code>rt5081_update</code></td><td><code>0xb1, 0x0, 0x48</code></td><td>0x46030707</td></tr><tr><td>6</td><td><code>mdelay</code></td><td><code>5</code></td><td>0x4603071f</td></tr><tr><td>7</td><td><code>set_reset_pin</code></td><td><code>0</code></td><td>0x46030725</td></tr><tr><td>8</td><td><code>mdelay</code></td><td><code>10</code></td><td>0x4603072b</td></tr><tr><td>9</td><td><code>set_reset_pin</code></td><td><code>1</code></td><td>0x18002000</td></tr></tbody></table></div></details><details><summary>resume · 27</summary><div class="scroll"><table><thead><tr><th>№</th><th>Вызов</th><th>Значение</th><th>LR</th></tr></thead><tbody><tr><td>1</td><td><code>set_reset_pin</code></td><td><code>0</code></td><td>0x460305ed</td></tr><tr><td>2</td><td><code>pmic_write</code></td><td><code>0x1a34, 0x9, 0xf, 0x8</code></td><td>0x460305fb</td></tr><tr><td>3</td><td><code>pmic_write</code></td><td><code>0x17c0, 0x1, 0x1, 0x0</code></td><td>0x46030609</td></tr><tr><td>4</td><td><code>pmic_write</code></td><td><code>0x17cc, 0x1, 0x1, 0x0</code></td><td>0x46030617</td></tr><tr><td>5</td><td><code>rt5081_update</code></td><td><code>0xb2, 0xc0, 0xc0</code></td><td>0x46030621</td></tr><tr><td>6</td><td><code>rt5081_update</code></td><td><code>0xb3, 0x1c, 0x3f</code></td><td>0x4603062b</td></tr><tr><td>7</td><td><code>rt5081_update</code></td><td><code>0xb4, 0x1c, 0x3f</code></td><td>0x46030643</td></tr><tr><td>8</td><td><code>rt5081_update</code></td><td><code>0xb1, 0x48, 0x48</code></td><td>0x4603065b</td></tr><tr><td>9</td><td><code>mdelay</code></td><td><code>12</code></td><td>0x46030673</td></tr><tr><td>10</td><td><code>set_reset_pin</code></td><td><code>1</code></td><td>0x46030679</td></tr><tr><td>11</td><td><code>mdelay</code></td><td><code>12</code></td><td>0x4603067f</td></tr><tr><td>12</td><td><code>set_reset_pin</code></td><td><code>0</code></td><td>0x46030685</td></tr><tr><td>13</td><td><code>mdelay</code></td><td><code>7</code></td><td>0x4603068b</td></tr><tr><td>14</td><td><code>set_reset_pin</code></td><td><code>1</code></td><td>0x46030691</td></tr><tr><td>15</td><td><code>mdelay</code></td><td><code>12</code></td><td>0x46030697</td></tr><tr><td>16</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x11   00  force=1</code></td><td>0x46030587</td></tr><tr><td>17</td><td><code>mdelay</code></td><td><code>120</code></td><td>0x460305b7</td></tr><tr><td>18</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x29   00  force=1</code></td><td>0x46030587</td></tr><tr><td>19</td><td><code>mdelay</code></td><td><code>20</code></td><td>0x460305b7</td></tr><tr><td>20</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xF0   5A 5A  force=1</code></td><td>0x46030587</td></tr><tr><td>21</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xF1   5A 5A  force=1</code></td><td>0x46030587</td></tr><tr><td>22</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFC   5A 5A  force=1</code></td><td>0x46030587</td></tr><tr><td>23</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xB3   10  force=1</code></td><td>0x46030587</td></tr><tr><td>24</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xBC   20 00 3C 19 30 02  force=1</code></td><td>0x46030587</td></tr><tr><td>25</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xF0   A5 A5  force=1</code></td><td>0x46030587</td></tr><tr><td>26</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xF1   A5 A5  force=1</code></td><td>0x46030587</td></tr><tr><td>27</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFC   A5 A5  force=1</code></td><td>0x46030587</td></tr></tbody></table></div></details><details><summary>compare_id · 17</summary><div class="scroll"><table><thead><tr><th>№</th><th>Вызов</th><th>Значение</th><th>LR</th></tr></thead><tbody><tr><td>1</td><td><code>set_reset_pin</code></td><td><code>0</code></td><td>0x460303ff</td></tr><tr><td>2</td><td><code>pmic_write</code></td><td><code>0x1a34, 0x9, 0xf, 0x8</code></td><td>0x4603040d</td></tr><tr><td>3</td><td><code>pmic_write</code></td><td><code>0x17c0, 0x1, 0x1, 0x0</code></td><td>0x4603041b</td></tr><tr><td>4</td><td><code>pmic_write</code></td><td><code>0x17cc, 0x1, 0x1, 0x0</code></td><td>0x46030429</td></tr><tr><td>5</td><td><code>rt5081_update</code></td><td><code>0xb2, 0xc0, 0xc0</code></td><td>0x46030433</td></tr><tr><td>6</td><td><code>rt5081_update</code></td><td><code>0xb3, 0x1c, 0x3f</code></td><td>0x4603043d</td></tr><tr><td>7</td><td><code>rt5081_update</code></td><td><code>0xb4, 0x1c, 0x3f</code></td><td>0x46030455</td></tr><tr><td>8</td><td><code>rt5081_update</code></td><td><code>0xb1, 0x48, 0x48</code></td><td>0x4603046d</td></tr><tr><td>9</td><td><code>mdelay</code></td><td><code>12</code></td><td>0x46030485</td></tr><tr><td>10</td><td><code>set_reset_pin</code></td><td><code>1</code></td><td>0x4603048b</td></tr><tr><td>11</td><td><code>mdelay</code></td><td><code>12</code></td><td>0x46030491</td></tr><tr><td>12</td><td><code>set_reset_pin</code></td><td><code>0</code></td><td>0x46030497</td></tr><tr><td>13</td><td><code>mdelay</code></td><td><code>7</code></td><td>0x4603049d</td></tr><tr><td>14</td><td><code>set_reset_pin</code></td><td><code>1</code></td><td>0x460304a3</td></tr><tr><td>15</td><td><code>mdelay</code></td><td><code>12</code></td><td>0x460304a9</td></tr><tr><td>16</td><td><code>dsi_set_cmdq</code></td><td><code>00023700  force=1</code></td><td>0x460304bf</td></tr><tr><td>17</td><td><code>dsi_dcs_read_lcm_reg_v2</code></td><td><code>0x04   2 B   (модель)</code></td><td>0x460304cb</td></tr></tbody></table></div></details><details><summary>set_backlight_cmdq · 1</summary><div class="scroll"><table><thead><tr><th>№</th><th>Вызов</th><th>Значение</th><th>LR</th></tr></thead><tbody><tr><td>1</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x51   5F  force=1</code></td><td>0x46030587</td></tr></tbody></table></div></details><details><summary>update · 3</summary><div class="scroll"><table><thead><tr><th>№</th><th>Вызов</th><th>Значение</th><th>LR</th></tr></thead><tbody><tr><td>1</td><td><code>dsi_set_cmdq</code></td><td><code>00053902 0203012A 00000038  force=1</code></td><td>0x46030251</td></tr><tr><td>2</td><td><code>dsi_set_cmdq</code></td><td><code>00053902 0356012B 0000005A  force=1</code></td><td>0x46030279</td></tr><tr><td>3</td><td><code>dsi_set_cmdq</code></td><td><code>002C3909  force=0</code></td><td>0x4603028d</td></tr></tbody></table></div></details><details><summary>Сгенерированный C</summary><pre>/* Reconstructed LCM for s6d6fa1_fhd_dsi_vdo_byd_malata_lcm_drv (trace-based port).
+ * Review board power, control flow and ESD settings before integration.
+ * Image SHA-256 3ef1d70022ff1afc3aff0b2ccf8df2ac4a7bbdfa53a7b838f3e3951c9e1e695a */
+#include &quot;lcm_drv.h&quot;
+#ifdef BUILD_LK
+#include &lt;string.h&gt;
+#else
+#include &lt;linux/string.h&gt;
+#endif
+#include &quot;panel_board.h&quot;
+
+static LCM_UTIL_FUNCS util;
+
+static void set_util_funcs(const LCM_UTIL_FUNCS *f)
+{
+    util = *f;
+}
+
+static void get_params(LCM_PARAMS *p)
+{
+    memset(p, 0, sizeof(*p));
+    p-&gt;type = 2;
+    p-&gt;lcm_if = 1;
+    p-&gt;width = 1080;
+    p-&gt;height = 1920;
+    p-&gt;dsi.mode = 2;
+    p-&gt;dsi.LANE_NUM = 4;
+    p-&gt;dsi.data_format.format = 2;
+    p-&gt;dsi.PS = 2;
+    p-&gt;dsi.packet_size = 256;
+    p-&gt;dsi.vertical_sync_active = 1;
+    p-&gt;dsi.vertical_backporch = 3;
+    p-&gt;dsi.vertical_frontporch = 4;
+    p-&gt;dsi.vertical_active_line = 1920;
+    p-&gt;dsi.horizontal_sync_active = 2;
+    p-&gt;dsi.horizontal_backporch = 65;
+    p-&gt;dsi.horizontal_frontporch = 219;
+    p-&gt;dsi.horizontal_active_pixel = 1080;
+    p-&gt;dsi.PLL_CLOCK = 416;
+    p-&gt;dsi.customization_esd_check_enable = 1;
+    p-&gt;dsi.esd_check_enable = 1;
+    p-&gt;dsi.lcm_esd_check_table[0].cmd = 0xa;
+    p-&gt;dsi.lcm_esd_check_table[0].count = 1;
+    p-&gt;dsi.lcm_esd_check_table[0].para_list[0] = 0x9c;
+}
+
+static void init_power(void)
+{
+    /* No observed utility calls. Check direct platform calls separately. */
+}
+
+static void suspend_power(void)
+{
+    /* No observed utility calls. Check direct platform calls separately. */
+}
+
+static void resume_power(void)
+{
+    /* No observed utility calls. Check direct platform calls separately. */
+}
+
+static void init(void)
+{
+    util.set_reset_pin(0);
+    panel_pmic_write(0x1a34, 0x9, 0xf, 0x8);
+    panel_pmic_write(0x17c0, 0x1, 0x1, 0x0);
+    panel_pmic_write(0x17cc, 0x1, 0x1, 0x0);
+    panel_rt5081_update(0xb2, 0xc0, 0xc0);
+    panel_rt5081_update(0xb3, 0x1c, 0x3f);
+    panel_rt5081_update(0xb4, 0x1c, 0x3f);
+    panel_rt5081_update(0xb1, 0x48, 0x48);
+    util.mdelay(12);
+    util.set_reset_pin(1);
+    util.mdelay(12);
+    util.set_reset_pin(0);
+    util.mdelay(7);
+    util.set_reset_pin(1);
+    util.mdelay(12);
+    {
+        unsigned char data[] = { 0x00 };
+        util.dsi_set_cmdq_V2(0x11, 1, data, 1);
+    }
+    util.mdelay(120);
+    {
+        unsigned char data[] = { 0x00 };
+        util.dsi_set_cmdq_V2(0x29, 1, data, 1);
+    }
+    util.mdelay(20);
+    {
+        unsigned char data[] = { 0x5a, 0x5a };
+        util.dsi_set_cmdq_V2(0xf0, 2, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x5a, 0x5a };
+        util.dsi_set_cmdq_V2(0xf1, 2, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x5a, 0x5a };
+        util.dsi_set_cmdq_V2(0xfc, 2, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x10 };
+        util.dsi_set_cmdq_V2(0xb3, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x20, 0x00, 0x3c, 0x19, 0x30, 0x02 };
+        util.dsi_set_cmdq_V2(0xbc, 6, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xa5, 0xa5 };
+        util.dsi_set_cmdq_V2(0xf0, 2, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xa5, 0xa5 };
+        util.dsi_set_cmdq_V2(0xf1, 2, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xa5, 0xa5 };
+        util.dsi_set_cmdq_V2(0xfc, 2, data, 1);
+    }
+}
+
+static void suspend(void)
+{
+    {
+        unsigned char data[] = { 0 };
+        util.dsi_set_cmdq_V2(0x28, 0, data, 1);
+    }
+    util.mdelay(20);
+    {
+        unsigned char data[] = { 0 };
+        util.dsi_set_cmdq_V2(0x10, 0, data, 1);
+    }
+    util.mdelay(80);
+    panel_rt5081_update(0xb1, 0x0, 0x48);
+    util.mdelay(5);
+    util.set_reset_pin(0);
+    util.mdelay(10);
+    util.set_reset_pin(1);
+}
+
+static void resume(void)
+{
+    init();
+}
+
+static unsigned int compare_id(void)
+{
+    unsigned char id[2] = {0};
+    util.set_reset_pin(0);
+    panel_pmic_write(0x1a34, 0x9, 0xf, 0x8);
+    panel_pmic_write(0x17c0, 0x1, 0x1, 0x0);
+    panel_pmic_write(0x17cc, 0x1, 0x1, 0x0);
+    panel_rt5081_update(0xb2, 0xc0, 0xc0);
+    panel_rt5081_update(0xb3, 0x1c, 0x3f);
+    panel_rt5081_update(0xb4, 0x1c, 0x3f);
+    panel_rt5081_update(0xb1, 0x48, 0x48);
+    util.mdelay(12);
+    util.set_reset_pin(1);
+    util.mdelay(12);
+    util.set_reset_pin(0);
+    util.mdelay(7);
+    util.set_reset_pin(1);
+    util.mdelay(12);
+    {
+        unsigned int q[] = { 0x00023700 };
+        util.dsi_set_cmdq(q, 1, 1);
+    }
+    util.dsi_dcs_read_lcm_reg_v2(0x04, id, sizeof(id));
+    return (id[0] &amp; 0xff) == 0xa1;
+}
+
+static void set_backlight_cmdq(void *handle, unsigned int level)
+{
+    (void)handle;
+    {
+        unsigned char data[] = { (unsigned char)level };
+        util.dsi_set_cmdq_V2(0x51, 1, data, 1);
+    }
+}
+
+static void update(unsigned x, unsigned y, unsigned width, unsigned height)
+{
+    unsigned int x1 = x + width - 1, y1 = y + height - 1;
+    unsigned int q[3];
+    q[0] = 0x00053902;
+    q[1] = 0x2a | (x &amp; 0xff00) | ((x &amp; 255) &lt;&lt; 16) | ((x1 &gt;&gt; 8) &lt;&lt; 24);
+    q[2] = x1 &amp; 255;
+    util.dsi_set_cmdq(q, 3, 1);
+    q[1] = 0x2b | (y &amp; 0xff00) | ((y &amp; 255) &lt;&lt; 16) | ((y1 &gt;&gt; 8) &lt;&lt; 24);
+    q[2] = y1 &amp; 255;
+    util.dsi_set_cmdq(q, 3, 1);
+    q[0] = 0x002c3909;
+    util.dsi_set_cmdq(q, 1, 0);
+}
+
+LCM_DRIVER s6d6fa1_fhd_dsi_vdo_byd_malata_lcm_drv = {
+    .name = &quot;s6d6fa1_fhd_dsi_vdo_byd_malata_lcm_drv&quot;,
+    .set_util_funcs = set_util_funcs,
+    .get_params = get_params,
+    .init_power = init_power,
+    .suspend_power = suspend_power,
+    .resume_power = resume_power,
+    .init = init,
+    .suspend = suspend,
+    .resume = resume,
+    .compare_id = compare_id,
+    .set_backlight_cmdq = set_backlight_cmdq,
+    .update = update,
+};
+</pre></details><p class="muted">Unassigned or unhandled callback slots: unknown_18, unknown_21, unknown_27</p><p class="muted">N1 LK profile: masked PMIC/RT5081 helpers are modeled as successful. ESD field names inferred from layout.</p></section><section id="p1"><h2>td4310_fhd_dsi_vdo_chuangwei_malata</h2><p><a href="td4310_fhd_dsi_vdo_chuangwei_malata/report.json">JSON</a>   <a href="td4310_fhd_dsi_vdo_chuangwei_malata/entries.asm">ASM</a>   <a href="td4310_fhd_dsi_vdo_chuangwei_malata/td4310_fhd_dsi_vdo_chuangwei_malata.c">Исходник C</a>   <a href="#top">К списку</a></p><div class="scroll"><table><thead><tr><th>Ось</th><th>Sync</th><th>Back porch</th><th>Front porch</th><th>Active</th></tr></thead><tbody><tr><td>H</td><td>4</td><td>100</td><td>100</td><td>1080</td></tr><tr><td>V</td><td>2</td><td>4</td><td>24</td><td>1920</td></tr></tbody></table></div><p class="muted">DSI mode 2   ·   Lanes 4   ·   PLL_CLOCK 468   ·   ESD enable 1</p><details><summary>Параметры и адреса</summary><pre>{
+  &quot;methods&quot;: {
+    &quot;set_util_funcs&quot;: &quot;0x460308cd&quot;,
+    &quot;get_params&quot;: &quot;0x46030829&quot;,
+    &quot;init&quot;: &quot;0x46030b49&quot;,
+    &quot;suspend&quot;: &quot;0x46030c71&quot;,
+    &quot;resume&quot;: &quot;0x46030c6d&quot;,
+    &quot;init_power&quot;: &quot;0x46030781&quot;,
+    &quot;suspend_power&quot;: &quot;0x46030785&quot;,
+    &quot;resume_power&quot;: &quot;0x46030789&quot;,
+    &quot;update&quot;: &quot;0x4603078d&quot;,
+    &quot;compare_id&quot;: &quot;0x46030971&quot;,
+    &quot;set_backlight_cmdq&quot;: &quot;0x46030d0d&quot;,
+    &quot;unknown_18&quot;: &quot;0x4603081d&quot;,
+    &quot;unknown_21&quot;: &quot;0x46030821&quot;,
+    &quot;unknown_27&quot;: &quot;0x46030825&quot;
+  },
+  &quot;fields&quot;: {
+    &quot;type&quot;: 2,
+    &quot;lcm_if&quot;: 1,
+    &quot;lcm_cmd_if&quot;: 0,
+    &quot;width&quot;: 1080,
+    &quot;height&quot;: 1920,
+    &quot;dsi.mode&quot;: 2,
+    &quot;dsi.switch_mode&quot;: 0,
+    &quot;dsi.LANE_NUM&quot;: 4,
+    &quot;dsi.data_format.color_order&quot;: 0,
+    &quot;dsi.data_format.trans_seq&quot;: 0,
+    &quot;dsi.data_format.padding&quot;: 0,
+    &quot;dsi.data_format.format&quot;: 2,
+    &quot;dsi.intermediat_buffer_num&quot;: 0,
+    &quot;dsi.PS&quot;: 2,
+    &quot;dsi.word_count&quot;: 0,
+    &quot;dsi.packet_size&quot;: 256,
+    &quot;dsi.packet_size_mult&quot;: 0,
+    &quot;dsi.vertical_sync_active&quot;: 2,
+    &quot;dsi.vertical_backporch&quot;: 4,
+    &quot;dsi.vertical_frontporch&quot;: 24,
+    &quot;dsi.vertical_frontporch_for_low_power&quot;: 0,
+    &quot;dsi.vertical_active_line&quot;: 1920,
+    &quot;dsi.horizontal_sync_active&quot;: 4,
+    &quot;dsi.horizontal_backporch&quot;: 100,
+    &quot;dsi.horizontal_frontporch&quot;: 100,
+    &quot;dsi.horizontal_blanking_pixel&quot;: 0,
+    &quot;dsi.horizontal_active_pixel&quot;: 1080,
+    &quot;dsi.horizontal_bllp&quot;: 0,
+    &quot;dsi.PLL_CLOCK&quot;: 468,
+    &quot;dsi.customization_esd_check_enable&quot;: 1,
+    &quot;dsi.esd_check_enable&quot;: 1,
+    &quot;dsi.switch_mode_enable&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].cmd&quot;: 10,
+    &quot;dsi.lcm_esd_check_table[0].count&quot;: 1,
+    &quot;dsi.lcm_esd_check_table[0].para_list[0]&quot;: 28,
+    &quot;dsi.lcm_esd_check_table[0].para_list[1]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[2]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[3]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[4]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[5]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[6]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[7]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[8]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[9]&quot;: 0
+  }
+}</pre></details><details open><summary>init · 15</summary><div class="scroll"><table><thead><tr><th>№</th><th>Вызов</th><th>Значение</th><th>LR</th></tr></thead><tbody><tr><td>1</td><td><code>set_reset_pin</code></td><td><code>1</code></td><td>0x46030b55</td></tr><tr><td>2</td><td><code>pmic_write</code></td><td><code>0x1a34, 0x9, 0xf, 0x8</code></td><td>0x46030b63</td></tr><tr><td>3</td><td><code>pmic_write</code></td><td><code>0x17c0, 0x1, 0x1, 0x0</code></td><td>0x46030b71</td></tr><tr><td>4</td><td><code>pmic_write</code></td><td><code>0x17cc, 0x1, 0x1, 0x0</code></td><td>0x46030b7f</td></tr><tr><td>5</td><td><code>rt5081_update</code></td><td><code>0xb2, 0xc0, 0xc0</code></td><td>0x46030b89</td></tr><tr><td>6</td><td><code>rt5081_update</code></td><td><code>0xb3, 0x1c, 0x3f</code></td><td>0x46030b93</td></tr><tr><td>7</td><td><code>rt5081_update</code></td><td><code>0xb4, 0x1c, 0x3f</code></td><td>0x46030bab</td></tr><tr><td>8</td><td><code>rt5081_update</code></td><td><code>0xb1, 0x40, 0x40</code></td><td>0x46030bc3</td></tr><tr><td>9</td><td><code>mdelay</code></td><td><code>10</code></td><td>0x46030bdb</td></tr><tr><td>10</td><td><code>rt5081_update</code></td><td><code>0xb1, 0x8, 0x8</code></td><td>0x46030be5</td></tr><tr><td>11</td><td><code>mdelay</code></td><td><code>20</code></td><td>0x46030bfd</td></tr><tr><td>12</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x11   00  force=1</code></td><td>0x46030aef</td></tr><tr><td>13</td><td><code>mdelay</code></td><td><code>150</code></td><td>0x46030b1f</td></tr><tr><td>14</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x29   00  force=1</code></td><td>0x46030aef</td></tr><tr><td>15</td><td><code>mdelay</code></td><td><code>20</code></td><td>0x46030b1f</td></tr></tbody></table></div></details><details><summary>suspend · 10</summary><div class="scroll"><table><thead><tr><th>№</th><th>Вызов</th><th>Значение</th><th>LR</th></tr></thead><tbody><tr><td>1</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x28     force=1</code></td><td>0x46030aef</td></tr><tr><td>2</td><td><code>mdelay</code></td><td><code>20</code></td><td>0x46030b1f</td></tr><tr><td>3</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x10     force=1</code></td><td>0x46030aef</td></tr><tr><td>4</td><td><code>mdelay</code></td><td><code>120</code></td><td>0x46030b1f</td></tr><tr><td>5</td><td><code>set_reset_pin</code></td><td><code>0</code></td><td>0x46030c87</td></tr><tr><td>6</td><td><code>mdelay</code></td><td><code>5</code></td><td>0x46030c8d</td></tr><tr><td>7</td><td><code>rt5081_update</code></td><td><code>0xb1, 0x0, 0x8</code></td><td>0x46030c97</td></tr><tr><td>8</td><td><code>mdelay</code></td><td><code>10</code></td><td>0x46030caf</td></tr><tr><td>9</td><td><code>rt5081_update</code></td><td><code>0xb1, 0x0, 0x40</code></td><td>0x46030cb9</td></tr><tr><td>10</td><td><code>mdelay</code></td><td><code>5</code></td><td>0x18002000</td></tr></tbody></table></div></details><details><summary>resume · 15</summary><div class="scroll"><table><thead><tr><th>№</th><th>Вызов</th><th>Значение</th><th>LR</th></tr></thead><tbody><tr><td>1</td><td><code>set_reset_pin</code></td><td><code>1</code></td><td>0x46030b55</td></tr><tr><td>2</td><td><code>pmic_write</code></td><td><code>0x1a34, 0x9, 0xf, 0x8</code></td><td>0x46030b63</td></tr><tr><td>3</td><td><code>pmic_write</code></td><td><code>0x17c0, 0x1, 0x1, 0x0</code></td><td>0x46030b71</td></tr><tr><td>4</td><td><code>pmic_write</code></td><td><code>0x17cc, 0x1, 0x1, 0x0</code></td><td>0x46030b7f</td></tr><tr><td>5</td><td><code>rt5081_update</code></td><td><code>0xb2, 0xc0, 0xc0</code></td><td>0x46030b89</td></tr><tr><td>6</td><td><code>rt5081_update</code></td><td><code>0xb3, 0x1c, 0x3f</code></td><td>0x46030b93</td></tr><tr><td>7</td><td><code>rt5081_update</code></td><td><code>0xb4, 0x1c, 0x3f</code></td><td>0x46030bab</td></tr><tr><td>8</td><td><code>rt5081_update</code></td><td><code>0xb1, 0x40, 0x40</code></td><td>0x46030bc3</td></tr><tr><td>9</td><td><code>mdelay</code></td><td><code>10</code></td><td>0x46030bdb</td></tr><tr><td>10</td><td><code>rt5081_update</code></td><td><code>0xb1, 0x8, 0x8</code></td><td>0x46030be5</td></tr><tr><td>11</td><td><code>mdelay</code></td><td><code>20</code></td><td>0x46030bfd</td></tr><tr><td>12</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x11   00  force=1</code></td><td>0x46030aef</td></tr><tr><td>13</td><td><code>mdelay</code></td><td><code>150</code></td><td>0x46030b1f</td></tr><tr><td>14</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x29   00  force=1</code></td><td>0x46030aef</td></tr><tr><td>15</td><td><code>mdelay</code></td><td><code>20</code></td><td>0x46030b1f</td></tr></tbody></table></div></details><details><summary>compare_id · 12</summary><div class="scroll"><table><thead><tr><th>№</th><th>Вызов</th><th>Значение</th><th>LR</th></tr></thead><tbody><tr><td>1</td><td><code>set_reset_pin</code></td><td><code>0</code></td><td>0x4603097f</td></tr><tr><td>2</td><td><code>pmic_write</code></td><td><code>0x1a34, 0x9, 0xf, 0x8</code></td><td>0x4603098d</td></tr><tr><td>3</td><td><code>pmic_write</code></td><td><code>0x17c0, 0x1, 0x1, 0x0</code></td><td>0x4603099b</td></tr><tr><td>4</td><td><code>pmic_write</code></td><td><code>0x17cc, 0x1, 0x1, 0x0</code></td><td>0x460309a9</td></tr><tr><td>5</td><td><code>rt5081_update</code></td><td><code>0xb2, 0xc0, 0xc0</code></td><td>0x460309b3</td></tr><tr><td>6</td><td><code>rt5081_update</code></td><td><code>0xb3, 0x1c, 0x3f</code></td><td>0x460309bd</td></tr><tr><td>7</td><td><code>rt5081_update</code></td><td><code>0xb4, 0x1c, 0x3f</code></td><td>0x460309d5</td></tr><tr><td>8</td><td><code>rt5081_update</code></td><td><code>0xb1, 0x48, 0x48</code></td><td>0x460309ed</td></tr><tr><td>9</td><td><code>set_reset_pin</code></td><td><code>1</code></td><td>0x46030a05</td></tr><tr><td>10</td><td><code>mdelay</code></td><td><code>20</code></td><td>0x46030a0b</td></tr><tr><td>11</td><td><code>dsi_set_cmdq</code></td><td><code>00023700  force=1</code></td><td>0x46030a21</td></tr><tr><td>12</td><td><code>dsi_dcs_read_lcm_reg_v2</code></td><td><code>0xBF   2 B   (модель)</code></td><td>0x46030a2b</td></tr></tbody></table></div></details><details><summary>set_backlight_cmdq · 1</summary><div class="scroll"><table><thead><tr><th>№</th><th>Вызов</th><th>Значение</th><th>LR</th></tr></thead><tbody><tr><td>1</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x51   5F  force=1</code></td><td>0x46030aef</td></tr></tbody></table></div></details><details><summary>update · 3</summary><div class="scroll"><table><thead><tr><th>№</th><th>Вызов</th><th>Значение</th><th>LR</th></tr></thead><tbody><tr><td>1</td><td><code>dsi_set_cmdq</code></td><td><code>00053902 0203012A 00000038  force=1</code></td><td>0x460307d5</td></tr><tr><td>2</td><td><code>dsi_set_cmdq</code></td><td><code>00053902 0356012B 0000005A  force=1</code></td><td>0x460307fd</td></tr><tr><td>3</td><td><code>dsi_set_cmdq</code></td><td><code>002C3909  force=0</code></td><td>0x46030811</td></tr></tbody></table></div></details><details><summary>Сгенерированный C</summary><pre>/* Reconstructed LCM for td4310_fhd_dsi_vdo_chuangwei_malata (trace-based port).
+ * Review board power, control flow and ESD settings before integration.
+ * Image SHA-256 3ef1d70022ff1afc3aff0b2ccf8df2ac4a7bbdfa53a7b838f3e3951c9e1e695a */
+#include &quot;lcm_drv.h&quot;
+#ifdef BUILD_LK
+#include &lt;string.h&gt;
+#else
+#include &lt;linux/string.h&gt;
+#endif
+#include &quot;panel_board.h&quot;
+
+static LCM_UTIL_FUNCS util;
+
+static void set_util_funcs(const LCM_UTIL_FUNCS *f)
+{
+    util = *f;
+}
+
+static void get_params(LCM_PARAMS *p)
+{
+    memset(p, 0, sizeof(*p));
+    p-&gt;type = 2;
+    p-&gt;lcm_if = 1;
+    p-&gt;width = 1080;
+    p-&gt;height = 1920;
+    p-&gt;dsi.mode = 2;
+    p-&gt;dsi.LANE_NUM = 4;
+    p-&gt;dsi.data_format.format = 2;
+    p-&gt;dsi.PS = 2;
+    p-&gt;dsi.packet_size = 256;
+    p-&gt;dsi.vertical_sync_active = 2;
+    p-&gt;dsi.vertical_backporch = 4;
+    p-&gt;dsi.vertical_frontporch = 24;
+    p-&gt;dsi.vertical_active_line = 1920;
+    p-&gt;dsi.horizontal_sync_active = 4;
+    p-&gt;dsi.horizontal_backporch = 100;
+    p-&gt;dsi.horizontal_frontporch = 100;
+    p-&gt;dsi.horizontal_active_pixel = 1080;
+    p-&gt;dsi.PLL_CLOCK = 468;
+    p-&gt;dsi.customization_esd_check_enable = 1;
+    p-&gt;dsi.esd_check_enable = 1;
+    p-&gt;dsi.lcm_esd_check_table[0].cmd = 0xa;
+    p-&gt;dsi.lcm_esd_check_table[0].count = 1;
+    p-&gt;dsi.lcm_esd_check_table[0].para_list[0] = 0x1c;
+}
+
+static void init_power(void)
+{
+    /* No observed utility calls. Check direct platform calls separately. */
+}
+
+static void suspend_power(void)
+{
+    /* No observed utility calls. Check direct platform calls separately. */
+}
+
+static void resume_power(void)
+{
+    /* No observed utility calls. Check direct platform calls separately. */
+}
+
+static void init(void)
+{
+    util.set_reset_pin(1);
+    panel_pmic_write(0x1a34, 0x9, 0xf, 0x8);
+    panel_pmic_write(0x17c0, 0x1, 0x1, 0x0);
+    panel_pmic_write(0x17cc, 0x1, 0x1, 0x0);
+    panel_rt5081_update(0xb2, 0xc0, 0xc0);
+    panel_rt5081_update(0xb3, 0x1c, 0x3f);
+    panel_rt5081_update(0xb4, 0x1c, 0x3f);
+    panel_rt5081_update(0xb1, 0x40, 0x40);
+    util.mdelay(10);
+    panel_rt5081_update(0xb1, 0x8, 0x8);
+    util.mdelay(20);
+    {
+        unsigned char data[] = { 0x00 };
+        util.dsi_set_cmdq_V2(0x11, 1, data, 1);
+    }
+    util.mdelay(150);
+    {
+        unsigned char data[] = { 0x00 };
+        util.dsi_set_cmdq_V2(0x29, 1, data, 1);
+    }
+    util.mdelay(20);
+}
+
+static void suspend(void)
+{
+    {
+        unsigned char data[] = { 0 };
+        util.dsi_set_cmdq_V2(0x28, 0, data, 1);
+    }
+    util.mdelay(20);
+    {
+        unsigned char data[] = { 0 };
+        util.dsi_set_cmdq_V2(0x10, 0, data, 1);
+    }
+    util.mdelay(120);
+    util.set_reset_pin(0);
+    util.mdelay(5);
+    panel_rt5081_update(0xb1, 0x0, 0x8);
+    util.mdelay(10);
+    panel_rt5081_update(0xb1, 0x0, 0x40);
+    util.mdelay(5);
+}
+
+static void resume(void)
+{
+    init();
+}
+
+static unsigned int compare_id(void)
+{
+    unsigned char id[2] = {0};
+    util.set_reset_pin(0);
+    panel_pmic_write(0x1a34, 0x9, 0xf, 0x8);
+    panel_pmic_write(0x17c0, 0x1, 0x1, 0x0);
+    panel_pmic_write(0x17cc, 0x1, 0x1, 0x0);
+    panel_rt5081_update(0xb2, 0xc0, 0xc0);
+    panel_rt5081_update(0xb3, 0x1c, 0x3f);
+    panel_rt5081_update(0xb4, 0x1c, 0x3f);
+    panel_rt5081_update(0xb1, 0x48, 0x48);
+    util.set_reset_pin(1);
+    util.mdelay(20);
+    {
+        unsigned int q[] = { 0x00023700 };
+        util.dsi_set_cmdq(q, 1, 1);
+    }
+    util.dsi_dcs_read_lcm_reg_v2(0xbf, id, sizeof(id));
+    return (id[0] &amp; 0xff) == 0x02 &amp;&amp; (id[1] &amp; 0xff) == 0x3c;
+}
+
+static void set_backlight_cmdq(void *handle, unsigned int level)
+{
+    (void)handle;
+    {
+        unsigned char data[] = { (unsigned char)level };
+        util.dsi_set_cmdq_V2(0x51, 1, data, 1);
+    }
+}
+
+static void update(unsigned x, unsigned y, unsigned width, unsigned height)
+{
+    unsigned int x1 = x + width - 1, y1 = y + height - 1;
+    unsigned int q[3];
+    q[0] = 0x00053902;
+    q[1] = 0x2a | (x &amp; 0xff00) | ((x &amp; 255) &lt;&lt; 16) | ((x1 &gt;&gt; 8) &lt;&lt; 24);
+    q[2] = x1 &amp; 255;
+    util.dsi_set_cmdq(q, 3, 1);
+    q[1] = 0x2b | (y &amp; 0xff00) | ((y &amp; 255) &lt;&lt; 16) | ((y1 &gt;&gt; 8) &lt;&lt; 24);
+    q[2] = y1 &amp; 255;
+    util.dsi_set_cmdq(q, 3, 1);
+    q[0] = 0x002c3909;
+    util.dsi_set_cmdq(q, 1, 0);
+}
+
+LCM_DRIVER td4310_fhd_dsi_vdo_chuangwei_malata_lcm_drv = {
+    .name = &quot;td4310_fhd_dsi_vdo_chuangwei_malata&quot;,
+    .set_util_funcs = set_util_funcs,
+    .get_params = get_params,
+    .init_power = init_power,
+    .suspend_power = suspend_power,
+    .resume_power = resume_power,
+    .init = init,
+    .suspend = suspend,
+    .resume = resume,
+    .compare_id = compare_id,
+    .set_backlight_cmdq = set_backlight_cmdq,
+    .update = update,
+};
+</pre></details><p class="muted">Unassigned or unhandled callback slots: unknown_18, unknown_21, unknown_27</p><p class="muted">N1 LK profile: masked PMIC/RT5081 helpers are modeled as successful. ESD field names inferred from layout.</p></section><section id="p2"><h2>otm1287a_hd720_dsi_vdo_factory</h2><p><a href="otm1287a_hd720_dsi_vdo_factory/report.json">JSON</a>   <a href="otm1287a_hd720_dsi_vdo_factory/entries.asm">ASM</a>   <a href="otm1287a_hd720_dsi_vdo_factory/otm1287a_hd720_dsi_vdo_factory.c">Исходник C</a>   <a href="#top">К списку</a></p><p class="warn">Нераспознанные ненулевые байты LCM_PARAMS   {&#x27;0x22c&#x27;: 1}</p><div class="scroll"><table><thead><tr><th>Ось</th><th>Sync</th><th>Back porch</th><th>Front porch</th><th>Active</th></tr></thead><tbody><tr><td>H</td><td>8</td><td>74</td><td>74</td><td>720</td></tr><tr><td>V</td><td>8</td><td>14</td><td>16</td><td>1280</td></tr></tbody></table></div><p class="muted">DSI mode 3   ·   Lanes 4   ·   PLL_CLOCK 218   ·   ESD enable 0</p><details><summary>Параметры и адреса</summary><pre>{
+  &quot;methods&quot;: {
+    &quot;set_util_funcs&quot;: &quot;0x46030e4d&quot;,
+    &quot;get_params&quot;: &quot;0x46030dbd&quot;,
+    &quot;init&quot;: &quot;0x46030f45&quot;,
+    &quot;suspend&quot;: &quot;0x46030f05&quot;,
+    &quot;resume&quot;: &quot;0x46030f95&quot;,
+    &quot;compare_id&quot;: &quot;0x46030d3d&quot;
+  },
+  &quot;fields&quot;: {
+    &quot;type&quot;: 2,
+    &quot;lcm_if&quot;: 0,
+    &quot;lcm_cmd_if&quot;: 0,
+    &quot;width&quot;: 720,
+    &quot;height&quot;: 1280,
+    &quot;dsi.mode&quot;: 3,
+    &quot;dsi.switch_mode&quot;: 0,
+    &quot;dsi.LANE_NUM&quot;: 4,
+    &quot;dsi.data_format.color_order&quot;: 0,
+    &quot;dsi.data_format.trans_seq&quot;: 0,
+    &quot;dsi.data_format.padding&quot;: 0,
+    &quot;dsi.data_format.format&quot;: 2,
+    &quot;dsi.intermediat_buffer_num&quot;: 0,
+    &quot;dsi.PS&quot;: 2,
+    &quot;dsi.word_count&quot;: 0,
+    &quot;dsi.packet_size&quot;: 256,
+    &quot;dsi.packet_size_mult&quot;: 0,
+    &quot;dsi.vertical_sync_active&quot;: 8,
+    &quot;dsi.vertical_backporch&quot;: 14,
+    &quot;dsi.vertical_frontporch&quot;: 16,
+    &quot;dsi.vertical_frontporch_for_low_power&quot;: 0,
+    &quot;dsi.vertical_active_line&quot;: 1280,
+    &quot;dsi.horizontal_sync_active&quot;: 8,
+    &quot;dsi.horizontal_backporch&quot;: 74,
+    &quot;dsi.horizontal_frontporch&quot;: 74,
+    &quot;dsi.horizontal_blanking_pixel&quot;: 0,
+    &quot;dsi.horizontal_active_pixel&quot;: 720,
+    &quot;dsi.horizontal_bllp&quot;: 0,
+    &quot;dsi.PLL_CLOCK&quot;: 218,
+    &quot;dsi.customization_esd_check_enable&quot;: 0,
+    &quot;dsi.esd_check_enable&quot;: 0,
+    &quot;dsi.switch_mode_enable&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].cmd&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].count&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[0]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[1]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[2]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[3]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[4]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[5]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[6]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[7]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[8]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[9]&quot;: 0
+  }
+}</pre></details><details><summary>init · 132</summary><div class="scroll"><table><thead><tr><th>№</th><th>Вызов</th><th>Значение</th><th>LR</th></tr></thead><tbody><tr><td>1</td><td><code>set_reset_pin</code></td><td><code>1</code></td><td>0x46030f51</td></tr><tr><td>2</td><td><code>mdelay</code></td><td><code>10</code></td><td>0x46030f57</td></tr><tr><td>3</td><td><code>set_reset_pin</code></td><td><code>0</code></td><td>0x46030f5d</td></tr><tr><td>4</td><td><code>mdelay</code></td><td><code>20</code></td><td>0x46030f63</td></tr><tr><td>5</td><td><code>set_reset_pin</code></td><td><code>1</code></td><td>0x46030f69</td></tr><tr><td>6</td><td><code>mdelay</code></td><td><code>100</code></td><td>0x46030f6f</td></tr><tr><td>7</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   00  force=1</code></td><td>0x46030eab</td></tr><tr><td>8</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFF   12 87 01  force=1</code></td><td>0x46030eab</td></tr><tr><td>9</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   80  force=1</code></td><td>0x46030eab</td></tr><tr><td>10</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFF   12 87  force=1</code></td><td>0x46030eab</td></tr><tr><td>11</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   92  force=1</code></td><td>0x46030eab</td></tr><tr><td>12</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFF   30 02  force=1</code></td><td>0x46030eab</td></tr><tr><td>13</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   80  force=1</code></td><td>0x46030eab</td></tr><tr><td>14</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC0   00 64 00 10 10 00 64 10 10  force=1</code></td><td>0x46030eab</td></tr><tr><td>15</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   90  force=1</code></td><td>0x46030eab</td></tr><tr><td>16</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC0   00 5C 00 01 00 04  force=1</code></td><td>0x46030eab</td></tr><tr><td>17</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   B3  force=1</code></td><td>0x46030eab</td></tr><tr><td>18</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC0   00 55  force=1</code></td><td>0x46030eab</td></tr><tr><td>19</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   81  force=1</code></td><td>0x46030eab</td></tr><tr><td>20</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC1   55  force=1</code></td><td>0x46030eab</td></tr><tr><td>21</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   A0  force=1</code></td><td>0x46030eab</td></tr><tr><td>22</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC1   02  force=1</code></td><td>0x46030eab</td></tr><tr><td>23</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   A0  force=1</code></td><td>0x46030eab</td></tr><tr><td>24</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC4   05 10 04 02 05 15 11 05 10 07 02 05 15 11  force=1</code></td><td>0x46030eab</td></tr><tr><td>25</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   B0  force=1</code></td><td>0x46030eab</td></tr><tr><td>26</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC4   00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>27</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   91  force=1</code></td><td>0x46030eab</td></tr><tr><td>28</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC5   46 42  force=1</code></td><td>0x46030eab</td></tr><tr><td>29</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   00  force=1</code></td><td>0x46030eab</td></tr><tr><td>30</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xD8   C7 C7  force=1</code></td><td>0x46030eab</td></tr><tr><td>31</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   00  force=1</code></td><td>0x46030eab</td></tr><tr><td>32</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xD9   7D  force=1</code></td><td>0x46030eab</td></tr><tr><td>33</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   B3  force=1</code></td><td>0x46030eab</td></tr><tr><td>34</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC5   44  force=1</code></td><td>0x46030eab</td></tr><tr><td>35</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   BB  force=1</code></td><td>0x46030eab</td></tr><tr><td>36</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC5   8A  force=1</code></td><td>0x46030eab</td></tr><tr><td>37</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   82  force=1</code></td><td>0x46030eab</td></tr><tr><td>38</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC4   0A  force=1</code></td><td>0x46030eab</td></tr><tr><td>39</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   C6  force=1</code></td><td>0x46030eab</td></tr><tr><td>40</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xB0   03  force=1</code></td><td>0x46030eab</td></tr><tr><td>41</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   B2  force=1</code></td><td>0x46030eab</td></tr><tr><td>42</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xF5   00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>43</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   B6  force=1</code></td><td>0x46030eab</td></tr><tr><td>44</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xF5   00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>45</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   94  force=1</code></td><td>0x46030eab</td></tr><tr><td>46</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xF5   00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>47</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   D2  force=1</code></td><td>0x46030eab</td></tr><tr><td>48</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xF5   06 15  force=1</code></td><td>0x46030eab</td></tr><tr><td>49</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   B4  force=1</code></td><td>0x46030eab</td></tr><tr><td>50</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC5   CC  force=1</code></td><td>0x46030eab</td></tr><tr><td>51</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   90  force=1</code></td><td>0x46030eab</td></tr><tr><td>52</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xF5   02 11 02 11  force=1</code></td><td>0x46030eab</td></tr><tr><td>53</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   90  force=1</code></td><td>0x46030eab</td></tr><tr><td>54</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC5   50  force=1</code></td><td>0x46030eab</td></tr><tr><td>55</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   94  force=1</code></td><td>0x46030eab</td></tr><tr><td>56</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC5   66  force=1</code></td><td>0x46030eab</td></tr><tr><td>57</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   80  force=1</code></td><td>0x46030eab</td></tr><tr><td>58</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCB   00 00 00 00 00 00 00 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>59</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   90  force=1</code></td><td>0x46030eab</td></tr><tr><td>60</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCB   00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>61</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   A0  force=1</code></td><td>0x46030eab</td></tr><tr><td>62</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCB   00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>63</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   B0  force=1</code></td><td>0x46030eab</td></tr><tr><td>64</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCB   00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>65</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   C0  force=1</code></td><td>0x46030eab</td></tr><tr><td>66</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCB   05 05 05 05 05 05 05 05 05 00 05 05 00 05 05  force=1</code></td><td>0x46030eab</td></tr><tr><td>67</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   D0  force=1</code></td><td>0x46030eab</td></tr><tr><td>68</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCB   00 00 00 00 00 00 00 05 05 05 05 05 05 05 05  force=1</code></td><td>0x46030eab</td></tr><tr><td>69</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   E0  force=1</code></td><td>0x46030eab</td></tr><tr><td>70</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCB   05 00 05 05 00 05 05 00 00 00 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>71</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   F0  force=1</code></td><td>0x46030eab</td></tr><tr><td>72</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCB   FF FF FF FF FF FF FF FF FF FF FF  force=1</code></td><td>0x46030eab</td></tr><tr><td>73</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   80  force=1</code></td><td>0x46030eab</td></tr><tr><td>74</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCC   2E 2D 29 2A 0E 10 0A 0C 02 00 04 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>75</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   90  force=1</code></td><td>0x46030eab</td></tr><tr><td>76</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCC   00 00 00 00 00 00 00 2E 2D 29 2A 0D 0F 09 0B  force=1</code></td><td>0x46030eab</td></tr><tr><td>77</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   A0  force=1</code></td><td>0x46030eab</td></tr><tr><td>78</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCC   01 00 03 00 00 00 00 00 00 00 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>79</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   B0  force=1</code></td><td>0x46030eab</td></tr><tr><td>80</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCC   2D 2E 29 2A 0B 09 0F 0D 03 00 01 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>81</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   C0  force=1</code></td><td>0x46030eab</td></tr><tr><td>82</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCC   00 00 00 00 00 00 00 2D 2E 29 2A 0C 0A 10 0E  force=1</code></td><td>0x46030eab</td></tr><tr><td>83</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   D0  force=1</code></td><td>0x46030eab</td></tr><tr><td>84</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCC   04 00 02 00 00 00 00 00 00 00 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>85</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   80  force=1</code></td><td>0x46030eab</td></tr><tr><td>86</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCE   8B 03 00 8A 03 00 89 03 00 88 03 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>87</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   90  force=1</code></td><td>0x46030eab</td></tr><tr><td>88</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCE   00 00 00 00 00 00 00 00 00 00 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>89</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   A0  force=1</code></td><td>0x46030eab</td></tr><tr><td>90</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCE   38 07 04 FB 00 00 00 38 06 04 FC 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>91</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   B0  force=1</code></td><td>0x46030eab</td></tr><tr><td>92</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCE   38 05 04 FD 00 00 00 38 04 04 FE 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>93</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   C0  force=1</code></td><td>0x46030eab</td></tr><tr><td>94</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCE   38 03 04 FF 00 00 00 38 02 05 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>95</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   D0  force=1</code></td><td>0x46030eab</td></tr><tr><td>96</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCE   38 01 05 01 00 00 00 38 00 05 02 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>97</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   80  force=1</code></td><td>0x46030eab</td></tr><tr><td>98</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCF   00 00 00 00 00 00 00 00 00 00 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>99</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   90  force=1</code></td><td>0x46030eab</td></tr><tr><td>100</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCF   00 00 00 00 00 00 00 00 00 00 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>101</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   A0  force=1</code></td><td>0x46030eab</td></tr><tr><td>102</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCF   00 00 00 00 00 00 00 00 00 00 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>103</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   B0  force=1</code></td><td>0x46030eab</td></tr><tr><td>104</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCF   00 00 00 00 00 00 00 00 00 00 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>105</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   C0  force=1</code></td><td>0x46030eab</td></tr><tr><td>106</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCF   01 01 20 20 00 00 01 82 10 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>107</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   B5  force=1</code></td><td>0x46030eab</td></tr><tr><td>108</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC5   00 6F FF 00 6F FF  force=1</code></td><td>0x46030eab</td></tr><tr><td>109</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   00  force=1</code></td><td>0x46030eab</td></tr><tr><td>110</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xE1   05 0E 17 20 2D 39 3A 65 58 74 8C 73 80 56 4D 3E 2C 1F 1A 10  force=1</code></td><td>0x46030eab</td></tr><tr><td>111</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   00  force=1</code></td><td>0x46030eab</td></tr><tr><td>112</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xE2   05 0F 17 20 2D 39 3A 65 58 74 8C 73 80 56 4D 3E 2C 1F 1A 10  force=1</code></td><td>0x46030eab</td></tr><tr><td>113</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   B2  force=1</code></td><td>0x46030eab</td></tr><tr><td>114</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC4   81  force=1</code></td><td>0x46030eab</td></tr><tr><td>115</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   B5  force=1</code></td><td>0x46030eab</td></tr><tr><td>116</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC4   80  force=1</code></td><td>0x46030eab</td></tr><tr><td>117</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   93  force=1</code></td><td>0x46030eab</td></tr><tr><td>118</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC1   B0  force=1</code></td><td>0x46030eab</td></tr><tr><td>119</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   00  force=1</code></td><td>0x46030eab</td></tr><tr><td>120</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFF   FF FF FF  force=1</code></td><td>0x46030eab</td></tr><tr><td>121</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   92  force=1</code></td><td>0x46030eab</td></tr><tr><td>122</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xB3   02  force=1</code></td><td>0x46030eab</td></tr><tr><td>123</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   80  force=1</code></td><td>0x46030eab</td></tr><tr><td>124</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC4   01  force=1</code></td><td>0x46030eab</td></tr><tr><td>125</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x11   00  force=1</code></td><td>0x46030eab</td></tr><tr><td>126</td><td><code>mdelay</code></td><td><code>120</code></td><td>0x46030edb</td></tr><tr><td>127</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x29   00  force=1</code></td><td>0x46030eab</td></tr><tr><td>128</td><td><code>mdelay</code></td><td><code>10</code></td><td>0x46030edb</td></tr><tr><td>129</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x11   00  force=1</code></td><td>0x46030eab</td></tr><tr><td>130</td><td><code>mdelay</code></td><td><code>120</code></td><td>0x46030edb</td></tr><tr><td>131</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x29   00  force=1</code></td><td>0x46030eab</td></tr><tr><td>132</td><td><code>mdelay</code></td><td><code>10</code></td><td>0x46030edb</td></tr></tbody></table></div></details><details><summary>suspend · 10</summary><div class="scroll"><table><thead><tr><th>№</th><th>Вызов</th><th>Значение</th><th>LR</th></tr></thead><tbody><tr><td>1</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x28   00  force=1</code></td><td>0x46030eab</td></tr><tr><td>2</td><td><code>mdelay</code></td><td><code>10</code></td><td>0x46030edb</td></tr><tr><td>3</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x10   00  force=1</code></td><td>0x46030eab</td></tr><tr><td>4</td><td><code>mdelay</code></td><td><code>120</code></td><td>0x46030edb</td></tr><tr><td>5</td><td><code>set_reset_pin</code></td><td><code>1</code></td><td>0x46030f1b</td></tr><tr><td>6</td><td><code>mdelay</code></td><td><code>20</code></td><td>0x46030f21</td></tr><tr><td>7</td><td><code>set_reset_pin</code></td><td><code>0</code></td><td>0x46030f27</td></tr><tr><td>8</td><td><code>mdelay</code></td><td><code>20</code></td><td>0x46030f2d</td></tr><tr><td>9</td><td><code>set_reset_pin</code></td><td><code>1</code></td><td>0x46030f33</td></tr><tr><td>10</td><td><code>mdelay</code></td><td><code>100</code></td><td>0x18002000</td></tr></tbody></table></div></details><details><summary>resume · 132</summary><div class="scroll"><table><thead><tr><th>№</th><th>Вызов</th><th>Значение</th><th>LR</th></tr></thead><tbody><tr><td>1</td><td><code>set_reset_pin</code></td><td><code>1</code></td><td>0x46030f51</td></tr><tr><td>2</td><td><code>mdelay</code></td><td><code>10</code></td><td>0x46030f57</td></tr><tr><td>3</td><td><code>set_reset_pin</code></td><td><code>0</code></td><td>0x46030f5d</td></tr><tr><td>4</td><td><code>mdelay</code></td><td><code>20</code></td><td>0x46030f63</td></tr><tr><td>5</td><td><code>set_reset_pin</code></td><td><code>1</code></td><td>0x46030f69</td></tr><tr><td>6</td><td><code>mdelay</code></td><td><code>100</code></td><td>0x46030f6f</td></tr><tr><td>7</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   00  force=1</code></td><td>0x46030eab</td></tr><tr><td>8</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFF   12 87 01  force=1</code></td><td>0x46030eab</td></tr><tr><td>9</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   80  force=1</code></td><td>0x46030eab</td></tr><tr><td>10</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFF   12 87  force=1</code></td><td>0x46030eab</td></tr><tr><td>11</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   92  force=1</code></td><td>0x46030eab</td></tr><tr><td>12</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFF   30 02  force=1</code></td><td>0x46030eab</td></tr><tr><td>13</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   80  force=1</code></td><td>0x46030eab</td></tr><tr><td>14</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC0   00 64 00 10 10 00 64 10 10  force=1</code></td><td>0x46030eab</td></tr><tr><td>15</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   90  force=1</code></td><td>0x46030eab</td></tr><tr><td>16</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC0   00 5C 00 01 00 04  force=1</code></td><td>0x46030eab</td></tr><tr><td>17</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   B3  force=1</code></td><td>0x46030eab</td></tr><tr><td>18</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC0   00 55  force=1</code></td><td>0x46030eab</td></tr><tr><td>19</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   81  force=1</code></td><td>0x46030eab</td></tr><tr><td>20</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC1   55  force=1</code></td><td>0x46030eab</td></tr><tr><td>21</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   A0  force=1</code></td><td>0x46030eab</td></tr><tr><td>22</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC1   02  force=1</code></td><td>0x46030eab</td></tr><tr><td>23</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   A0  force=1</code></td><td>0x46030eab</td></tr><tr><td>24</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC4   05 10 04 02 05 15 11 05 10 07 02 05 15 11  force=1</code></td><td>0x46030eab</td></tr><tr><td>25</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   B0  force=1</code></td><td>0x46030eab</td></tr><tr><td>26</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC4   00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>27</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   91  force=1</code></td><td>0x46030eab</td></tr><tr><td>28</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC5   46 42  force=1</code></td><td>0x46030eab</td></tr><tr><td>29</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   00  force=1</code></td><td>0x46030eab</td></tr><tr><td>30</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xD8   C7 C7  force=1</code></td><td>0x46030eab</td></tr><tr><td>31</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   00  force=1</code></td><td>0x46030eab</td></tr><tr><td>32</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xD9   7D  force=1</code></td><td>0x46030eab</td></tr><tr><td>33</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   B3  force=1</code></td><td>0x46030eab</td></tr><tr><td>34</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC5   44  force=1</code></td><td>0x46030eab</td></tr><tr><td>35</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   BB  force=1</code></td><td>0x46030eab</td></tr><tr><td>36</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC5   8A  force=1</code></td><td>0x46030eab</td></tr><tr><td>37</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   82  force=1</code></td><td>0x46030eab</td></tr><tr><td>38</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC4   0A  force=1</code></td><td>0x46030eab</td></tr><tr><td>39</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   C6  force=1</code></td><td>0x46030eab</td></tr><tr><td>40</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xB0   03  force=1</code></td><td>0x46030eab</td></tr><tr><td>41</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   B2  force=1</code></td><td>0x46030eab</td></tr><tr><td>42</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xF5   00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>43</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   B6  force=1</code></td><td>0x46030eab</td></tr><tr><td>44</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xF5   00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>45</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   94  force=1</code></td><td>0x46030eab</td></tr><tr><td>46</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xF5   00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>47</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   D2  force=1</code></td><td>0x46030eab</td></tr><tr><td>48</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xF5   06 15  force=1</code></td><td>0x46030eab</td></tr><tr><td>49</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   B4  force=1</code></td><td>0x46030eab</td></tr><tr><td>50</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC5   CC  force=1</code></td><td>0x46030eab</td></tr><tr><td>51</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   90  force=1</code></td><td>0x46030eab</td></tr><tr><td>52</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xF5   02 11 02 11  force=1</code></td><td>0x46030eab</td></tr><tr><td>53</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   90  force=1</code></td><td>0x46030eab</td></tr><tr><td>54</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC5   50  force=1</code></td><td>0x46030eab</td></tr><tr><td>55</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   94  force=1</code></td><td>0x46030eab</td></tr><tr><td>56</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC5   66  force=1</code></td><td>0x46030eab</td></tr><tr><td>57</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   80  force=1</code></td><td>0x46030eab</td></tr><tr><td>58</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCB   00 00 00 00 00 00 00 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>59</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   90  force=1</code></td><td>0x46030eab</td></tr><tr><td>60</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCB   00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>61</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   A0  force=1</code></td><td>0x46030eab</td></tr><tr><td>62</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCB   00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>63</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   B0  force=1</code></td><td>0x46030eab</td></tr><tr><td>64</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCB   00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>65</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   C0  force=1</code></td><td>0x46030eab</td></tr><tr><td>66</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCB   05 05 05 05 05 05 05 05 05 00 05 05 00 05 05  force=1</code></td><td>0x46030eab</td></tr><tr><td>67</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   D0  force=1</code></td><td>0x46030eab</td></tr><tr><td>68</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCB   00 00 00 00 00 00 00 05 05 05 05 05 05 05 05  force=1</code></td><td>0x46030eab</td></tr><tr><td>69</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   E0  force=1</code></td><td>0x46030eab</td></tr><tr><td>70</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCB   05 00 05 05 00 05 05 00 00 00 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>71</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   F0  force=1</code></td><td>0x46030eab</td></tr><tr><td>72</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCB   FF FF FF FF FF FF FF FF FF FF FF  force=1</code></td><td>0x46030eab</td></tr><tr><td>73</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   80  force=1</code></td><td>0x46030eab</td></tr><tr><td>74</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCC   2E 2D 29 2A 0E 10 0A 0C 02 00 04 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>75</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   90  force=1</code></td><td>0x46030eab</td></tr><tr><td>76</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCC   00 00 00 00 00 00 00 2E 2D 29 2A 0D 0F 09 0B  force=1</code></td><td>0x46030eab</td></tr><tr><td>77</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   A0  force=1</code></td><td>0x46030eab</td></tr><tr><td>78</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCC   01 00 03 00 00 00 00 00 00 00 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>79</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   B0  force=1</code></td><td>0x46030eab</td></tr><tr><td>80</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCC   2D 2E 29 2A 0B 09 0F 0D 03 00 01 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>81</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   C0  force=1</code></td><td>0x46030eab</td></tr><tr><td>82</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCC   00 00 00 00 00 00 00 2D 2E 29 2A 0C 0A 10 0E  force=1</code></td><td>0x46030eab</td></tr><tr><td>83</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   D0  force=1</code></td><td>0x46030eab</td></tr><tr><td>84</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCC   04 00 02 00 00 00 00 00 00 00 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>85</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   80  force=1</code></td><td>0x46030eab</td></tr><tr><td>86</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCE   8B 03 00 8A 03 00 89 03 00 88 03 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>87</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   90  force=1</code></td><td>0x46030eab</td></tr><tr><td>88</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCE   00 00 00 00 00 00 00 00 00 00 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>89</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   A0  force=1</code></td><td>0x46030eab</td></tr><tr><td>90</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCE   38 07 04 FB 00 00 00 38 06 04 FC 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>91</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   B0  force=1</code></td><td>0x46030eab</td></tr><tr><td>92</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCE   38 05 04 FD 00 00 00 38 04 04 FE 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>93</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   C0  force=1</code></td><td>0x46030eab</td></tr><tr><td>94</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCE   38 03 04 FF 00 00 00 38 02 05 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>95</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   D0  force=1</code></td><td>0x46030eab</td></tr><tr><td>96</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCE   38 01 05 01 00 00 00 38 00 05 02 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>97</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   80  force=1</code></td><td>0x46030eab</td></tr><tr><td>98</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCF   00 00 00 00 00 00 00 00 00 00 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>99</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   90  force=1</code></td><td>0x46030eab</td></tr><tr><td>100</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCF   00 00 00 00 00 00 00 00 00 00 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>101</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   A0  force=1</code></td><td>0x46030eab</td></tr><tr><td>102</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCF   00 00 00 00 00 00 00 00 00 00 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>103</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   B0  force=1</code></td><td>0x46030eab</td></tr><tr><td>104</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCF   00 00 00 00 00 00 00 00 00 00 00 00 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>105</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   C0  force=1</code></td><td>0x46030eab</td></tr><tr><td>106</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xCF   01 01 20 20 00 00 01 82 10 00 00  force=1</code></td><td>0x46030eab</td></tr><tr><td>107</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   B5  force=1</code></td><td>0x46030eab</td></tr><tr><td>108</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC5   00 6F FF 00 6F FF  force=1</code></td><td>0x46030eab</td></tr><tr><td>109</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   00  force=1</code></td><td>0x46030eab</td></tr><tr><td>110</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xE1   05 0E 17 20 2D 39 3A 65 58 74 8C 73 80 56 4D 3E 2C 1F 1A 10  force=1</code></td><td>0x46030eab</td></tr><tr><td>111</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   00  force=1</code></td><td>0x46030eab</td></tr><tr><td>112</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xE2   05 0F 17 20 2D 39 3A 65 58 74 8C 73 80 56 4D 3E 2C 1F 1A 10  force=1</code></td><td>0x46030eab</td></tr><tr><td>113</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   B2  force=1</code></td><td>0x46030eab</td></tr><tr><td>114</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC4   81  force=1</code></td><td>0x46030eab</td></tr><tr><td>115</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   B5  force=1</code></td><td>0x46030eab</td></tr><tr><td>116</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC4   80  force=1</code></td><td>0x46030eab</td></tr><tr><td>117</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   93  force=1</code></td><td>0x46030eab</td></tr><tr><td>118</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC1   B0  force=1</code></td><td>0x46030eab</td></tr><tr><td>119</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   00  force=1</code></td><td>0x46030eab</td></tr><tr><td>120</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFF   FF FF FF  force=1</code></td><td>0x46030eab</td></tr><tr><td>121</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   92  force=1</code></td><td>0x46030eab</td></tr><tr><td>122</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xB3   02  force=1</code></td><td>0x46030eab</td></tr><tr><td>123</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   80  force=1</code></td><td>0x46030eab</td></tr><tr><td>124</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC4   01  force=1</code></td><td>0x46030eab</td></tr><tr><td>125</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x11   00  force=1</code></td><td>0x46030eab</td></tr><tr><td>126</td><td><code>mdelay</code></td><td><code>120</code></td><td>0x46030edb</td></tr><tr><td>127</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x29   00  force=1</code></td><td>0x46030eab</td></tr><tr><td>128</td><td><code>mdelay</code></td><td><code>10</code></td><td>0x46030edb</td></tr><tr><td>129</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x11   00  force=1</code></td><td>0x46030eab</td></tr><tr><td>130</td><td><code>mdelay</code></td><td><code>120</code></td><td>0x46030edb</td></tr><tr><td>131</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x29   00  force=1</code></td><td>0x46030eab</td></tr><tr><td>132</td><td><code>mdelay</code></td><td><code>10</code></td><td>0x46030edb</td></tr></tbody></table></div></details><details><summary>compare_id · 9</summary><div class="scroll"><table><thead><tr><th>№</th><th>Вызов</th><th>Значение</th><th>LR</th></tr></thead><tbody><tr><td>1</td><td><code>set_reset_pin</code></td><td><code>1</code></td><td>0x46030d4b</td></tr><tr><td>2</td><td><code>mdelay</code></td><td><code>10</code></td><td>0x46030d51</td></tr><tr><td>3</td><td><code>set_reset_pin</code></td><td><code>0</code></td><td>0x46030d57</td></tr><tr><td>4</td><td><code>mdelay</code></td><td><code>20</code></td><td>0x46030d5d</td></tr><tr><td>5</td><td><code>set_reset_pin</code></td><td><code>1</code></td><td>0x46030d63</td></tr><tr><td>6</td><td><code>mdelay</code></td><td><code>100</code></td><td>0x46030d69</td></tr><tr><td>7</td><td><code>dsi_set_cmdq</code></td><td><code>00023700  force=1</code></td><td>0x46030d7f</td></tr><tr><td>8</td><td><code>mdelay</code></td><td><code>20</code></td><td>0x46030d85</td></tr><tr><td>9</td><td><code>dsi_dcs_read_lcm_reg_v2</code></td><td><code>0xA1   2 B   (модель)</code></td><td>0x46030d8f</td></tr></tbody></table></div></details><details><summary>Сгенерированный C</summary><pre>/* Reconstructed LCM for otm1287a_hd720_dsi_vdo_factory (trace-based port).
+ * Review board power, control flow and ESD settings before integration.
+ * Image SHA-256 3ef1d70022ff1afc3aff0b2ccf8df2ac4a7bbdfa53a7b838f3e3951c9e1e695a */
+#include &quot;lcm_drv.h&quot;
+#ifdef BUILD_LK
+#include &lt;string.h&gt;
+#else
+#include &lt;linux/string.h&gt;
+#endif
+
+static LCM_UTIL_FUNCS util;
+
+static void set_util_funcs(const LCM_UTIL_FUNCS *f)
+{
+    util = *f;
+}
+
+static void get_params(LCM_PARAMS *p)
+{
+    memset(p, 0, sizeof(*p));
+    p-&gt;type = 2;
+    p-&gt;width = 720;
+    p-&gt;height = 1280;
+    p-&gt;dsi.mode = 3;
+    p-&gt;dsi.LANE_NUM = 4;
+    p-&gt;dsi.data_format.format = 2;
+    p-&gt;dsi.PS = 2;
+    p-&gt;dsi.packet_size = 256;
+    p-&gt;dsi.vertical_sync_active = 8;
+    p-&gt;dsi.vertical_backporch = 14;
+    p-&gt;dsi.vertical_frontporch = 16;
+    p-&gt;dsi.vertical_active_line = 1280;
+    p-&gt;dsi.horizontal_sync_active = 8;
+    p-&gt;dsi.horizontal_backporch = 74;
+    p-&gt;dsi.horizontal_frontporch = 74;
+    p-&gt;dsi.horizontal_active_pixel = 720;
+    p-&gt;dsi.PLL_CLOCK = 218;
+    p-&gt;dsi.customization_esd_check_enable = 0;
+    p-&gt;dsi.esd_check_enable = 0;
+    /* TODO: unmapped source byte 0x22c = 0x1. */
+}
+
+static void init(void)
+{
+    util.set_reset_pin(1);
+    util.mdelay(10);
+    util.set_reset_pin(0);
+    util.mdelay(20);
+    util.set_reset_pin(1);
+    util.mdelay(100);
+    {
+        unsigned char data[] = { 0x00 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x12, 0x87, 0x01 };
+        util.dsi_set_cmdq_V2(0xff, 3, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x80 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x12, 0x87 };
+        util.dsi_set_cmdq_V2(0xff, 2, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x92 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x30, 0x02 };
+        util.dsi_set_cmdq_V2(0xff, 2, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x80 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00, 0x64, 0x00, 0x10, 0x10, 0x00, 0x64, 0x10, 0x10 };
+        util.dsi_set_cmdq_V2(0xc0, 9, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x90 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00, 0x5c, 0x00, 0x01, 0x00, 0x04 };
+        util.dsi_set_cmdq_V2(0xc0, 6, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xb3 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00, 0x55 };
+        util.dsi_set_cmdq_V2(0xc0, 2, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x81 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x55 };
+        util.dsi_set_cmdq_V2(0xc1, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xa0 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x02 };
+        util.dsi_set_cmdq_V2(0xc1, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xa0 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x05, 0x10, 0x04, 0x02, 0x05, 0x15, 0x11, 0x05, 0x10, 0x07, 0x02, 0x05, 0x15, 0x11 };
+        util.dsi_set_cmdq_V2(0xc4, 14, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xb0 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00, 0x00 };
+        util.dsi_set_cmdq_V2(0xc4, 2, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x91 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x46, 0x42 };
+        util.dsi_set_cmdq_V2(0xc5, 2, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xc7, 0xc7 };
+        util.dsi_set_cmdq_V2(0xd8, 2, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x7d };
+        util.dsi_set_cmdq_V2(0xd9, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xb3 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x44 };
+        util.dsi_set_cmdq_V2(0xc5, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xbb };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x8a };
+        util.dsi_set_cmdq_V2(0xc5, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x82 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x0a };
+        util.dsi_set_cmdq_V2(0xc4, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xc6 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x03 };
+        util.dsi_set_cmdq_V2(0xb0, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xb2 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00, 0x00 };
+        util.dsi_set_cmdq_V2(0xf5, 2, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xb6 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00, 0x00 };
+        util.dsi_set_cmdq_V2(0xf5, 2, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x94 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00, 0x00 };
+        util.dsi_set_cmdq_V2(0xf5, 2, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xd2 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x06, 0x15 };
+        util.dsi_set_cmdq_V2(0xf5, 2, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xb4 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xcc };
+        util.dsi_set_cmdq_V2(0xc5, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x90 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x02, 0x11, 0x02, 0x11 };
+        util.dsi_set_cmdq_V2(0xf5, 4, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x90 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x50 };
+        util.dsi_set_cmdq_V2(0xc5, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x94 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x66 };
+        util.dsi_set_cmdq_V2(0xc5, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x80 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+        util.dsi_set_cmdq_V2(0xcb, 11, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x90 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+        util.dsi_set_cmdq_V2(0xcb, 15, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xa0 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+        util.dsi_set_cmdq_V2(0xcb, 15, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xb0 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+        util.dsi_set_cmdq_V2(0xcb, 15, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xc0 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x00, 0x05, 0x05, 0x00, 0x05, 0x05 };
+        util.dsi_set_cmdq_V2(0xcb, 15, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xd0 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05 };
+        util.dsi_set_cmdq_V2(0xcb, 15, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xe0 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x05, 0x00, 0x05, 0x05, 0x00, 0x05, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+        util.dsi_set_cmdq_V2(0xcb, 14, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xf0 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff };
+        util.dsi_set_cmdq_V2(0xcb, 11, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x80 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x2e, 0x2d, 0x29, 0x2a, 0x0e, 0x10, 0x0a, 0x0c, 0x02, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00 };
+        util.dsi_set_cmdq_V2(0xcc, 15, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x90 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x2e, 0x2d, 0x29, 0x2a, 0x0d, 0x0f, 0x09, 0x0b };
+        util.dsi_set_cmdq_V2(0xcc, 15, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xa0 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x01, 0x00, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+        util.dsi_set_cmdq_V2(0xcc, 14, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xb0 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x2d, 0x2e, 0x29, 0x2a, 0x0b, 0x09, 0x0f, 0x0d, 0x03, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00 };
+        util.dsi_set_cmdq_V2(0xcc, 15, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xc0 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x2d, 0x2e, 0x29, 0x2a, 0x0c, 0x0a, 0x10, 0x0e };
+        util.dsi_set_cmdq_V2(0xcc, 15, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xd0 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x04, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+        util.dsi_set_cmdq_V2(0xcc, 14, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x80 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x8b, 0x03, 0x00, 0x8a, 0x03, 0x00, 0x89, 0x03, 0x00, 0x88, 0x03, 0x00 };
+        util.dsi_set_cmdq_V2(0xce, 12, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x90 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+        util.dsi_set_cmdq_V2(0xce, 14, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xa0 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x38, 0x07, 0x04, 0xfb, 0x00, 0x00, 0x00, 0x38, 0x06, 0x04, 0xfc, 0x00, 0x00, 0x00 };
+        util.dsi_set_cmdq_V2(0xce, 14, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xb0 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x38, 0x05, 0x04, 0xfd, 0x00, 0x00, 0x00, 0x38, 0x04, 0x04, 0xfe, 0x00, 0x00, 0x00 };
+        util.dsi_set_cmdq_V2(0xce, 14, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xc0 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x38, 0x03, 0x04, 0xff, 0x00, 0x00, 0x00, 0x38, 0x02, 0x05, 0x00, 0x00, 0x00, 0x00 };
+        util.dsi_set_cmdq_V2(0xce, 14, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xd0 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x38, 0x01, 0x05, 0x01, 0x00, 0x00, 0x00, 0x38, 0x00, 0x05, 0x02, 0x00, 0x00, 0x00 };
+        util.dsi_set_cmdq_V2(0xce, 14, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x80 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+        util.dsi_set_cmdq_V2(0xcf, 14, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x90 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+        util.dsi_set_cmdq_V2(0xcf, 14, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xa0 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+        util.dsi_set_cmdq_V2(0xcf, 14, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xb0 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+        util.dsi_set_cmdq_V2(0xcf, 14, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xc0 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x01, 0x01, 0x20, 0x20, 0x00, 0x00, 0x01, 0x82, 0x10, 0x00, 0x00 };
+        util.dsi_set_cmdq_V2(0xcf, 11, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xb5 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00, 0x6f, 0xff, 0x00, 0x6f, 0xff };
+        util.dsi_set_cmdq_V2(0xc5, 6, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x05, 0x0e, 0x17, 0x20, 0x2d, 0x39, 0x3a, 0x65, 0x58, 0x74, 0x8c, 0x73, 0x80, 0x56, 0x4d, 0x3e, 0x2c, 0x1f, 0x1a, 0x10 };
+        util.dsi_set_cmdq_V2(0xe1, 20, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x05, 0x0f, 0x17, 0x20, 0x2d, 0x39, 0x3a, 0x65, 0x58, 0x74, 0x8c, 0x73, 0x80, 0x56, 0x4d, 0x3e, 0x2c, 0x1f, 0x1a, 0x10 };
+        util.dsi_set_cmdq_V2(0xe2, 20, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xb2 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x81 };
+        util.dsi_set_cmdq_V2(0xc4, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xb5 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x80 };
+        util.dsi_set_cmdq_V2(0xc4, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x93 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xb0 };
+        util.dsi_set_cmdq_V2(0xc1, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xff, 0xff, 0xff };
+        util.dsi_set_cmdq_V2(0xff, 3, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x92 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x02 };
+        util.dsi_set_cmdq_V2(0xb3, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x80 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x01 };
+        util.dsi_set_cmdq_V2(0xc4, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00 };
+        util.dsi_set_cmdq_V2(0x11, 1, data, 1);
+    }
+    util.mdelay(120);
+    {
+        unsigned char data[] = { 0x00 };
+        util.dsi_set_cmdq_V2(0x29, 1, data, 1);
+    }
+    util.mdelay(10);
+    {
+        unsigned char data[] = { 0x00 };
+        util.dsi_set_cmdq_V2(0x11, 1, data, 1);
+    }
+    util.mdelay(120);
+    {
+        unsigned char data[] = { 0x00 };
+        util.dsi_set_cmdq_V2(0x29, 1, data, 1);
+    }
+    util.mdelay(10);
+}
+
+static void suspend(void)
+{
+    {
+        unsigned char data[] = { 0x00 };
+        util.dsi_set_cmdq_V2(0x28, 1, data, 1);
+    }
+    util.mdelay(10);
+    {
+        unsigned char data[] = { 0x00 };
+        util.dsi_set_cmdq_V2(0x10, 1, data, 1);
+    }
+    util.mdelay(120);
+    util.set_reset_pin(1);
+    util.mdelay(20);
+    util.set_reset_pin(0);
+    util.mdelay(20);
+    util.set_reset_pin(1);
+    util.mdelay(100);
+}
+
+static void resume(void)
+{
+    init();
+}
+
+static unsigned int compare_id(void)
+{
+    unsigned char id[2] = {0};
+    util.set_reset_pin(1);
+    util.mdelay(10);
+    util.set_reset_pin(0);
+    util.mdelay(20);
+    util.set_reset_pin(1);
+    util.mdelay(100);
+    {
+        unsigned int q[] = { 0x00023700 };
+        util.dsi_set_cmdq(q, 1, 1);
+    }
+    util.mdelay(20);
+    util.dsi_dcs_read_lcm_reg_v2(0xa1, id, sizeof(id));
+    return (id[1] &amp; 0xff) == 0x8b;
+}
+
+LCM_DRIVER otm1287a_hd720_dsi_vdo_factory_lcm_drv = {
+    .name = &quot;otm1287a_hd720_dsi_vdo_factory&quot;,
+    .set_util_funcs = set_util_funcs,
+    .get_params = get_params,
+    .init = init,
+    .suspend = suspend,
+    .resume = resume,
+    .compare_id = compare_id,
+};
+</pre></details><p class="muted">N1 LK profile: masked PMIC/RT5081 helpers are modeled as successful. ESD field names inferred from layout.</p><p class="muted">Some nonzero parameter bytes have no mapped fields. See unmapped.</p></section><section id="p3"><h2>nt36672_fhd_dsi_vdo_t556_zzw</h2><p><a href="nt36672_fhd_dsi_vdo_t556_zzw/report.json">JSON</a>   <a href="nt36672_fhd_dsi_vdo_t556_zzw/entries.asm">ASM</a>   <a href="nt36672_fhd_dsi_vdo_t556_zzw/nt36672_fhd_dsi_vdo_t556_zzw.c">Исходник C</a>   <a href="#top">К списку</a></p><div class="scroll"><table><thead><tr><th>Ось</th><th>Sync</th><th>Back porch</th><th>Front porch</th><th>Active</th></tr></thead><tbody><tr><td>H</td><td>6</td><td>70</td><td>60</td><td>1080</td></tr><tr><td>V</td><td>2</td><td>8</td><td>6</td><td>1920</td></tr></tbody></table></div><p class="muted">DSI mode 2   ·   Lanes 4   ·   PLL_CLOCK 416   ·   ESD enable 1</p><details><summary>Параметры и адреса</summary><pre>{
+  &quot;methods&quot;: {
+    &quot;set_util_funcs&quot;: &quot;0x460310e9&quot;,
+    &quot;get_params&quot;: &quot;0x46031041&quot;,
+    &quot;init&quot;: &quot;0x46031379&quot;,
+    &quot;suspend&quot;: &quot;0x46031489&quot;,
+    &quot;resume&quot;: &quot;0x46031485&quot;,
+    &quot;init_power&quot;: &quot;0x46030f99&quot;,
+    &quot;suspend_power&quot;: &quot;0x46030f9d&quot;,
+    &quot;resume_power&quot;: &quot;0x46030fa1&quot;,
+    &quot;update&quot;: &quot;0x46030fa5&quot;,
+    &quot;compare_id&quot;: &quot;0x4603118d&quot;,
+    &quot;set_backlight_cmdq&quot;: &quot;0x460314e9&quot;,
+    &quot;unknown_18&quot;: &quot;0x46031035&quot;,
+    &quot;unknown_21&quot;: &quot;0x46031039&quot;,
+    &quot;unknown_27&quot;: &quot;0x4603103d&quot;
+  },
+  &quot;fields&quot;: {
+    &quot;type&quot;: 2,
+    &quot;lcm_if&quot;: 1,
+    &quot;lcm_cmd_if&quot;: 0,
+    &quot;width&quot;: 1080,
+    &quot;height&quot;: 1920,
+    &quot;dsi.mode&quot;: 2,
+    &quot;dsi.switch_mode&quot;: 0,
+    &quot;dsi.LANE_NUM&quot;: 4,
+    &quot;dsi.data_format.color_order&quot;: 0,
+    &quot;dsi.data_format.trans_seq&quot;: 0,
+    &quot;dsi.data_format.padding&quot;: 0,
+    &quot;dsi.data_format.format&quot;: 2,
+    &quot;dsi.intermediat_buffer_num&quot;: 0,
+    &quot;dsi.PS&quot;: 2,
+    &quot;dsi.word_count&quot;: 0,
+    &quot;dsi.packet_size&quot;: 256,
+    &quot;dsi.packet_size_mult&quot;: 0,
+    &quot;dsi.vertical_sync_active&quot;: 2,
+    &quot;dsi.vertical_backporch&quot;: 8,
+    &quot;dsi.vertical_frontporch&quot;: 6,
+    &quot;dsi.vertical_frontporch_for_low_power&quot;: 0,
+    &quot;dsi.vertical_active_line&quot;: 1920,
+    &quot;dsi.horizontal_sync_active&quot;: 6,
+    &quot;dsi.horizontal_backporch&quot;: 70,
+    &quot;dsi.horizontal_frontporch&quot;: 60,
+    &quot;dsi.horizontal_blanking_pixel&quot;: 0,
+    &quot;dsi.horizontal_active_pixel&quot;: 1080,
+    &quot;dsi.horizontal_bllp&quot;: 0,
+    &quot;dsi.PLL_CLOCK&quot;: 416,
+    &quot;dsi.customization_esd_check_enable&quot;: 1,
+    &quot;dsi.esd_check_enable&quot;: 1,
+    &quot;dsi.switch_mode_enable&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].cmd&quot;: 10,
+    &quot;dsi.lcm_esd_check_table[0].count&quot;: 1,
+    &quot;dsi.lcm_esd_check_table[0].para_list[0]&quot;: 156,
+    &quot;dsi.lcm_esd_check_table[0].para_list[1]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[2]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[3]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[4]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[5]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[6]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[7]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[8]&quot;: 0,
+    &quot;dsi.lcm_esd_check_table[0].para_list[9]&quot;: 0
+  }
+}</pre></details><details><summary>init · 196</summary><div class="scroll"><table><thead><tr><th>№</th><th>Вызов</th><th>Значение</th><th>LR</th></tr></thead><tbody><tr><td>1</td><td><code>set_reset_pin</code></td><td><code>0</code></td><td>0x46031385</td></tr><tr><td>2</td><td><code>pmic_write</code></td><td><code>0x1a34, 0x9, 0xf, 0x8</code></td><td>0x46031393</td></tr><tr><td>3</td><td><code>pmic_write</code></td><td><code>0x17c0, 0x1, 0x1, 0x0</code></td><td>0x460313a1</td></tr><tr><td>4</td><td><code>pmic_write</code></td><td><code>0x17cc, 0x1, 0x1, 0x0</code></td><td>0x460313af</td></tr><tr><td>5</td><td><code>rt5081_update</code></td><td><code>0xb2, 0xc0, 0xc0</code></td><td>0x460313b9</td></tr><tr><td>6</td><td><code>rt5081_update</code></td><td><code>0xb3, 0x1c, 0x3f</code></td><td>0x460313c3</td></tr><tr><td>7</td><td><code>rt5081_update</code></td><td><code>0xb4, 0x1c, 0x3f</code></td><td>0x460313db</td></tr><tr><td>8</td><td><code>rt5081_update</code></td><td><code>0xb1, 0x48, 0x48</code></td><td>0x460313f3</td></tr><tr><td>9</td><td><code>mdelay</code></td><td><code>12</code></td><td>0x4603140b</td></tr><tr><td>10</td><td><code>set_reset_pin</code></td><td><code>1</code></td><td>0x46031411</td></tr><tr><td>11</td><td><code>mdelay</code></td><td><code>12</code></td><td>0x46031417</td></tr><tr><td>12</td><td><code>set_reset_pin</code></td><td><code>0</code></td><td>0x4603141d</td></tr><tr><td>13</td><td><code>mdelay</code></td><td><code>7</code></td><td>0x46031423</td></tr><tr><td>14</td><td><code>set_reset_pin</code></td><td><code>1</code></td><td>0x46031429</td></tr><tr><td>15</td><td><code>mdelay</code></td><td><code>12</code></td><td>0x4603142f</td></tr><tr><td>16</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFF   20  force=1</code></td><td>0x4603131f</td></tr><tr><td>17</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFB   01  force=1</code></td><td>0x4603131f</td></tr><tr><td>18</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x01   33  force=1</code></td><td>0x4603131f</td></tr><tr><td>19</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x06   99  force=1</code></td><td>0x4603131f</td></tr><tr><td>20</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x07   9E  force=1</code></td><td>0x4603131f</td></tr><tr><td>21</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x0E   30  force=1</code></td><td>0x4603131f</td></tr><tr><td>22</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x0F   2E  force=1</code></td><td>0x4603131f</td></tr><tr><td>23</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x1D   33  force=1</code></td><td>0x4603131f</td></tr><tr><td>24</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x6D   44  force=1</code></td><td>0x4603131f</td></tr><tr><td>25</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x68   03  force=1</code></td><td>0x4603131f</td></tr><tr><td>26</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x69   99  force=1</code></td><td>0x4603131f</td></tr><tr><td>27</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x89   0F  force=1</code></td><td>0x4603131f</td></tr><tr><td>28</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x95   CD  force=1</code></td><td>0x4603131f</td></tr><tr><td>29</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x96   CD  force=1</code></td><td>0x4603131f</td></tr><tr><td>30</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFF   24  force=1</code></td><td>0x4603131f</td></tr><tr><td>31</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFB   01  force=1</code></td><td>0x4603131f</td></tr><tr><td>32</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   01  force=1</code></td><td>0x4603131f</td></tr><tr><td>33</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x01   1C  force=1</code></td><td>0x4603131f</td></tr><tr><td>34</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x02   0B  force=1</code></td><td>0x4603131f</td></tr><tr><td>35</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x03   0C  force=1</code></td><td>0x4603131f</td></tr><tr><td>36</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x04   29  force=1</code></td><td>0x4603131f</td></tr><tr><td>37</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x05   0F  force=1</code></td><td>0x4603131f</td></tr><tr><td>38</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x06   0F  force=1</code></td><td>0x4603131f</td></tr><tr><td>39</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x07   03  force=1</code></td><td>0x4603131f</td></tr><tr><td>40</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x08   05  force=1</code></td><td>0x4603131f</td></tr><tr><td>41</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x09   22  force=1</code></td><td>0x4603131f</td></tr><tr><td>42</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x0A   00  force=1</code></td><td>0x4603131f</td></tr><tr><td>43</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x0B   24  force=1</code></td><td>0x4603131f</td></tr><tr><td>44</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x0C   13  force=1</code></td><td>0x4603131f</td></tr><tr><td>45</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x0D   13  force=1</code></td><td>0x4603131f</td></tr><tr><td>46</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x0E   15  force=1</code></td><td>0x4603131f</td></tr><tr><td>47</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x0F   15  force=1</code></td><td>0x4603131f</td></tr><tr><td>48</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x10   17  force=1</code></td><td>0x4603131f</td></tr><tr><td>49</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x11   17  force=1</code></td><td>0x4603131f</td></tr><tr><td>50</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x12   01  force=1</code></td><td>0x4603131f</td></tr><tr><td>51</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x13   1C  force=1</code></td><td>0x4603131f</td></tr><tr><td>52</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x14   0B  force=1</code></td><td>0x4603131f</td></tr><tr><td>53</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x15   0C  force=1</code></td><td>0x4603131f</td></tr><tr><td>54</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x16   29  force=1</code></td><td>0x4603131f</td></tr><tr><td>55</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x17   0F  force=1</code></td><td>0x4603131f</td></tr><tr><td>56</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x18   0F  force=1</code></td><td>0x4603131f</td></tr><tr><td>57</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x19   04  force=1</code></td><td>0x4603131f</td></tr><tr><td>58</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x1A   06  force=1</code></td><td>0x4603131f</td></tr><tr><td>59</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x1B   23  force=1</code></td><td>0x4603131f</td></tr><tr><td>60</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x1C   0F  force=1</code></td><td>0x4603131f</td></tr><tr><td>61</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x1D   24  force=1</code></td><td>0x4603131f</td></tr><tr><td>62</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x1E   13  force=1</code></td><td>0x4603131f</td></tr><tr><td>63</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x1F   13  force=1</code></td><td>0x4603131f</td></tr><tr><td>64</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x20   15  force=1</code></td><td>0x4603131f</td></tr><tr><td>65</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x21   15  force=1</code></td><td>0x4603131f</td></tr><tr><td>66</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x22   17  force=1</code></td><td>0x4603131f</td></tr><tr><td>67</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x23   17  force=1</code></td><td>0x4603131f</td></tr><tr><td>68</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x2F   04  force=1</code></td><td>0x4603131f</td></tr><tr><td>69</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x30   08  force=1</code></td><td>0x4603131f</td></tr><tr><td>70</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x31   04  force=1</code></td><td>0x4603131f</td></tr><tr><td>71</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x32   08  force=1</code></td><td>0x4603131f</td></tr><tr><td>72</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x33   04  force=1</code></td><td>0x4603131f</td></tr><tr><td>73</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x34   04  force=1</code></td><td>0x4603131f</td></tr><tr><td>74</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x35   00  force=1</code></td><td>0x4603131f</td></tr><tr><td>75</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x37   09  force=1</code></td><td>0x4603131f</td></tr><tr><td>76</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x38   80  force=1</code></td><td>0x4603131f</td></tr><tr><td>77</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x39   80  force=1</code></td><td>0x4603131f</td></tr><tr><td>78</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x3B   C0  force=1</code></td><td>0x4603131f</td></tr><tr><td>79</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x3F   80  force=1</code></td><td>0x4603131f</td></tr><tr><td>80</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x68   82  force=1</code></td><td>0x4603131f</td></tr><tr><td>81</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x78   00  force=1</code></td><td>0x4603131f</td></tr><tr><td>82</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x79   23  force=1</code></td><td>0x4603131f</td></tr><tr><td>83</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x7A   12  force=1</code></td><td>0x4603131f</td></tr><tr><td>84</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x7B   9B  force=1</code></td><td>0x4603131f</td></tr><tr><td>85</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x7C   80  force=1</code></td><td>0x4603131f</td></tr><tr><td>86</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x7D   09  force=1</code></td><td>0x4603131f</td></tr><tr><td>87</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x7E   02  force=1</code></td><td>0x4603131f</td></tr><tr><td>88</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x8E   F0  force=1</code></td><td>0x4603131f</td></tr><tr><td>89</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x92   81  force=1</code></td><td>0x4603131f</td></tr><tr><td>90</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x93   0A  force=1</code></td><td>0x4603131f</td></tr><tr><td>91</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x94   0A  force=1</code></td><td>0x4603131f</td></tr><tr><td>92</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x99   33  force=1</code></td><td>0x4603131f</td></tr><tr><td>93</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x9B   FF  force=1</code></td><td>0x4603131f</td></tr><tr><td>94</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x9F   00  force=1</code></td><td>0x4603131f</td></tr><tr><td>95</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xA3   91  force=1</code></td><td>0x4603131f</td></tr><tr><td>96</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xB3   00  force=1</code></td><td>0x4603131f</td></tr><tr><td>97</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xB4   00  force=1</code></td><td>0x4603131f</td></tr><tr><td>98</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xB5   04  force=1</code></td><td>0x4603131f</td></tr><tr><td>99</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xDC   40  force=1</code></td><td>0x4603131f</td></tr><tr><td>100</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xDD   03  force=1</code></td><td>0x4603131f</td></tr><tr><td>101</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xDE   01  force=1</code></td><td>0x4603131f</td></tr><tr><td>102</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xDF   3D  force=1</code></td><td>0x4603131f</td></tr><tr><td>103</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xE0   3D  force=1</code></td><td>0x4603131f</td></tr><tr><td>104</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xE1   22  force=1</code></td><td>0x4603131f</td></tr><tr><td>105</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xE2   24  force=1</code></td><td>0x4603131f</td></tr><tr><td>106</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xE3   0A  force=1</code></td><td>0x4603131f</td></tr><tr><td>107</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xE4   0A  force=1</code></td><td>0x4603131f</td></tr><tr><td>108</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xE8   01  force=1</code></td><td>0x4603131f</td></tr><tr><td>109</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xE9   12  force=1</code></td><td>0x4603131f</td></tr><tr><td>110</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xED   40  force=1</code></td><td>0x4603131f</td></tr><tr><td>111</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFF   25  force=1</code></td><td>0x4603131f</td></tr><tr><td>112</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFB   01  force=1</code></td><td>0x4603131f</td></tr><tr><td>113</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x17   82  force=1</code></td><td>0x4603131f</td></tr><tr><td>114</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x21   1B  force=1</code></td><td>0x4603131f</td></tr><tr><td>115</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x22   1B  force=1</code></td><td>0x4603131f</td></tr><tr><td>116</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x24   81  force=1</code></td><td>0x4603131f</td></tr><tr><td>117</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x25   81  force=1</code></td><td>0x4603131f</td></tr><tr><td>118</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x30   2A  force=1</code></td><td>0x4603131f</td></tr><tr><td>119</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x31   2A  force=1</code></td><td>0x4603131f</td></tr><tr><td>120</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x32   32  force=1</code></td><td>0x4603131f</td></tr><tr><td>121</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x33   64  force=1</code></td><td>0x4603131f</td></tr><tr><td>122</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x34   64  force=1</code></td><td>0x4603131f</td></tr><tr><td>123</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x35   32  force=1</code></td><td>0x4603131f</td></tr><tr><td>124</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x36   CD  force=1</code></td><td>0x4603131f</td></tr><tr><td>125</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x37   CD  force=1</code></td><td>0x4603131f</td></tr><tr><td>126</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x38   2A  force=1</code></td><td>0x4603131f</td></tr><tr><td>127</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x3F   11  force=1</code></td><td>0x4603131f</td></tr><tr><td>128</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x40   99  force=1</code></td><td>0x4603131f</td></tr><tr><td>129</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x41   99  force=1</code></td><td>0x4603131f</td></tr><tr><td>130</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x42   33  force=1</code></td><td>0x4603131f</td></tr><tr><td>131</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x43   FA  force=1</code></td><td>0x4603131f</td></tr><tr><td>132</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x44   FA  force=1</code></td><td>0x4603131f</td></tr><tr><td>133</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x45   22  force=1</code></td><td>0x4603131f</td></tr><tr><td>134</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x46   12  force=1</code></td><td>0x4603131f</td></tr><tr><td>135</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x47   12  force=1</code></td><td>0x4603131f</td></tr><tr><td>136</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x48   22  force=1</code></td><td>0x4603131f</td></tr><tr><td>137</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x49   12  force=1</code></td><td>0x4603131f</td></tr><tr><td>138</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x4A   12  force=1</code></td><td>0x4603131f</td></tr><tr><td>139</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x4C   B6  force=1</code></td><td>0x4603131f</td></tr><tr><td>140</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x4D   FA  force=1</code></td><td>0x4603131f</td></tr><tr><td>141</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x51   10  force=1</code></td><td>0x4603131f</td></tr><tr><td>142</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x52   50  force=1</code></td><td>0x4603131f</td></tr><tr><td>143</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x53   50  force=1</code></td><td>0x4603131f</td></tr><tr><td>144</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x54   CB  force=1</code></td><td>0x4603131f</td></tr><tr><td>145</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x55   33  force=1</code></td><td>0x4603131f</td></tr><tr><td>146</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x58   22  force=1</code></td><td>0x4603131f</td></tr><tr><td>147</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x59   05  force=1</code></td><td>0x4603131f</td></tr><tr><td>148</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x5A   0A  force=1</code></td><td>0x4603131f</td></tr><tr><td>149</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x5B   0A  force=1</code></td><td>0x4603131f</td></tr><tr><td>150</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x5C   25  force=1</code></td><td>0x4603131f</td></tr><tr><td>151</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x5D   80  force=1</code></td><td>0x4603131f</td></tr><tr><td>152</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x5E   80  force=1</code></td><td>0x4603131f</td></tr><tr><td>153</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x5F   28  force=1</code></td><td>0x4603131f</td></tr><tr><td>154</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x62   3F  force=1</code></td><td>0x4603131f</td></tr><tr><td>155</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x63   82  force=1</code></td><td>0x4603131f</td></tr><tr><td>156</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x65   00  force=1</code></td><td>0x4603131f</td></tr><tr><td>157</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x66   DD  force=1</code></td><td>0x4603131f</td></tr><tr><td>158</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x6C   6D  force=1</code></td><td>0x4603131f</td></tr><tr><td>159</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x71   6D  force=1</code></td><td>0x4603131f</td></tr><tr><td>160</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x78   25  force=1</code></td><td>0x4603131f</td></tr><tr><td>161</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC3   00  force=1</code></td><td>0x4603131f</td></tr><tr><td>162</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFF   26  force=1</code></td><td>0x4603131f</td></tr><tr><td>163</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFB   01  force=1</code></td><td>0x4603131f</td></tr><tr><td>164</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x06   C8  force=1</code></td><td>0x4603131f</td></tr><tr><td>165</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x19   0D  force=1</code></td><td>0x4603131f</td></tr><tr><td>166</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x1A   08  force=1</code></td><td>0x4603131f</td></tr><tr><td>167</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x1C   AF  force=1</code></td><td>0x4603131f</td></tr><tr><td>168</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x1D   0B  force=1</code></td><td>0x4603131f</td></tr><tr><td>169</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x1E   B8  force=1</code></td><td>0x4603131f</td></tr><tr><td>170</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x36   AF  force=1</code></td><td>0x4603131f</td></tr><tr><td>171</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x37   1D  force=1</code></td><td>0x4603131f</td></tr><tr><td>172</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x38   FE  force=1</code></td><td>0x4603131f</td></tr><tr><td>173</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x4F   AF  force=1</code></td><td>0x4603131f</td></tr><tr><td>174</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x68   AF  force=1</code></td><td>0x4603131f</td></tr><tr><td>175</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x99   20  force=1</code></td><td>0x4603131f</td></tr><tr><td>176</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFF   27  force=1</code></td><td>0x4603131f</td></tr><tr><td>177</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFB   01  force=1</code></td><td>0x4603131f</td></tr><tr><td>178</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x13   08  force=1</code></td><td>0x4603131f</td></tr><tr><td>179</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x14   43  force=1</code></td><td>0x4603131f</td></tr><tr><td>180</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x16   B8  force=1</code></td><td>0x4603131f</td></tr><tr><td>181</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x17   B8  force=1</code></td><td>0x4603131f</td></tr><tr><td>182</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x7A   02  force=1</code></td><td>0x4603131f</td></tr><tr><td>183</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFF   25  force=1</code></td><td>0x4603131f</td></tr><tr><td>184</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFB   01  force=1</code></td><td>0x4603131f</td></tr><tr><td>185</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x0C   01  force=1</code></td><td>0x4603131f</td></tr><tr><td>186</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x0B   10  force=1</code></td><td>0x4603131f</td></tr><tr><td>187</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x0A   82  force=1</code></td><td>0x4603131f</td></tr><tr><td>188</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFF   10  force=1</code></td><td>0x4603131f</td></tr><tr><td>189</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFB   01  force=1</code></td><td>0x4603131f</td></tr><tr><td>190</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x51   FF  force=1</code></td><td>0x4603131f</td></tr><tr><td>191</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x53   24  force=1</code></td><td>0x4603131f</td></tr><tr><td>192</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x55   00  force=1</code></td><td>0x4603131f</td></tr><tr><td>193</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x11   00  force=1</code></td><td>0x4603131f</td></tr><tr><td>194</td><td><code>mdelay</code></td><td><code>120</code></td><td>0x4603134f</td></tr><tr><td>195</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x29   00  force=1</code></td><td>0x4603131f</td></tr><tr><td>196</td><td><code>mdelay</code></td><td><code>20</code></td><td>0x4603134f</td></tr></tbody></table></div></details><details><summary>suspend · 9</summary><div class="scroll"><table><thead><tr><th>№</th><th>Вызов</th><th>Значение</th><th>LR</th></tr></thead><tbody><tr><td>1</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x28     force=1</code></td><td>0x4603131f</td></tr><tr><td>2</td><td><code>mdelay</code></td><td><code>20</code></td><td>0x4603134f</td></tr><tr><td>3</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x10     force=1</code></td><td>0x4603131f</td></tr><tr><td>4</td><td><code>mdelay</code></td><td><code>80</code></td><td>0x4603134f</td></tr><tr><td>5</td><td><code>rt5081_update</code></td><td><code>0xb1, 0x0, 0x48</code></td><td>0x4603149f</td></tr><tr><td>6</td><td><code>mdelay</code></td><td><code>5</code></td><td>0x460314b7</td></tr><tr><td>7</td><td><code>set_reset_pin</code></td><td><code>0</code></td><td>0x460314bd</td></tr><tr><td>8</td><td><code>mdelay</code></td><td><code>10</code></td><td>0x460314c3</td></tr><tr><td>9</td><td><code>set_reset_pin</code></td><td><code>1</code></td><td>0x18002000</td></tr></tbody></table></div></details><details><summary>resume · 196</summary><div class="scroll"><table><thead><tr><th>№</th><th>Вызов</th><th>Значение</th><th>LR</th></tr></thead><tbody><tr><td>1</td><td><code>set_reset_pin</code></td><td><code>0</code></td><td>0x46031385</td></tr><tr><td>2</td><td><code>pmic_write</code></td><td><code>0x1a34, 0x9, 0xf, 0x8</code></td><td>0x46031393</td></tr><tr><td>3</td><td><code>pmic_write</code></td><td><code>0x17c0, 0x1, 0x1, 0x0</code></td><td>0x460313a1</td></tr><tr><td>4</td><td><code>pmic_write</code></td><td><code>0x17cc, 0x1, 0x1, 0x0</code></td><td>0x460313af</td></tr><tr><td>5</td><td><code>rt5081_update</code></td><td><code>0xb2, 0xc0, 0xc0</code></td><td>0x460313b9</td></tr><tr><td>6</td><td><code>rt5081_update</code></td><td><code>0xb3, 0x1c, 0x3f</code></td><td>0x460313c3</td></tr><tr><td>7</td><td><code>rt5081_update</code></td><td><code>0xb4, 0x1c, 0x3f</code></td><td>0x460313db</td></tr><tr><td>8</td><td><code>rt5081_update</code></td><td><code>0xb1, 0x48, 0x48</code></td><td>0x460313f3</td></tr><tr><td>9</td><td><code>mdelay</code></td><td><code>12</code></td><td>0x4603140b</td></tr><tr><td>10</td><td><code>set_reset_pin</code></td><td><code>1</code></td><td>0x46031411</td></tr><tr><td>11</td><td><code>mdelay</code></td><td><code>12</code></td><td>0x46031417</td></tr><tr><td>12</td><td><code>set_reset_pin</code></td><td><code>0</code></td><td>0x4603141d</td></tr><tr><td>13</td><td><code>mdelay</code></td><td><code>7</code></td><td>0x46031423</td></tr><tr><td>14</td><td><code>set_reset_pin</code></td><td><code>1</code></td><td>0x46031429</td></tr><tr><td>15</td><td><code>mdelay</code></td><td><code>12</code></td><td>0x4603142f</td></tr><tr><td>16</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFF   20  force=1</code></td><td>0x4603131f</td></tr><tr><td>17</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFB   01  force=1</code></td><td>0x4603131f</td></tr><tr><td>18</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x01   33  force=1</code></td><td>0x4603131f</td></tr><tr><td>19</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x06   99  force=1</code></td><td>0x4603131f</td></tr><tr><td>20</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x07   9E  force=1</code></td><td>0x4603131f</td></tr><tr><td>21</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x0E   30  force=1</code></td><td>0x4603131f</td></tr><tr><td>22</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x0F   2E  force=1</code></td><td>0x4603131f</td></tr><tr><td>23</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x1D   33  force=1</code></td><td>0x4603131f</td></tr><tr><td>24</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x6D   44  force=1</code></td><td>0x4603131f</td></tr><tr><td>25</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x68   03  force=1</code></td><td>0x4603131f</td></tr><tr><td>26</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x69   99  force=1</code></td><td>0x4603131f</td></tr><tr><td>27</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x89   0F  force=1</code></td><td>0x4603131f</td></tr><tr><td>28</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x95   CD  force=1</code></td><td>0x4603131f</td></tr><tr><td>29</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x96   CD  force=1</code></td><td>0x4603131f</td></tr><tr><td>30</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFF   24  force=1</code></td><td>0x4603131f</td></tr><tr><td>31</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFB   01  force=1</code></td><td>0x4603131f</td></tr><tr><td>32</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x00   01  force=1</code></td><td>0x4603131f</td></tr><tr><td>33</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x01   1C  force=1</code></td><td>0x4603131f</td></tr><tr><td>34</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x02   0B  force=1</code></td><td>0x4603131f</td></tr><tr><td>35</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x03   0C  force=1</code></td><td>0x4603131f</td></tr><tr><td>36</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x04   29  force=1</code></td><td>0x4603131f</td></tr><tr><td>37</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x05   0F  force=1</code></td><td>0x4603131f</td></tr><tr><td>38</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x06   0F  force=1</code></td><td>0x4603131f</td></tr><tr><td>39</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x07   03  force=1</code></td><td>0x4603131f</td></tr><tr><td>40</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x08   05  force=1</code></td><td>0x4603131f</td></tr><tr><td>41</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x09   22  force=1</code></td><td>0x4603131f</td></tr><tr><td>42</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x0A   00  force=1</code></td><td>0x4603131f</td></tr><tr><td>43</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x0B   24  force=1</code></td><td>0x4603131f</td></tr><tr><td>44</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x0C   13  force=1</code></td><td>0x4603131f</td></tr><tr><td>45</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x0D   13  force=1</code></td><td>0x4603131f</td></tr><tr><td>46</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x0E   15  force=1</code></td><td>0x4603131f</td></tr><tr><td>47</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x0F   15  force=1</code></td><td>0x4603131f</td></tr><tr><td>48</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x10   17  force=1</code></td><td>0x4603131f</td></tr><tr><td>49</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x11   17  force=1</code></td><td>0x4603131f</td></tr><tr><td>50</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x12   01  force=1</code></td><td>0x4603131f</td></tr><tr><td>51</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x13   1C  force=1</code></td><td>0x4603131f</td></tr><tr><td>52</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x14   0B  force=1</code></td><td>0x4603131f</td></tr><tr><td>53</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x15   0C  force=1</code></td><td>0x4603131f</td></tr><tr><td>54</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x16   29  force=1</code></td><td>0x4603131f</td></tr><tr><td>55</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x17   0F  force=1</code></td><td>0x4603131f</td></tr><tr><td>56</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x18   0F  force=1</code></td><td>0x4603131f</td></tr><tr><td>57</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x19   04  force=1</code></td><td>0x4603131f</td></tr><tr><td>58</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x1A   06  force=1</code></td><td>0x4603131f</td></tr><tr><td>59</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x1B   23  force=1</code></td><td>0x4603131f</td></tr><tr><td>60</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x1C   0F  force=1</code></td><td>0x4603131f</td></tr><tr><td>61</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x1D   24  force=1</code></td><td>0x4603131f</td></tr><tr><td>62</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x1E   13  force=1</code></td><td>0x4603131f</td></tr><tr><td>63</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x1F   13  force=1</code></td><td>0x4603131f</td></tr><tr><td>64</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x20   15  force=1</code></td><td>0x4603131f</td></tr><tr><td>65</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x21   15  force=1</code></td><td>0x4603131f</td></tr><tr><td>66</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x22   17  force=1</code></td><td>0x4603131f</td></tr><tr><td>67</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x23   17  force=1</code></td><td>0x4603131f</td></tr><tr><td>68</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x2F   04  force=1</code></td><td>0x4603131f</td></tr><tr><td>69</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x30   08  force=1</code></td><td>0x4603131f</td></tr><tr><td>70</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x31   04  force=1</code></td><td>0x4603131f</td></tr><tr><td>71</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x32   08  force=1</code></td><td>0x4603131f</td></tr><tr><td>72</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x33   04  force=1</code></td><td>0x4603131f</td></tr><tr><td>73</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x34   04  force=1</code></td><td>0x4603131f</td></tr><tr><td>74</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x35   00  force=1</code></td><td>0x4603131f</td></tr><tr><td>75</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x37   09  force=1</code></td><td>0x4603131f</td></tr><tr><td>76</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x38   80  force=1</code></td><td>0x4603131f</td></tr><tr><td>77</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x39   80  force=1</code></td><td>0x4603131f</td></tr><tr><td>78</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x3B   C0  force=1</code></td><td>0x4603131f</td></tr><tr><td>79</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x3F   80  force=1</code></td><td>0x4603131f</td></tr><tr><td>80</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x68   82  force=1</code></td><td>0x4603131f</td></tr><tr><td>81</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x78   00  force=1</code></td><td>0x4603131f</td></tr><tr><td>82</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x79   23  force=1</code></td><td>0x4603131f</td></tr><tr><td>83</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x7A   12  force=1</code></td><td>0x4603131f</td></tr><tr><td>84</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x7B   9B  force=1</code></td><td>0x4603131f</td></tr><tr><td>85</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x7C   80  force=1</code></td><td>0x4603131f</td></tr><tr><td>86</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x7D   09  force=1</code></td><td>0x4603131f</td></tr><tr><td>87</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x7E   02  force=1</code></td><td>0x4603131f</td></tr><tr><td>88</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x8E   F0  force=1</code></td><td>0x4603131f</td></tr><tr><td>89</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x92   81  force=1</code></td><td>0x4603131f</td></tr><tr><td>90</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x93   0A  force=1</code></td><td>0x4603131f</td></tr><tr><td>91</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x94   0A  force=1</code></td><td>0x4603131f</td></tr><tr><td>92</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x99   33  force=1</code></td><td>0x4603131f</td></tr><tr><td>93</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x9B   FF  force=1</code></td><td>0x4603131f</td></tr><tr><td>94</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x9F   00  force=1</code></td><td>0x4603131f</td></tr><tr><td>95</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xA3   91  force=1</code></td><td>0x4603131f</td></tr><tr><td>96</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xB3   00  force=1</code></td><td>0x4603131f</td></tr><tr><td>97</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xB4   00  force=1</code></td><td>0x4603131f</td></tr><tr><td>98</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xB5   04  force=1</code></td><td>0x4603131f</td></tr><tr><td>99</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xDC   40  force=1</code></td><td>0x4603131f</td></tr><tr><td>100</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xDD   03  force=1</code></td><td>0x4603131f</td></tr><tr><td>101</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xDE   01  force=1</code></td><td>0x4603131f</td></tr><tr><td>102</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xDF   3D  force=1</code></td><td>0x4603131f</td></tr><tr><td>103</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xE0   3D  force=1</code></td><td>0x4603131f</td></tr><tr><td>104</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xE1   22  force=1</code></td><td>0x4603131f</td></tr><tr><td>105</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xE2   24  force=1</code></td><td>0x4603131f</td></tr><tr><td>106</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xE3   0A  force=1</code></td><td>0x4603131f</td></tr><tr><td>107</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xE4   0A  force=1</code></td><td>0x4603131f</td></tr><tr><td>108</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xE8   01  force=1</code></td><td>0x4603131f</td></tr><tr><td>109</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xE9   12  force=1</code></td><td>0x4603131f</td></tr><tr><td>110</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xED   40  force=1</code></td><td>0x4603131f</td></tr><tr><td>111</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFF   25  force=1</code></td><td>0x4603131f</td></tr><tr><td>112</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFB   01  force=1</code></td><td>0x4603131f</td></tr><tr><td>113</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x17   82  force=1</code></td><td>0x4603131f</td></tr><tr><td>114</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x21   1B  force=1</code></td><td>0x4603131f</td></tr><tr><td>115</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x22   1B  force=1</code></td><td>0x4603131f</td></tr><tr><td>116</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x24   81  force=1</code></td><td>0x4603131f</td></tr><tr><td>117</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x25   81  force=1</code></td><td>0x4603131f</td></tr><tr><td>118</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x30   2A  force=1</code></td><td>0x4603131f</td></tr><tr><td>119</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x31   2A  force=1</code></td><td>0x4603131f</td></tr><tr><td>120</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x32   32  force=1</code></td><td>0x4603131f</td></tr><tr><td>121</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x33   64  force=1</code></td><td>0x4603131f</td></tr><tr><td>122</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x34   64  force=1</code></td><td>0x4603131f</td></tr><tr><td>123</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x35   32  force=1</code></td><td>0x4603131f</td></tr><tr><td>124</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x36   CD  force=1</code></td><td>0x4603131f</td></tr><tr><td>125</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x37   CD  force=1</code></td><td>0x4603131f</td></tr><tr><td>126</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x38   2A  force=1</code></td><td>0x4603131f</td></tr><tr><td>127</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x3F   11  force=1</code></td><td>0x4603131f</td></tr><tr><td>128</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x40   99  force=1</code></td><td>0x4603131f</td></tr><tr><td>129</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x41   99  force=1</code></td><td>0x4603131f</td></tr><tr><td>130</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x42   33  force=1</code></td><td>0x4603131f</td></tr><tr><td>131</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x43   FA  force=1</code></td><td>0x4603131f</td></tr><tr><td>132</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x44   FA  force=1</code></td><td>0x4603131f</td></tr><tr><td>133</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x45   22  force=1</code></td><td>0x4603131f</td></tr><tr><td>134</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x46   12  force=1</code></td><td>0x4603131f</td></tr><tr><td>135</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x47   12  force=1</code></td><td>0x4603131f</td></tr><tr><td>136</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x48   22  force=1</code></td><td>0x4603131f</td></tr><tr><td>137</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x49   12  force=1</code></td><td>0x4603131f</td></tr><tr><td>138</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x4A   12  force=1</code></td><td>0x4603131f</td></tr><tr><td>139</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x4C   B6  force=1</code></td><td>0x4603131f</td></tr><tr><td>140</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x4D   FA  force=1</code></td><td>0x4603131f</td></tr><tr><td>141</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x51   10  force=1</code></td><td>0x4603131f</td></tr><tr><td>142</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x52   50  force=1</code></td><td>0x4603131f</td></tr><tr><td>143</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x53   50  force=1</code></td><td>0x4603131f</td></tr><tr><td>144</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x54   CB  force=1</code></td><td>0x4603131f</td></tr><tr><td>145</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x55   33  force=1</code></td><td>0x4603131f</td></tr><tr><td>146</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x58   22  force=1</code></td><td>0x4603131f</td></tr><tr><td>147</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x59   05  force=1</code></td><td>0x4603131f</td></tr><tr><td>148</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x5A   0A  force=1</code></td><td>0x4603131f</td></tr><tr><td>149</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x5B   0A  force=1</code></td><td>0x4603131f</td></tr><tr><td>150</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x5C   25  force=1</code></td><td>0x4603131f</td></tr><tr><td>151</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x5D   80  force=1</code></td><td>0x4603131f</td></tr><tr><td>152</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x5E   80  force=1</code></td><td>0x4603131f</td></tr><tr><td>153</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x5F   28  force=1</code></td><td>0x4603131f</td></tr><tr><td>154</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x62   3F  force=1</code></td><td>0x4603131f</td></tr><tr><td>155</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x63   82  force=1</code></td><td>0x4603131f</td></tr><tr><td>156</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x65   00  force=1</code></td><td>0x4603131f</td></tr><tr><td>157</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x66   DD  force=1</code></td><td>0x4603131f</td></tr><tr><td>158</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x6C   6D  force=1</code></td><td>0x4603131f</td></tr><tr><td>159</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x71   6D  force=1</code></td><td>0x4603131f</td></tr><tr><td>160</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x78   25  force=1</code></td><td>0x4603131f</td></tr><tr><td>161</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xC3   00  force=1</code></td><td>0x4603131f</td></tr><tr><td>162</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFF   26  force=1</code></td><td>0x4603131f</td></tr><tr><td>163</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFB   01  force=1</code></td><td>0x4603131f</td></tr><tr><td>164</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x06   C8  force=1</code></td><td>0x4603131f</td></tr><tr><td>165</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x19   0D  force=1</code></td><td>0x4603131f</td></tr><tr><td>166</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x1A   08  force=1</code></td><td>0x4603131f</td></tr><tr><td>167</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x1C   AF  force=1</code></td><td>0x4603131f</td></tr><tr><td>168</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x1D   0B  force=1</code></td><td>0x4603131f</td></tr><tr><td>169</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x1E   B8  force=1</code></td><td>0x4603131f</td></tr><tr><td>170</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x36   AF  force=1</code></td><td>0x4603131f</td></tr><tr><td>171</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x37   1D  force=1</code></td><td>0x4603131f</td></tr><tr><td>172</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x38   FE  force=1</code></td><td>0x4603131f</td></tr><tr><td>173</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x4F   AF  force=1</code></td><td>0x4603131f</td></tr><tr><td>174</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x68   AF  force=1</code></td><td>0x4603131f</td></tr><tr><td>175</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x99   20  force=1</code></td><td>0x4603131f</td></tr><tr><td>176</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFF   27  force=1</code></td><td>0x4603131f</td></tr><tr><td>177</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFB   01  force=1</code></td><td>0x4603131f</td></tr><tr><td>178</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x13   08  force=1</code></td><td>0x4603131f</td></tr><tr><td>179</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x14   43  force=1</code></td><td>0x4603131f</td></tr><tr><td>180</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x16   B8  force=1</code></td><td>0x4603131f</td></tr><tr><td>181</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x17   B8  force=1</code></td><td>0x4603131f</td></tr><tr><td>182</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x7A   02  force=1</code></td><td>0x4603131f</td></tr><tr><td>183</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFF   25  force=1</code></td><td>0x4603131f</td></tr><tr><td>184</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFB   01  force=1</code></td><td>0x4603131f</td></tr><tr><td>185</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x0C   01  force=1</code></td><td>0x4603131f</td></tr><tr><td>186</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x0B   10  force=1</code></td><td>0x4603131f</td></tr><tr><td>187</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x0A   82  force=1</code></td><td>0x4603131f</td></tr><tr><td>188</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFF   10  force=1</code></td><td>0x4603131f</td></tr><tr><td>189</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0xFB   01  force=1</code></td><td>0x4603131f</td></tr><tr><td>190</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x51   FF  force=1</code></td><td>0x4603131f</td></tr><tr><td>191</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x53   24  force=1</code></td><td>0x4603131f</td></tr><tr><td>192</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x55   00  force=1</code></td><td>0x4603131f</td></tr><tr><td>193</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x11   00  force=1</code></td><td>0x4603131f</td></tr><tr><td>194</td><td><code>mdelay</code></td><td><code>120</code></td><td>0x4603134f</td></tr><tr><td>195</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x29   00  force=1</code></td><td>0x4603131f</td></tr><tr><td>196</td><td><code>mdelay</code></td><td><code>20</code></td><td>0x4603134f</td></tr></tbody></table></div></details><details><summary>compare_id · 17</summary><div class="scroll"><table><thead><tr><th>№</th><th>Вызов</th><th>Значение</th><th>LR</th></tr></thead><tbody><tr><td>1</td><td><code>set_reset_pin</code></td><td><code>0</code></td><td>0x4603119b</td></tr><tr><td>2</td><td><code>pmic_write</code></td><td><code>0x1a34, 0x9, 0xf, 0x8</code></td><td>0x460311a9</td></tr><tr><td>3</td><td><code>pmic_write</code></td><td><code>0x17c0, 0x1, 0x1, 0x0</code></td><td>0x460311b7</td></tr><tr><td>4</td><td><code>pmic_write</code></td><td><code>0x17cc, 0x1, 0x1, 0x0</code></td><td>0x460311c5</td></tr><tr><td>5</td><td><code>rt5081_update</code></td><td><code>0xb2, 0xc0, 0xc0</code></td><td>0x460311cf</td></tr><tr><td>6</td><td><code>rt5081_update</code></td><td><code>0xb3, 0x1c, 0x3f</code></td><td>0x460311d9</td></tr><tr><td>7</td><td><code>rt5081_update</code></td><td><code>0xb4, 0x1c, 0x3f</code></td><td>0x460311f1</td></tr><tr><td>8</td><td><code>rt5081_update</code></td><td><code>0xb1, 0x48, 0x48</code></td><td>0x46031209</td></tr><tr><td>9</td><td><code>mdelay</code></td><td><code>12</code></td><td>0x46031221</td></tr><tr><td>10</td><td><code>set_reset_pin</code></td><td><code>1</code></td><td>0x46031227</td></tr><tr><td>11</td><td><code>mdelay</code></td><td><code>12</code></td><td>0x4603122d</td></tr><tr><td>12</td><td><code>set_reset_pin</code></td><td><code>0</code></td><td>0x46031233</td></tr><tr><td>13</td><td><code>mdelay</code></td><td><code>7</code></td><td>0x46031239</td></tr><tr><td>14</td><td><code>set_reset_pin</code></td><td><code>1</code></td><td>0x4603123f</td></tr><tr><td>15</td><td><code>mdelay</code></td><td><code>12</code></td><td>0x46031245</td></tr><tr><td>16</td><td><code>dsi_set_cmdq</code></td><td><code>00023700  force=1</code></td><td>0x4603125b</td></tr><tr><td>17</td><td><code>dsi_dcs_read_lcm_reg_v2</code></td><td><code>0xF4   2 B   (модель)</code></td><td>0x46031265</td></tr></tbody></table></div></details><details><summary>set_backlight_cmdq · 1</summary><div class="scroll"><table><thead><tr><th>№</th><th>Вызов</th><th>Значение</th><th>LR</th></tr></thead><tbody><tr><td>1</td><td><code>dsi_set_cmdq_V2</code></td><td><code>0x51   5F  force=1</code></td><td>0x4603131f</td></tr></tbody></table></div></details><details><summary>update · 3</summary><div class="scroll"><table><thead><tr><th>№</th><th>Вызов</th><th>Значение</th><th>LR</th></tr></thead><tbody><tr><td>1</td><td><code>dsi_set_cmdq</code></td><td><code>00053902 0203012A 00000038  force=1</code></td><td>0x46030fed</td></tr><tr><td>2</td><td><code>dsi_set_cmdq</code></td><td><code>00053902 0356012B 0000005A  force=1</code></td><td>0x46031015</td></tr><tr><td>3</td><td><code>dsi_set_cmdq</code></td><td><code>002C3909  force=0</code></td><td>0x46031029</td></tr></tbody></table></div></details><details><summary>Сгенерированный C</summary><pre>/* Reconstructed LCM for nt36672_fhd_dsi_vdo_t556_zzw (trace-based port).
+ * Review board power, control flow and ESD settings before integration.
+ * Image SHA-256 3ef1d70022ff1afc3aff0b2ccf8df2ac4a7bbdfa53a7b838f3e3951c9e1e695a */
+#include &quot;lcm_drv.h&quot;
+#ifdef BUILD_LK
+#include &lt;string.h&gt;
+#else
+#include &lt;linux/string.h&gt;
+#endif
+#include &quot;panel_board.h&quot;
+
+static LCM_UTIL_FUNCS util;
+
+static void set_util_funcs(const LCM_UTIL_FUNCS *f)
+{
+    util = *f;
+}
+
+static void get_params(LCM_PARAMS *p)
+{
+    memset(p, 0, sizeof(*p));
+    p-&gt;type = 2;
+    p-&gt;lcm_if = 1;
+    p-&gt;width = 1080;
+    p-&gt;height = 1920;
+    p-&gt;dsi.mode = 2;
+    p-&gt;dsi.LANE_NUM = 4;
+    p-&gt;dsi.data_format.format = 2;
+    p-&gt;dsi.PS = 2;
+    p-&gt;dsi.packet_size = 256;
+    p-&gt;dsi.vertical_sync_active = 2;
+    p-&gt;dsi.vertical_backporch = 8;
+    p-&gt;dsi.vertical_frontporch = 6;
+    p-&gt;dsi.vertical_active_line = 1920;
+    p-&gt;dsi.horizontal_sync_active = 6;
+    p-&gt;dsi.horizontal_backporch = 70;
+    p-&gt;dsi.horizontal_frontporch = 60;
+    p-&gt;dsi.horizontal_active_pixel = 1080;
+    p-&gt;dsi.PLL_CLOCK = 416;
+    p-&gt;dsi.customization_esd_check_enable = 1;
+    p-&gt;dsi.esd_check_enable = 1;
+    p-&gt;dsi.lcm_esd_check_table[0].cmd = 0xa;
+    p-&gt;dsi.lcm_esd_check_table[0].count = 1;
+    p-&gt;dsi.lcm_esd_check_table[0].para_list[0] = 0x9c;
+}
+
+static void init_power(void)
+{
+    /* No observed utility calls. Check direct platform calls separately. */
+}
+
+static void suspend_power(void)
+{
+    /* No observed utility calls. Check direct platform calls separately. */
+}
+
+static void resume_power(void)
+{
+    /* No observed utility calls. Check direct platform calls separately. */
+}
+
+static void init(void)
+{
+    util.set_reset_pin(0);
+    panel_pmic_write(0x1a34, 0x9, 0xf, 0x8);
+    panel_pmic_write(0x17c0, 0x1, 0x1, 0x0);
+    panel_pmic_write(0x17cc, 0x1, 0x1, 0x0);
+    panel_rt5081_update(0xb2, 0xc0, 0xc0);
+    panel_rt5081_update(0xb3, 0x1c, 0x3f);
+    panel_rt5081_update(0xb4, 0x1c, 0x3f);
+    panel_rt5081_update(0xb1, 0x48, 0x48);
+    util.mdelay(12);
+    util.set_reset_pin(1);
+    util.mdelay(12);
+    util.set_reset_pin(0);
+    util.mdelay(7);
+    util.set_reset_pin(1);
+    util.mdelay(12);
+    {
+        unsigned char data[] = { 0x20 };
+        util.dsi_set_cmdq_V2(0xff, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x01 };
+        util.dsi_set_cmdq_V2(0xfb, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x33 };
+        util.dsi_set_cmdq_V2(0x01, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x99 };
+        util.dsi_set_cmdq_V2(0x06, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x9e };
+        util.dsi_set_cmdq_V2(0x07, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x30 };
+        util.dsi_set_cmdq_V2(0x0e, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x2e };
+        util.dsi_set_cmdq_V2(0x0f, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x33 };
+        util.dsi_set_cmdq_V2(0x1d, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x44 };
+        util.dsi_set_cmdq_V2(0x6d, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x03 };
+        util.dsi_set_cmdq_V2(0x68, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x99 };
+        util.dsi_set_cmdq_V2(0x69, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x0f };
+        util.dsi_set_cmdq_V2(0x89, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xcd };
+        util.dsi_set_cmdq_V2(0x95, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xcd };
+        util.dsi_set_cmdq_V2(0x96, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x24 };
+        util.dsi_set_cmdq_V2(0xff, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x01 };
+        util.dsi_set_cmdq_V2(0xfb, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x01 };
+        util.dsi_set_cmdq_V2(0x00, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x1c };
+        util.dsi_set_cmdq_V2(0x01, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x0b };
+        util.dsi_set_cmdq_V2(0x02, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x0c };
+        util.dsi_set_cmdq_V2(0x03, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x29 };
+        util.dsi_set_cmdq_V2(0x04, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x0f };
+        util.dsi_set_cmdq_V2(0x05, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x0f };
+        util.dsi_set_cmdq_V2(0x06, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x03 };
+        util.dsi_set_cmdq_V2(0x07, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x05 };
+        util.dsi_set_cmdq_V2(0x08, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x22 };
+        util.dsi_set_cmdq_V2(0x09, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00 };
+        util.dsi_set_cmdq_V2(0x0a, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x24 };
+        util.dsi_set_cmdq_V2(0x0b, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x13 };
+        util.dsi_set_cmdq_V2(0x0c, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x13 };
+        util.dsi_set_cmdq_V2(0x0d, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x15 };
+        util.dsi_set_cmdq_V2(0x0e, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x15 };
+        util.dsi_set_cmdq_V2(0x0f, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x17 };
+        util.dsi_set_cmdq_V2(0x10, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x17 };
+        util.dsi_set_cmdq_V2(0x11, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x01 };
+        util.dsi_set_cmdq_V2(0x12, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x1c };
+        util.dsi_set_cmdq_V2(0x13, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x0b };
+        util.dsi_set_cmdq_V2(0x14, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x0c };
+        util.dsi_set_cmdq_V2(0x15, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x29 };
+        util.dsi_set_cmdq_V2(0x16, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x0f };
+        util.dsi_set_cmdq_V2(0x17, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x0f };
+        util.dsi_set_cmdq_V2(0x18, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x04 };
+        util.dsi_set_cmdq_V2(0x19, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x06 };
+        util.dsi_set_cmdq_V2(0x1a, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x23 };
+        util.dsi_set_cmdq_V2(0x1b, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x0f };
+        util.dsi_set_cmdq_V2(0x1c, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x24 };
+        util.dsi_set_cmdq_V2(0x1d, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x13 };
+        util.dsi_set_cmdq_V2(0x1e, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x13 };
+        util.dsi_set_cmdq_V2(0x1f, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x15 };
+        util.dsi_set_cmdq_V2(0x20, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x15 };
+        util.dsi_set_cmdq_V2(0x21, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x17 };
+        util.dsi_set_cmdq_V2(0x22, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x17 };
+        util.dsi_set_cmdq_V2(0x23, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x04 };
+        util.dsi_set_cmdq_V2(0x2f, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x08 };
+        util.dsi_set_cmdq_V2(0x30, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x04 };
+        util.dsi_set_cmdq_V2(0x31, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x08 };
+        util.dsi_set_cmdq_V2(0x32, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x04 };
+        util.dsi_set_cmdq_V2(0x33, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x04 };
+        util.dsi_set_cmdq_V2(0x34, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00 };
+        util.dsi_set_cmdq_V2(0x35, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x09 };
+        util.dsi_set_cmdq_V2(0x37, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x80 };
+        util.dsi_set_cmdq_V2(0x38, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x80 };
+        util.dsi_set_cmdq_V2(0x39, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xc0 };
+        util.dsi_set_cmdq_V2(0x3b, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x80 };
+        util.dsi_set_cmdq_V2(0x3f, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x82 };
+        util.dsi_set_cmdq_V2(0x68, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00 };
+        util.dsi_set_cmdq_V2(0x78, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x23 };
+        util.dsi_set_cmdq_V2(0x79, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x12 };
+        util.dsi_set_cmdq_V2(0x7a, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x9b };
+        util.dsi_set_cmdq_V2(0x7b, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x80 };
+        util.dsi_set_cmdq_V2(0x7c, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x09 };
+        util.dsi_set_cmdq_V2(0x7d, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x02 };
+        util.dsi_set_cmdq_V2(0x7e, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xf0 };
+        util.dsi_set_cmdq_V2(0x8e, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x81 };
+        util.dsi_set_cmdq_V2(0x92, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x0a };
+        util.dsi_set_cmdq_V2(0x93, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x0a };
+        util.dsi_set_cmdq_V2(0x94, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x33 };
+        util.dsi_set_cmdq_V2(0x99, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xff };
+        util.dsi_set_cmdq_V2(0x9b, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00 };
+        util.dsi_set_cmdq_V2(0x9f, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x91 };
+        util.dsi_set_cmdq_V2(0xa3, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00 };
+        util.dsi_set_cmdq_V2(0xb3, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00 };
+        util.dsi_set_cmdq_V2(0xb4, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x04 };
+        util.dsi_set_cmdq_V2(0xb5, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x40 };
+        util.dsi_set_cmdq_V2(0xdc, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x03 };
+        util.dsi_set_cmdq_V2(0xdd, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x01 };
+        util.dsi_set_cmdq_V2(0xde, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x3d };
+        util.dsi_set_cmdq_V2(0xdf, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x3d };
+        util.dsi_set_cmdq_V2(0xe0, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x22 };
+        util.dsi_set_cmdq_V2(0xe1, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x24 };
+        util.dsi_set_cmdq_V2(0xe2, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x0a };
+        util.dsi_set_cmdq_V2(0xe3, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x0a };
+        util.dsi_set_cmdq_V2(0xe4, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x01 };
+        util.dsi_set_cmdq_V2(0xe8, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x12 };
+        util.dsi_set_cmdq_V2(0xe9, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x40 };
+        util.dsi_set_cmdq_V2(0xed, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x25 };
+        util.dsi_set_cmdq_V2(0xff, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x01 };
+        util.dsi_set_cmdq_V2(0xfb, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x82 };
+        util.dsi_set_cmdq_V2(0x17, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x1b };
+        util.dsi_set_cmdq_V2(0x21, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x1b };
+        util.dsi_set_cmdq_V2(0x22, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x81 };
+        util.dsi_set_cmdq_V2(0x24, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x81 };
+        util.dsi_set_cmdq_V2(0x25, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x2a };
+        util.dsi_set_cmdq_V2(0x30, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x2a };
+        util.dsi_set_cmdq_V2(0x31, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x32 };
+        util.dsi_set_cmdq_V2(0x32, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x64 };
+        util.dsi_set_cmdq_V2(0x33, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x64 };
+        util.dsi_set_cmdq_V2(0x34, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x32 };
+        util.dsi_set_cmdq_V2(0x35, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xcd };
+        util.dsi_set_cmdq_V2(0x36, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xcd };
+        util.dsi_set_cmdq_V2(0x37, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x2a };
+        util.dsi_set_cmdq_V2(0x38, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x11 };
+        util.dsi_set_cmdq_V2(0x3f, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x99 };
+        util.dsi_set_cmdq_V2(0x40, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x99 };
+        util.dsi_set_cmdq_V2(0x41, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x33 };
+        util.dsi_set_cmdq_V2(0x42, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xfa };
+        util.dsi_set_cmdq_V2(0x43, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xfa };
+        util.dsi_set_cmdq_V2(0x44, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x22 };
+        util.dsi_set_cmdq_V2(0x45, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x12 };
+        util.dsi_set_cmdq_V2(0x46, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x12 };
+        util.dsi_set_cmdq_V2(0x47, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x22 };
+        util.dsi_set_cmdq_V2(0x48, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x12 };
+        util.dsi_set_cmdq_V2(0x49, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x12 };
+        util.dsi_set_cmdq_V2(0x4a, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xb6 };
+        util.dsi_set_cmdq_V2(0x4c, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xfa };
+        util.dsi_set_cmdq_V2(0x4d, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x10 };
+        util.dsi_set_cmdq_V2(0x51, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x50 };
+        util.dsi_set_cmdq_V2(0x52, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x50 };
+        util.dsi_set_cmdq_V2(0x53, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xcb };
+        util.dsi_set_cmdq_V2(0x54, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x33 };
+        util.dsi_set_cmdq_V2(0x55, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x22 };
+        util.dsi_set_cmdq_V2(0x58, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x05 };
+        util.dsi_set_cmdq_V2(0x59, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x0a };
+        util.dsi_set_cmdq_V2(0x5a, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x0a };
+        util.dsi_set_cmdq_V2(0x5b, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x25 };
+        util.dsi_set_cmdq_V2(0x5c, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x80 };
+        util.dsi_set_cmdq_V2(0x5d, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x80 };
+        util.dsi_set_cmdq_V2(0x5e, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x28 };
+        util.dsi_set_cmdq_V2(0x5f, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x3f };
+        util.dsi_set_cmdq_V2(0x62, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x82 };
+        util.dsi_set_cmdq_V2(0x63, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00 };
+        util.dsi_set_cmdq_V2(0x65, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xdd };
+        util.dsi_set_cmdq_V2(0x66, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x6d };
+        util.dsi_set_cmdq_V2(0x6c, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x6d };
+        util.dsi_set_cmdq_V2(0x71, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x25 };
+        util.dsi_set_cmdq_V2(0x78, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00 };
+        util.dsi_set_cmdq_V2(0xc3, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x26 };
+        util.dsi_set_cmdq_V2(0xff, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x01 };
+        util.dsi_set_cmdq_V2(0xfb, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xc8 };
+        util.dsi_set_cmdq_V2(0x06, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x0d };
+        util.dsi_set_cmdq_V2(0x19, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x08 };
+        util.dsi_set_cmdq_V2(0x1a, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xaf };
+        util.dsi_set_cmdq_V2(0x1c, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x0b };
+        util.dsi_set_cmdq_V2(0x1d, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xb8 };
+        util.dsi_set_cmdq_V2(0x1e, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xaf };
+        util.dsi_set_cmdq_V2(0x36, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x1d };
+        util.dsi_set_cmdq_V2(0x37, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xfe };
+        util.dsi_set_cmdq_V2(0x38, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xaf };
+        util.dsi_set_cmdq_V2(0x4f, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xaf };
+        util.dsi_set_cmdq_V2(0x68, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x20 };
+        util.dsi_set_cmdq_V2(0x99, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x27 };
+        util.dsi_set_cmdq_V2(0xff, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x01 };
+        util.dsi_set_cmdq_V2(0xfb, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x08 };
+        util.dsi_set_cmdq_V2(0x13, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x43 };
+        util.dsi_set_cmdq_V2(0x14, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xb8 };
+        util.dsi_set_cmdq_V2(0x16, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xb8 };
+        util.dsi_set_cmdq_V2(0x17, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x02 };
+        util.dsi_set_cmdq_V2(0x7a, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x25 };
+        util.dsi_set_cmdq_V2(0xff, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x01 };
+        util.dsi_set_cmdq_V2(0xfb, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x01 };
+        util.dsi_set_cmdq_V2(0x0c, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x10 };
+        util.dsi_set_cmdq_V2(0x0b, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x82 };
+        util.dsi_set_cmdq_V2(0x0a, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x10 };
+        util.dsi_set_cmdq_V2(0xff, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x01 };
+        util.dsi_set_cmdq_V2(0xfb, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0xff };
+        util.dsi_set_cmdq_V2(0x51, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x24 };
+        util.dsi_set_cmdq_V2(0x53, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00 };
+        util.dsi_set_cmdq_V2(0x55, 1, data, 1);
+    }
+    {
+        unsigned char data[] = { 0x00 };
+        util.dsi_set_cmdq_V2(0x11, 1, data, 1);
+    }
+    util.mdelay(120);
+    {
+        unsigned char data[] = { 0x00 };
+        util.dsi_set_cmdq_V2(0x29, 1, data, 1);
+    }
+    util.mdelay(20);
+}
+
+static void suspend(void)
+{
+    {
+        unsigned char data[] = { 0 };
+        util.dsi_set_cmdq_V2(0x28, 0, data, 1);
+    }
+    util.mdelay(20);
+    {
+        unsigned char data[] = { 0 };
+        util.dsi_set_cmdq_V2(0x10, 0, data, 1);
+    }
+    util.mdelay(80);
+    panel_rt5081_update(0xb1, 0x0, 0x48);
+    util.mdelay(5);
+    util.set_reset_pin(0);
+    util.mdelay(10);
+    util.set_reset_pin(1);
+}
+
+static void resume(void)
+{
+    init();
+}
+
+static unsigned int compare_id(void)
+{
+    unsigned char id[2] = {0};
+    util.set_reset_pin(0);
+    panel_pmic_write(0x1a34, 0x9, 0xf, 0x8);
+    panel_pmic_write(0x17c0, 0x1, 0x1, 0x0);
+    panel_pmic_write(0x17cc, 0x1, 0x1, 0x0);
+    panel_rt5081_update(0xb2, 0xc0, 0xc0);
+    panel_rt5081_update(0xb3, 0x1c, 0x3f);
+    panel_rt5081_update(0xb4, 0x1c, 0x3f);
+    panel_rt5081_update(0xb1, 0x48, 0x48);
+    util.mdelay(12);
+    util.set_reset_pin(1);
+    util.mdelay(12);
+    util.set_reset_pin(0);
+    util.mdelay(7);
+    util.set_reset_pin(1);
+    util.mdelay(12);
+    {
+        unsigned int q[] = { 0x00023700 };
+        util.dsi_set_cmdq(q, 1, 1);
+    }
+    util.dsi_dcs_read_lcm_reg_v2(0xf4, id, sizeof(id));
+    return (id[0] &amp; 0xff) == 0x70;
+}
+
+static void set_backlight_cmdq(void *handle, unsigned int level)
+{
+    (void)handle;
+    {
+        unsigned char data[] = { (unsigned char)level };
+        util.dsi_set_cmdq_V2(0x51, 1, data, 1);
+    }
+}
+
+static void update(unsigned x, unsigned y, unsigned width, unsigned height)
+{
+    unsigned int x1 = x + width - 1, y1 = y + height - 1;
+    unsigned int q[3];
+    q[0] = 0x00053902;
+    q[1] = 0x2a | (x &amp; 0xff00) | ((x &amp; 255) &lt;&lt; 16) | ((x1 &gt;&gt; 8) &lt;&lt; 24);
+    q[2] = x1 &amp; 255;
+    util.dsi_set_cmdq(q, 3, 1);
+    q[1] = 0x2b | (y &amp; 0xff00) | ((y &amp; 255) &lt;&lt; 16) | ((y1 &gt;&gt; 8) &lt;&lt; 24);
+    q[2] = y1 &amp; 255;
+    util.dsi_set_cmdq(q, 3, 1);
+    q[0] = 0x002c3909;
+    util.dsi_set_cmdq(q, 1, 0);
+}
+
+LCM_DRIVER nt36672_fhd_dsi_vdo_t556_zzw_lcm_drv = {
+    .name = &quot;nt36672_fhd_dsi_vdo_t556_zzw&quot;,
+    .set_util_funcs = set_util_funcs,
+    .get_params = get_params,
+    .init_power = init_power,
+    .suspend_power = suspend_power,
+    .resume_power = resume_power,
+    .init = init,
+    .suspend = suspend,
+    .resume = resume,
+    .compare_id = compare_id,
+    .set_backlight_cmdq = set_backlight_cmdq,
+    .update = update,
+};
+</pre></details><p class="muted">Unassigned or unhandled callback slots: unknown_18, unknown_21, unknown_27</p><p class="muted">N1 LK profile: masked PMIC/RT5081 helpers are modeled as successful. ESD field names inferred from layout.</p></section></main></html>
