@@ -205,7 +205,9 @@ class Panel:
         """Check common byte/word comparisons against the actual code with simulated DSI reads."""
         events, result = self.run("compare_id")
         reads = [x for x in events if "synthetic" in x]
-        if not 1 <= len(reads) <= 2 or any(r["count"] not in (1, 2) for r in reads):
+        if not 1 <= len(reads) <= 2 or any(
+            not 1 <= r["count"] <= (8 if len(reads) == 1 else 2) for r in reads
+        ):
             return events, {"zero_return": result}
         n = sum(r["count"] for r in reads)
         view = disasm(self.img, self.fn["compare_id"], 512)
@@ -229,6 +231,16 @@ class Panel:
         # Try the immediate constants in either byte order. Bound the cross
         # product for paired reads. Never infer a mask across diverging reads.
         def options(count):
+            if count > 2:
+                # Longer DCS responses can carry a two-byte ID at a nonzero offset.
+                return list(
+                    dict.fromkeys(
+                        bytes(start) + v.to_bytes(2, order) + bytes(count - start - 2)
+                        for v in candidates
+                        for order in ("big", "little")
+                        for start in range(count - 1)
+                    )
+                )[:64]
             return list(
                 dict.fromkeys(
                     v.to_bytes(2, order)[:count]

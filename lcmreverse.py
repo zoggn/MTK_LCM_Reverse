@@ -59,7 +59,12 @@ def extract(img, desc, p, pname, out):
             "Unassigned or unhandled callback slots: "
             + ", ".join(report["unhandled_callbacks"])
         )
-    if pname == "nt35695b_lk":
+    if "legacy" in p:
+        report["legacy"] = p["legacy"]
+        warn.append(
+            "Early LK: GPIO and PMIC calls modeled as successful. Verify timing fields, GPIO numbering and board power before porting."
+        )
+    elif pname == "nt35695b_lk":
         warn.append(
             "NT35695B LK: simulated timer, RT5081 writes modeled as successful. Verify ESD and CLK_HS_POST against the board ABI."
         )
@@ -94,6 +99,11 @@ def extract(img, desc, p, pname, out):
             or not all(1 <= v.get(x, 0) <= 16384 for x in ["width", "height"])
         ):
             raise TraceError("implausible DSI parameters: verify input ABI profile")
+        if "legacy" in p and (
+            v["dsi.horizontal_active_pixel"] != v["width"]
+            or v["dsi.vertical_active_line"] != v["height"]
+        ):
+            raise TraceError("legacy active area mismatch: check ABI")
         for key in (
             "init_power",
             "suspend_power",
@@ -185,6 +195,15 @@ def extract(img, desc, p, pname, out):
             raise TraceError("init incomplete, C suppressed")
         if not report["events"]["init"]:
             warn.append("No init events observed. Check external calls and ABI.")
+        if "legacy" in p:
+            if not any(e["op"].startswith("dsi_") for e in report["events"]["init"]):
+                warn.append(
+                    "No DSI writes observed in init. Power, GPIO and delays only."
+                )
+            if "resume" in report["events"] and not report["events"]["resume"]:
+                warn.append(
+                    "Empty resume in LK. Verify the kernel wake-up sequence separately."
+                )
         emit(out, report)
     except (TraceError, UcError) as e:
         report["error"] = str(e)
@@ -219,7 +238,7 @@ def main():
     if width and image.pointer and width != image.pointer:
         raise ValueError("architecture contradicts executable header")
     found = discover(image, a.base, width)
-    pname, p = profile(image, a.profile)
+    pname, p = profile(image, a.profile, hooks=bool(a.extract or a.extract_all))
     print(f"{image.kind} | ARM{8*image.pointer} | base={image.base:#x} | {pname}")
     for d in found:
         addr = image.base + d["offset"]
@@ -267,7 +286,7 @@ def main():
         print(
             folder,
             r.get("error")
-            or f"{row['width']}x{row['height']} PLL={row['pll']}, init={row['init_events']}, id={row['id']}",
+            or f"{row['width']}x{row['height']} PLL={row['pll'] or 'n/a'}, init={row['init_events']}, id={row['id']}",
         )
         for w in r["warnings"]:
             print("  !", w)

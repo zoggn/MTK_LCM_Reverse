@@ -89,7 +89,7 @@ def render(s, out):
                 f'<a href="#p{j}">{n.split("_")[0].upper()}</a>',
                 row["descriptor"],
                 f"{row['width']} × {row['height']}",
-                row["pll"],
+                row["pll"] or "—",
                 f"<code>{text}</code>",
                 row["init_events"],
             ]
@@ -102,6 +102,12 @@ def render(s, out):
         if cpage.exists():
             b.append(f'   <a href="{folder}/{n}.c">Исходник C</a>')
         b.append('   <a href="#top">К списку</a></p>')
+        if "legacy" in r:
+            b.append(
+                "<details><summary>Таблица LCM_UTIL_FUNCS и функции платы</summary><pre>"
+                + escape(json.dumps(r["legacy"], indent=2))
+                + "</pre></details>"
+            )
         if "error" in r:
             b.append('<p class="warn">' + escape(r["error"]) + "</p>")
         if r.get("unmapped"):

@@ -8,6 +8,8 @@ import zlib
 from pathlib import Path
 from dataclasses import dataclass
 
+import legacy_lk
+
 ROOT = Path(__file__).resolve().parent
 LIMIT = 192 * 1024**2
 NAME = re.compile(
@@ -89,8 +91,16 @@ def load(path):
             out[i : i + s["p_filesz"]] = s.data()
         return Image(bytes(out), digest, kind + " / ELF", base, elf.elfclass // 8, None)
     # The LK reset stub carries linked start/end literals. Validate their span.
-    if le(d, 0x78) - le(d, 0x74) == len(d) and d[3:4] == b"\xea" and len(d) > 128:
-        return Image(d, digest, kind + " / LK", le(d, 0x74), 4, start)
+    if d[3:4] == b"\xea" and len(d) > 128:
+        for slot in (0x74, 0x80):
+            base = le(d, slot)
+            if le(d, slot + 4) - base != len(d):
+                continue
+            if slot == 0x80 and (
+                le(d, slot - 4) != base + 0x20 or le(d, slot + 8) != base + 0x8C
+            ):
+                continue
+            return Image(d, digest, kind + " / LK", base, 4, start)
     return Image(d, digest, kind, None, 8 if d[56:60] == b"ARM\x64" else None, start)
 
 
@@ -99,6 +109,12 @@ def discover(image, base=None, width=None):
     d = image.data
     if base is None:
         base = image.base
+    tag = legacy_lk.family(image)
+    if tag and base == image.base and width in (None, 4):
+        registered = legacy_lk.registry(image, tag)
+        if registered:
+            return registered
+        raise ValueError("legacy LK detected but LCM registry/ABI checks failed")
     widths = [width or image.pointer] if width or image.pointer else [4, 8]
     strings = {m.start(): m[0][:-1].decode() for m in NAME.finditer(d)}
     # Linkers may place an ASCII name directly after printable instruction bytes.
@@ -157,8 +173,11 @@ def discover(image, base=None, width=None):
     return groups[choices[0]]
 
 
-def profile(img, choice):
+def profile(img, choice, *, hooks=True):
     if choice == "auto":
+        tag = legacy_lk.family(img)
+        if tag:
+            return tag + "_lk", legacy_lk.layout(img, tag, hooks=hooks)
         if img.pointer == 4:
             payload = hashlib.sha256(img.data).hexdigest()
             for name in ("n1_lk", "nt35695b_lk"):

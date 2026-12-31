@@ -64,10 +64,15 @@ def build(temp, src, arch, base, entry):
     )
     path = temp / "check.elf"
     img = load(path)
-    (desc,) = discover(img)
     p = profile(img, "auto")[1]
     with path.open("rb") as stream:
         tab = ELFFile(stream).get_section_by_name(".symtab")
+        # Known test link symbol, including legacy names without "_dsi".
+        symbol = tab.get_symbol_by_name(entry)[0]
+        desc = dict(offset=symbol["st_value"] - img.base)
+        if "_dsi" in entry:
+            (found,) = discover(img)
+            assert found["offset"] == desc["offset"]
         for op in ["pmic_write", "rt5081_update", "time_ms"]:
             sym = tab.get_symbol_by_name("panel_" + op)[0]
             p["platform"][hex((sym["st_value"] & ~1) - base)] = (
@@ -128,10 +133,20 @@ def check(folder, header):
                             assert clean(m.run(key, *args)[0]) == clean(ev)
                     cmp = m.run(key, *args)[0]
                     assert clean(ev) == clean(cmp), (key, clean(ev)[:3], clean(cmp)[:3])
+                if "id" not in r:
+                    assert "compare_id" not in m.fn and "compare_id" not in r["address"]
+                    print(
+                        "OK",
+                        arch,
+                        row["name"],
+                        len(r["events"]),
+                        "traces, mapped fields, no ID callback",
+                    )
+                    continue
                 val = bytes.fromhex(r["id"]["value"])
                 assert m.run("compare_id", response=val)[1] == 1
                 assert m.run("compare_id", response=bytes(len(val)))[1] == 0
-                if "reads" in r["id"]:
+                if "reads" in r["id"] or len(val) > 2:
                     for i, mask in enumerate(bytes.fromhex(r["id"]["mask"])):
                         variant = bytearray(val)
                         variant[i] ^= 255

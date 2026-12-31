@@ -104,7 +104,7 @@ def emit(out, r):
     if ops.intersection({"rt5081_update", "pmic_write"}) or delayed:
         lines.append('#include "panel_board.h"')
         board = ["#pragma once"]
-        if "pmic_write" in ops:
+        if "pmic_write" in ops and "rt5081_update" in ops:
             board += [
                 """/* Provide both hooks in the board port. No silent no-op fallback.
  * pmic: new = (old & ~(mask << shift)) | (value << shift)
@@ -115,6 +115,11 @@ void panel_pmic_write(unsigned reg, unsigned value, unsigned mask, unsigned shif
             ]
         elif "rt5081_update" in ops:
             board += ["/* RT5081 masked update: new = (old & ~mask) | value. */"]
+        elif "pmic_write" in ops:
+            board += [
+                "/* Masked PMIC update. See the original board power sequence. */",
+                "void panel_pmic_write(unsigned reg, unsigned value, unsigned mask, unsigned shift);",
+            ]
         if "rt5081_update" in ops:
             board += [
                 "void panel_rt5081_update(unsigned reg, unsigned value, unsigned mask);"

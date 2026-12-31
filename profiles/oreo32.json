@@ -89,6 +89,14 @@
       28,
       4
     ],
+    "dbi.te_mode": [
+      100,
+      4
+    ],
+    "dbi.te_edge_polarity": [
+      104,
+      4
+    ],
     "density": [
       40,
       4
@@ -199,6 +207,22 @@
     ],
     "dsi.horizontal_bllp": [
       576,
+      4
+    ],
+    "dsi.pll_select": [
+      628,
+      4
+    ],
+    "dsi.pll_div1": [
+      632,
+      4
+    ],
+    "dsi.pll_div2": [
+      636,
+      4
+    ],
+    "dsi.fbk_div": [
+      640,
       4
     ],
     "dsi.CLK_HS_POST": [
